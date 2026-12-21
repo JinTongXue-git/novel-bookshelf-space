@@ -1,0 +1,127 @@
+@import "tailwindcss";
+@import "tailwindcss-safe-area";
+
+@theme {
+  --text-xs: 12px;
+  --text-xs--line-height: 16px;
+  --text-sm: 14px;
+  --text-sm--line-height: 20px;
+  --text-base: 16px;
+  --text-base--line-height: 24px;
+  --text-lg: 18px;
+  --text-lg--line-height: 28px;
+  --text-xl: 20px;
+  --text-xl--line-height: 28px;
+  --text-2xl: 24px;
+  --text-2xl--line-height: 32px;
+  --text-3xl: 30px;
+  --text-3xl--line-height: 36px;
+  --text-4xl: 36px;
+  --text-4xl--line-height: 40px;
+}
+
+:root {
+  color-scheme: dark;
+  --bg: #14161c;
+  --bg-2: #1b1e26;
+  --surface: #20232e;
+  --surface-2: #262a37;
+  --text: #ece6d8;
+  --dim: #a39c8d;
+  --faint: #6f6a5e;
+  --border: #33302a;
+  --border-2: #3d3a33;
+  --accent: #c8432b;
+  --accent-soft: rgba(200, 67, 43, 0.16);
+  --gold: #c9a35c;
+  --gold-soft: rgba(201, 163, 92, 0.14);
+  --green: #7fae6d;
+  --blue: #7d9fc4;
+  --on-accent: #fff7ee;
+  --radius: 12px;
+  --space-surface: var(--surface);
+  --space-surface-alt: var(--surface-2);
+  --space-muted: var(--dim);
+  --space-border: var(--border);
+  --space-accent: var(--accent);
+  --serif: "Noto Serif SC", "Songti SC", "STSong", "SimSun", serif;
+  --sans: system-ui, "PingFang SC", "Microsoft YaHei", sans-serif;
+}
+
+body {
+  font-family: var(--sans);
+  background: var(--bg);
+  color: var(--text);
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* No bright focus frames: clicking a field/button must not draw a red or
+   gold box. The SDK injects an accent-colored :focus-visible outline +
+   box-shadow ring (and an outline around a wrapping <label>); these rules
+   outrank its :where() selectors. Keyboard focus keeps a quiet neutral
+   outline on buttons/links; text fields signal focus with a slightly
+   lighter border/background (inputCls). */
+:focus,
+:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+button:focus-visible,
+a:focus-visible,
+summary:focus-visible,
+[role="button"]:focus-visible {
+  outline: 1px solid var(--border-2);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+input:focus,
+input:focus-visible,
+textarea:focus,
+textarea:focus-visible,
+select:focus,
+select:focus-visible,
+label:focus,
+label:focus-visible,
+label:has(> input:focus-visible),
+[contenteditable]:focus {
+  outline: none;
+  box-shadow: none;
+}
+
+.font-serif-cn {
+  font-family: var(--serif);
+}
+
+@layer base {
+  button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) {
+    min-height: 2.25rem;
+  }
+}
+
+input, textarea, select {
+  color: var(--text);
+}
+input::placeholder, textarea::placeholder {
+  color: var(--faint);
+}
+
+.no-scrollbar::-webkit-scrollbar { display: none; }
+.no-scrollbar { scrollbar-width: none; }
+
+@keyframes fadeIn {
+  from { opacity: 0; transform: translateY(4px); }
+  to { opacity: 1; transform: none; }
+}
+.fade-in { animation: fadeIn 0.18s ease-out; }
+@media (prefers-reduced-motion: reduce) {
+  .fade-in { animation: none; }
+}
+
+select.w-auto { width: auto; }
+
+/* contenteditable 占位文字（阅读页正文/标题始终可编辑） */
+[contenteditable][data-placeholder]:empty::before {
+  content: attr(data-placeholder);
+  color: var(--ce-placeholder, var(--faint));
+  pointer-events: none;
+}

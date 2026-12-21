@@ -1,0 +1,8 @@
+{
+  "description": "一个干净的小说书架软件：书架本身不承载书的数据，每本书是可导出、导入的数据包，用于验证软件与书数据分离。",
+  "entry": "client/dist/index.html",
+  "name": "书架空间",
+  "platformVersion": 33,
+  "runtime": "typescript",
+  "slug": "shu-jia-kong-jian"
+}

@@ -1,0 +1,82 @@
+# 书架空间 (shu-jia-kong-jian) 源码导出清单
+# 导出时间: 2026-12-21 23:25:27 CST
+# 源: ~/workspace/ts-spaces/shu-jia-kong-jian  目标: file/source/（保持相对路径，原样复制）
+# 校验: 逐文件 cmp 字节一致 + sha256 一致
+
+BYTES      PATH
+19190      bun.lock
+497        bunfig.toml
+361        client/build.mjs
+598        client/index.html
+9514       client/src/ApiCatalog.tsx
+3331       client/src/App.tsx
+33234      client/src/Atlas.tsx
+53039      client/src/BookView.tsx
+28484      client/src/Bookshelf.tsx
+28015      client/src/Characters.tsx
+13512      client/src/PackagePanel.tsx
+67764      client/src/Reader.tsx
+39089      client/src/RelationshipGraph.tsx
+26793      client/src/WorldMap.tsx
+7928       client/src/WritingGuide.tsx
+935        client/src/api.ts
+399        client/src/art.ts
+8232       client/src/editor.tsx
+223        client/src/globals.d.ts
+10213      client/src/images.ts
+9325       client/src/lib.ts
+1151       client/src/main.tsx
+3138       client/src/theme.css
+16346      client/src/ui.tsx
+430        client/tsconfig.json
+265        drizzle/0001_initial.sql
+4499       drizzle/0002_bookshelf_schema_with_uuid.sql
+352        drizzle/meta/_journal.json
+951        package.json
+74538      server/src/actions.ts
+56342      server/src/mapActions.ts
+35096      server/src/packageActions.ts
+10296      server/src/schema.ts
+343        server/tsconfig.json
+326        space.json
+635        tsconfig.base.json
+
+files=36 total_bytes=565384
+
+# sha256
+6421011d09d3177fc68ca99be04da89704abbcc39a606de5b38af5cb75ac85cd  bun.lock
+77c99038fe2cbbdb274e3b324fc20cd0a02a3d3c1db2674d8703e0d2c8b7145e  bunfig.toml
+e828666e5d505cbc481c7ddddd0d16000832fc26faf4177f3e312db2fdf1c4cc  client/build.mjs
+ba3203b6c065f5d808e2abad8a3a8da7043143f981f039ba210750f265362c68  client/index.html
+2c24c63fb87f1eee25ae81eede220f85dffca2b8f087d99294d0d6e04a53837e  client/src/ApiCatalog.tsx
+cdb7ced4b064e268ad9e4f7c8e5a3ab3f54bf8682f3678ba2e83276dd904c0d3  client/src/App.tsx
+f526f349f1d25575844fb01590b1b5cff2bab94271a93e2a327281ea3530b69f  client/src/Atlas.tsx
+5ce176f33688e36217150a6340a498c445870f644b5ac192da4ba5f7f3041274  client/src/BookView.tsx
+3028e36e68b86349d47e4d199d3b7dbbc46fd022d820574112d78ee47a5f1073  client/src/Bookshelf.tsx
+058ec5c1f5b063c993a4d5011aedd647f12327ae64115fe2b9ff64a8e51cbefc  client/src/Characters.tsx
+ad19b24892a4a4d513a3d44bf9c60f3afd8ce8dcfc8e4e9839977b2c919720c9  client/src/PackagePanel.tsx
+caf24d72b53d5ee5dae6ebf095cd6d0a56351c2e14b2e3fa7cb085661e75b9d3  client/src/Reader.tsx
+b6150663680c8c089166998db29ba3775f9ea8921885bcbe4e7cfd0df0f14234  client/src/RelationshipGraph.tsx
+7e45a1ea8841e90156a0eaee79a71d1fbf15fd9f61dbd7368333e0e683fa59d6  client/src/WorldMap.tsx
+56e2ae531f8e349b4173d429f6ffc97642c9dfbb6572a768bd37a94049987e14  client/src/WritingGuide.tsx
+b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69  client/src/api.ts
+95cf22d64db40aa617b7ce7c45f4bd3c858233d8a14b3c57ed72b0cdad78cee4  client/src/art.ts
+9057781bf9323b34a6718a8c97c2a0011f878722bc7ecafa15009e12916dd50b  client/src/editor.tsx
+89c2a510f559e7c7c2930d12ff437dc128727bee676917123be7db7e258dfb63  client/src/globals.d.ts
+af18ab811ab969d23181b5a9a72ef57769eae4af981f08113fe82fa5588d2569  client/src/images.ts
+d0c12746b13659dbe59d9f7c05e4b448f3d56745764401bfd5d85ae179d3f9ca  client/src/lib.ts
+300d8cb852036ce595743f0941fe91a34f16714730d40718ff6712e6d9253b2a  client/src/main.tsx
+889acc1173db37d898d13ef8683bc44e2c0d342eea54fd34aab2a3e86b3471c1  client/src/theme.css
+6b593fa2d06c9b5f659dd328ed8d1799ed3005617e431de8d0d56d2361dc113d  client/src/ui.tsx
+d9cc6609a832013b9cdb0d81c0c997a426e20b94c93fee3fa1472916bb42c971  client/tsconfig.json
+9d0ce3a4104592ad945fa542a9a987544fd27f214e2214f15af1b9d1c38ea8f4  drizzle/0001_initial.sql
+0a4b27f7b62a8aca9210d1266a370156e81fcb77e2bacb8a7f7c17527424d277  drizzle/0002_bookshelf_schema_with_uuid.sql
+7e150098e5e8af736e3befede5252adb4bed2dd111199a4914519792ac08e481  drizzle/meta/_journal.json
+bdfa02433d0768c6d693f1d8a5d2c65cada31d6bc8e71096cd5d9c6252b14dc9  package.json
+52b8929880d0f963cc39d1762ba165786d6f239b4cfbcc5df527ebb8499290b6  server/src/actions.ts
+503f9c7eed8b46e2869361db78e069264de228cae81f03442a8178abfe101a08  server/src/mapActions.ts
+30d5a71b6f0f94993f65b8ff217bc505d553f3a1ac03c6f16d6a872184869174  server/src/packageActions.ts
+856bdde8e38d7d8d1babc1f54e35be68b752ba50c611854316a8d5f391105b7c  server/src/schema.ts
+5698f6c130a85287640ab69e8ea859d49aba21266333a68494afc52e92c335a5  server/tsconfig.json
+fa056ef2b10dd454ad5abc683e3545696f2f1ff24b9ef05c728b944b419284b1  space.json
+1000b5fb48cee172a53a1ad37c821330b3f48b227f4fc580070b393e1d80ba1f  tsconfig.base.json

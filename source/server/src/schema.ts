@@ -1,0 +1,185 @@
+import { integer, real, sqliteTable, text } from "drizzle-orm/sqlite-core";
+
+export const books = sqliteTable("books", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // Stable cross-space identity: survives export/import; numeric id is local only.
+  uuid: text("uuid").notNull().$defaultFn(() => crypto.randomUUID()),
+  title: text("title").notNull(),
+  genre: text("genre").notNull().default(""),
+  status: text("status").notNull().default("构思中"),
+  platform: text("platform").notNull().default(""),
+  targetWords: integer("target_words").notNull().default(0),
+  pitch: text("pitch").notNull().default(""),
+  coreSetting: text("core_setting").notNull().default(""),
+  audience: text("audience").notNull().default(""),
+  ending: text("ending").notNull().default(""),
+  endingLocked: integer("ending_locked").notNull().default(0),
+  coverKey: text("cover_key"),
+  archived: integer("archived").notNull().default(0),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+// One flexible table for every per-book module row. `kind` says which module
+// owns the row (setting / character / relationship / outline / chapter /
+// foreshadow / timeline / material / review / publish / inspiration / map /
+// marker / char_image); module-specific fields live in the `data` JSON object.
+export const entities = sqliteTable("entities", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // Stable cross-space identity: survives export/import; numeric id is local only.
+  uuid: text("uuid").notNull().$defaultFn(() => crypto.randomUUID()),
+  bookId: integer("book_id"),
+  kind: text("kind").notNull(),
+  title: text("title").notNull().default(""),
+  category: text("category").notNull().default(""),
+  status: text("status").notNull().default(""),
+  body: text("body").notNull().default(""),
+  tags: text("tags").notNull().default(""),
+  sortOrder: real("sort_order").notNull().default(0),
+  data: text("data").notNull().default("{}"),
+  imageKey: text("image_key"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+// Metadata mapping for the three-tier image pipeline: every original image
+// (AI-generated or uploaded, avg ~600KB) gets a derived thumb (~320px WebP,
+// card walls / graph / map avatars) and medium (~800px WebP, detail views);
+// the original is only fetched when the user opens the full-size view.
+// blurData is a tiny LQIP placeholder (16px, a few hundred bytes) shown
+// while the real variant loads.
+export const imageVariants = sqliteTable("image_variants", {
+  originalKey: text("original_key").primaryKey(),
+  thumbKey: text("thumb_key").notNull(),
+  mediumKey: text("medium_key").notNull(),
+  width: integer("width").notNull().default(0),
+  height: integer("height").notNull().default(0),
+  originalBytes: integer("original_bytes").notNull().default(0),
+  thumbBytes: integer("thumb_bytes").notNull().default(0),
+  mediumBytes: integer("medium_bytes").notNull().default(0),
+  blurData: text("blur_data").notNull().default(""),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+  updatedAt: integer("updated_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+// ---- 世界地图（多地图体系）----
+// 主世界 / 秘境 / 上层世界 / 自定义多地图，各自独立地点、章节与快照。
+// maps.bookId 归属到书，其余表经 mapId 归属。软件不预置任何地图或地点。
+export const maps = sqliteTable("maps", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // Stable cross-space identity: survives export/import; numeric id is local only.
+  uuid: text("uuid").notNull().$defaultFn(() => crypto.randomUUID()),
+  bookId: integer("book_id").notNull().default(1),
+  name: text("name").notNull(),
+  kind: text("kind", { enum: ["world", "secret", "upper", "custom"] }).notNull().default("custom"),
+  description: text("description").notNull().default(""),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+// 数据层只保留真正需要的数据：地点坐标、名字、三态状态、章节、势力、备注。
+// material = 地点图素材 key（相片/AI 生成的透明底地点图）；区域名用无地点图的素材 key，只显示中文名。
+export const mapFeatures = sqliteTable("map_features", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // Stable cross-space identity: survives export/import; numeric id is local only.
+  uuid: text("uuid").notNull().$defaultFn(() => crypto.randomUUID()),
+  mapId: integer("map_id").notNull().default(1),
+  material: text("material").notNull(),
+  name: text("name").notNull().default(""),
+  x: real("x").notNull().default(0),
+  y: real("y").notNull().default(0),
+  scale: real("scale").notNull().default(1),
+  flip: integer("flip").notNull().default(0),
+  // lit 去过（亮色）/ rumor 听闻（灰蒙点+听闻名）/ dark 未知（灰蒙点+问号）
+  state: text("state", { enum: ["lit", "rumor", "dark"] }).notNull().default("lit"),
+  chapter: integer("chapter").notNull().default(1),
+  faction: text("faction").notNull().default(""),
+  note: text("note").notNull().default(""),
+  zOrder: integer("z_order").notNull().default(0),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+// 章节本体：允许空章节，章节号可稀疏；滑杆只在现有章节之间切换。
+export const mapChapters = sqliteTable("map_chapters", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // Stable cross-space identity: survives export/import; numeric id is local only.
+  uuid: text("uuid").notNull().$defaultFn(() => crypto.randomUUID()),
+  mapId: integer("map_id").notNull().default(1),
+  chapter: integer("chapter").notNull(),
+  title: text("title").notNull().default(""),
+  note: text("note").notNull().default(""),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+// 每章人物点位（character 为人物标识，hero=主角）。
+export const chapterPoints = sqliteTable("chapter_points", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // Stable cross-space identity: survives export/import; numeric id is local only.
+  uuid: text("uuid").notNull().$defaultFn(() => crypto.randomUUID()),
+  mapId: integer("map_id").notNull().default(1),
+  chapter: integer("chapter").notNull(),
+  character: text("character").notNull(),
+  featureId: integer("feature_id"),
+  featureName: text("feature_name").notNull().default(""),
+  x: real("x").notNull().default(0),
+  y: real("y").notNull().default(0),
+  note: text("note").notNull().default(""),
+});
+
+// 每章手动连线：只连接同一地图的两个地点，显示为虚线；地点移动时连线跟随地点。
+export const chapterLinks = sqliteTable("chapter_links", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // Stable cross-space identity: survives export/import; numeric id is local only.
+  uuid: text("uuid").notNull().$defaultFn(() => crypto.randomUUID()),
+  mapId: integer("map_id").notNull().default(1),
+  chapter: integer("chapter").notNull(),
+  fromFeatureId: integer("from_feature_id").notNull(),
+  toFeatureId: integer("to_feature_id").notNull(),
+  fromName: text("from_name").notNull().default(""),
+  toName: text("to_name").notNull().default(""),
+  label: text("label").notNull().default(""),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+// 地点三态的逐章变化记录（状态只进不退：未知→听闻→去过）。
+export const featureStateChanges = sqliteTable("feature_state_changes", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // Stable cross-space identity: survives export/import; numeric id is local only.
+  uuid: text("uuid").notNull().$defaultFn(() => crypto.randomUUID()),
+  mapId: integer("map_id").notNull().default(1),
+  chapter: integer("chapter").notNull(),
+  featureId: integer("feature_id").notNull(),
+  state: text("state", { enum: ["lit", "rumor", "dark"] }).notNull(),
+});
+
+// SVG 快照持久化：图片存 blobs（snapshot-{mapId}-cell-{i}），
+// 这里存保存时间，每张地图一行（id = mapId）。
+export const mapSnapshot = sqliteTable("map_snapshot", {
+  id: integer("id").primaryKey(),
+  uuid: text("uuid").notNull().$defaultFn(() => crypto.randomUUID()),
+  mapId: integer("map_id").notNull().default(1),
+  savedAt: integer("saved_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+// 地点图/人物图素材使用记录：浮窗里常用、最近用的排前面（按书统计）。
+export const mapMaterialUsage = sqliteTable("map_material_usage", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // Stable cross-space identity: survives export/import; numeric id is local only.
+  uuid: text("uuid").notNull().$defaultFn(() => crypto.randomUUID()),
+  bookId: integer("book_id").notNull().default(1),
+  kind: text("kind", { enum: ["place", "figure"] }).notNull().default("place"),
+  materialKey: text("material_key").notNull(),
+  useCount: integer("use_count").notNull().default(0),
+  lastUsedAt: integer("last_used_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
+
+// 版本化备份：每次点击新增一份，永不覆盖旧备份。manifest=清单与数量校验，payload=可恢复数据。
+export const mapBackups = sqliteTable("map_backups", {
+  id: integer("id").primaryKey({ autoIncrement: true }),
+  // Stable cross-space identity: survives export/import; numeric id is local only.
+  uuid: text("uuid").notNull().$defaultFn(() => crypto.randomUUID()),
+  bookId: integer("book_id").notNull().default(1),
+  label: text("label").notNull().default(""),
+  manifest: text("manifest").notNull().default("{}"),
+  payload: text("payload").notNull().default("{}"),
+  createdAt: integer("created_at", { mode: "timestamp_ms" }).notNull().$defaultFn(() => new Date()),
+});
