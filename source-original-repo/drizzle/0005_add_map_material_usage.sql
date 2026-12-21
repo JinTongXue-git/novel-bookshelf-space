@@ -1,0 +1,8 @@
+CREATE TABLE map_material_usage (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  book_id INTEGER NOT NULL DEFAULT 1,
+  kind TEXT NOT NULL DEFAULT 'place',
+  material_key TEXT NOT NULL,
+  use_count INTEGER NOT NULL DEFAULT 0,
+  last_used_at INTEGER NOT NULL
+);
