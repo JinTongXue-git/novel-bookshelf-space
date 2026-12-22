@@ -1,3 +1,4 @@
+// React 挂载入口（QueryClient + App）。
 import { spaceQueryClient } from "@hatch/space-sdk/client";
 import { QueryClientProvider } from "@tanstack/react-query";
 import { StrictMode } from "react";

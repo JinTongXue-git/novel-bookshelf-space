@@ -1,3 +1,4 @@
+// 条目通用编辑器（人物/图鉴/素材/灵感等表单 + 配图选择/生成）。
 import { useState } from "react";
 import { api } from "./api";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
@@ -42,6 +43,7 @@ export interface EntityDraft {
   sortOrder: number;
   data: Record<string, unknown>;
   imageKey: string | null;
+  imageId: string | null;
 }
 
 export function draftFrom(e: Entity | null, defaults?: Partial<EntityDraft>): EntityDraft {
@@ -54,6 +56,7 @@ export function draftFrom(e: Entity | null, defaults?: Partial<EntityDraft>): En
     sortOrder: e?.sortOrder ?? defaults?.sortOrder ?? 0,
     data: { ...(defaults?.data ?? {}), ...(e?.data ?? {}) },
     imageKey: e?.imageKey ?? defaults?.imageKey ?? null,
+    imageId: e?.imageId ?? defaults?.imageId ?? null,
   };
 }
 
@@ -95,12 +98,12 @@ export function EntityEditor({
   extra?: React.ReactNode;
 }) {
   const [draft, setDraft] = useState<EntityDraft>(() => draftFrom(entity, defaults));
-  const [img, setImg] = useState<ImageValue>({ key: entity?.imageKey ?? null, url: entity?.imageMediumUrl ?? entity?.imageUrl ?? null });
+  const [img, setImg] = useState<ImageValue>({ key: entity?.imageKey ?? null, url: entity?.imageMediumUrl ?? entity?.imageUrl ?? null, imageId: entity?.imageId ?? null });
   const [error, setError] = useState("");
 
   const save = useMut(
     async (d: EntityDraft) => {
-      const payload = { ...d, bookId, kind, imageKey: img.key };
+      const payload = { ...d, bookId, kind, imageKey: img.key, imageId: img.imageId ?? null };
       if (entity) return await api.updateEntity({ id: entity.id, ...payload });
       return await api.createEntity(payload);
     },
@@ -130,6 +133,9 @@ export function EntityEditor({
             orientation={image.orientation}
             genPlaceholder={image.genPlaceholder}
             aspect={image.aspect}
+            bookId={bookId}
+            category={kind.endsWith("_atlas") ? "atlas" : kind === "material" || kind === "inspiration" ? "material" : kind === "character" ? "character" : "other"}
+            purpose={kind}
           />
         ) : null}
         {fields.map((f) => {

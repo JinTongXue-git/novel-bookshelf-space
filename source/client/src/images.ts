@@ -1,22 +1,28 @@
+// 相片前端管线：按分类压缩到保留档（封面/地图800、人物/图鉴/素材320）、
+// 统一上传登记、AI 生成后压缩登记删临时原图。与服务端 imageRetention.ts 对应。
 import { api } from "./api";
 import type { Book, Entity } from "./lib";
 
 /**
- * Three-tier image pipeline.
+ * 相片保留档管线（2026-12-22 Wong 定）。
  *
- * AI-generated originals are ~600KB each; a card wall of 33 characters used
- * to download ~20MB before anything looked right. Now every original gets
- * two derived tiers registered in the server-side metadata mapping
- * (image_variants): thumb ~320px WebP q72 (10–25KB, card walls / graph /
- * map avatars / list avatars) and medium ~800px WebP q80 (detail views).
- * The original is only fetched when the user taps to view it full-size.
- * A 16px LQIP blur placeholder (a few hundred bytes) paints instantly.
+ * 每张相片只保留一档：封面与地图类宽 800 WebP q80，人物/图鉴/素材
+ * 宽 320 WebP q72；不保留原图与多余档位，放大查看也看保留档。
+ * 透明地点图（256/128 带透明）与 SVG 是代码内置素材，不走这套管线。
  *
- * Derivation happens in the browser (canvas WebP encoder) because that is
- * where the bytes are reachable: uploads start here, generated images are
- * fetched once from their own-origin blob URL, and legacy images are
- * backfilled the same way on first open.
+ * 上传统一走 uploadBookImage 接口：页面先按分类压缩到保留档，
+ * 接口存本体、登记编号绑定到书。AI 生成先 generateImage 出临时原图，
+ * 压缩登记后 discardTempImage 删临时原图。
+ * 存量相片清理走 pruneBookImages：调用方必须先导出整书包留底。
  */
+
+export type ImageCategory = "cover" | "character" | "atlas" | "map" | "material" | "other";
+
+export function retainSpec(category: ImageCategory): { width: number; quality: number; label: string } {
+  return category === "cover" || category === "map"
+    ? { width: 800, quality: 0.8, label: "宽800 WebP q80" }
+    : { width: 320, quality: 0.72, label: "宽320 WebP q72" };
+}
 
 export interface ImageSet {
   thumb: string | null;
@@ -55,33 +61,15 @@ export function bookCoverSet(b: Book, fallback?: ImageSet | null): ImageSet | nu
   return fallback ?? null;
 }
 
-/** Best URL for a display slot: thumb for walls/avatars, medium for detail. */
+/** 保留档就是本体：thumb/medium 槽位为空时回落到本体 URL。 */
 export function pickUrl(set: ImageSet | null, tier: "thumb" | "medium"): string | null {
   if (!set) return null;
   return tier === "thumb"
-    ? set.thumb ?? set.medium ?? set.original
+    ? set.thumb ?? set.original ?? set.medium
     : set.medium ?? set.original ?? set.thumb;
 }
 
-/* ---------- derivation (canvas resize + WebP encode) ---------- */
-
-interface DerivedTier {
-  blob: Blob;
-  width: number;
-  height: number;
-}
-
-export interface DerivedVariants {
-  width: number;
-  height: number;
-  thumb: DerivedTier;
-  medium: DerivedTier;
-  blurData: string;
-}
-
-const THUMB_WIDTH = 320;
-const MEDIUM_WIDTH = 800;
-export const ORIGINAL_MAX_WIDTH = 1600;
+/* ---------- 按分类压缩到保留档（canvas WebP 编码） ---------- */
 
 async function decodeImage(source: Blob): Promise<ImageBitmap | HTMLImageElement> {
   if (typeof createImageBitmap === "function") {
@@ -98,7 +86,6 @@ async function decodeImage(source: Blob): Promise<ImageBitmap | HTMLImageElement
     await img.decode();
     return img;
   } finally {
-    // Keep the object URL alive until drawImage has run; revoke lazily.
     setTimeout(() => URL.revokeObjectURL(url), 10_000);
   }
 }
@@ -108,7 +95,6 @@ function encodeCanvas(canvas: HTMLCanvasElement, quality: number): Promise<Blob>
     canvas.toBlob(
       (blob) => {
         if (blob && blob.type === "image/webp") return resolve(blob);
-        // Browser without WebP encoding (older Safari): JPEG is the fallback.
         canvas.toBlob(
           (jpg) => (jpg ? resolve(jpg) : reject(new Error("图片压缩失败"))),
           "image/jpeg",
@@ -128,7 +114,7 @@ async function resizeTo(
   srcH: number,
   targetWidth: number,
   quality: number,
-): Promise<DerivedTier> {
+): Promise<{ blob: Blob; width: number; height: number }> {
   const scale = Math.min(1, targetWidth / srcW);
   const outW = Math.max(1, Math.round(srcW * scale));
   const outH = Math.max(1, Math.round(srcH * scale));
@@ -162,27 +148,6 @@ async function resizeTo(
   return { blob, width: outW, height: outH };
 }
 
-async function makeBlurData(
-  source: ImageBitmap | HTMLImageElement,
-  srcW: number,
-  srcH: number,
-): Promise<string> {
-  try {
-    const w = 16;
-    const h = Math.max(1, Math.round((srcH * w) / srcW));
-    const canvas = document.createElement("canvas");
-    canvas.width = w;
-    canvas.height = h;
-    const ctx2d = canvas.getContext("2d");
-    if (!ctx2d) return "";
-    ctx2d.drawImage(source, 0, 0, w, h);
-    const blob = await encodeCanvas(canvas, 0.5);
-    return await blobToDataUrl(blob);
-  } catch {
-    return "";
-  }
-}
-
 function blobToDataUrl(blob: Blob): Promise<string> {
   return new Promise((resolve, reject) => {
     const reader = new FileReader();
@@ -197,109 +162,143 @@ async function blobToBase64(blob: Blob): Promise<string> {
   return url.slice(url.indexOf(",") + 1);
 }
 
-/** Derive thumb + medium + blur placeholder from an original image blob. */
-export async function deriveVariants(source: Blob): Promise<DerivedVariants> {
+export interface CompressedImage {
+  blob: Blob;
+  width: number;
+  height: number;
+  blurData: string;
+}
+
+/** 把一张相片压到分类保留档（封面/地图 800 q80，其余 320 q72）+ 模糊占位。 */
+export async function compressForCategory(source: Blob, category: ImageCategory): Promise<CompressedImage> {
+  const spec = retainSpec(category);
   const decoded = await decodeImage(source);
   const srcW = "naturalWidth" in decoded ? decoded.naturalWidth : decoded.width;
   const srcH = "naturalHeight" in decoded ? decoded.naturalHeight : decoded.height;
   if (!srcW || !srcH) throw new Error("图片读取失败");
-  const [thumb, medium, blurData] = await Promise.all([
-    resizeTo(decoded, srcW, srcH, THUMB_WIDTH, 0.72),
-    resizeTo(decoded, srcW, srcH, MEDIUM_WIDTH, 0.8),
-    makeBlurData(decoded, srcW, srcH),
+  const [retained, blur] = await Promise.all([
+    resizeTo(decoded, srcW, srcH, spec.width, spec.quality),
+    resizeTo(decoded, srcW, srcH, 16, 0.5).catch(() => null),
   ]);
   if ("close" in decoded) decoded.close();
-  return { width: srcW, height: srcH, thumb, medium, blurData };
+  return {
+    blob: retained.blob,
+    width: retained.width,
+    height: retained.height,
+    blurData: blur ? await blobToDataUrl(blur.blob).catch(() => "") : "",
+  };
 }
 
-/** Cap an uploaded original at 1600px WebP q85 so storage stays sane. */
-export async function capOriginal(source: Blob): Promise<Blob> {
-  const decoded = await decodeImage(source);
-  const srcW = "naturalWidth" in decoded ? decoded.naturalWidth : decoded.width;
-  const srcH = "naturalHeight" in decoded ? decoded.naturalHeight : decoded.height;
-  if (!srcW || !srcH) throw new Error("图片读取失败");
-  if (srcW <= ORIGINAL_MAX_WIDTH && source.size <= 900 * 1024 && source.type !== "image/png") {
-    if ("close" in decoded) decoded.close();
-    return source;
-  }
-  const capped = await resizeTo(decoded, srcW, srcH, ORIGINAL_MAX_WIDTH, 0.85);
-  if ("close" in decoded) decoded.close();
-  return capped.blob;
+/* ---------- 统一上传：手动与 AI 生成同一套 ---------- */
+
+export interface UploadedImage {
+  key: string;
+  url: string;
+  imageId: string;
 }
 
-/**
- * Derive + register variants for an image already stored under `key`.
- * `source` is the original blob when we have it locally (upload), otherwise
- * the original is fetched once from its own-origin URL (AI generation,
- * legacy backfill). Returns the variant URLs; throws on failure so callers
- * can fall back to the original (backfill will retry on a later open).
- */
-export async function ensureVariants(
-  key: string,
-  source: Blob | string,
-  originalBytes = 0,
-): Promise<{ thumbUrl: string; mediumUrl: string; thumbBytes: number; mediumBytes: number }> {
-  const blob = typeof source === "string" ? await (await fetch(source)).blob() : source;
-  const derived = await deriveVariants(blob);
-  const [thumb64, medium64] = await Promise.all([
-    blobToBase64(derived.thumb.blob),
-    blobToBase64(derived.medium.blob),
-  ]);
-  return api.registerImageVariants({
-    originalKey: key,
-    width: derived.width,
-    height: derived.height,
-    originalBytes: originalBytes || blob.size,
-    thumb: { dataBase64: thumb64, mimeType: derived.thumb.blob.type || "image/jpeg" },
-    medium: { dataBase64: medium64, mimeType: derived.medium.blob.type || "image/jpeg" },
-    blurData: derived.blurData,
+export async function uploadBookImageFile(
+  bookId: number | null,
+  category: ImageCategory,
+  source: Blob,
+  purpose = "",
+): Promise<UploadedImage> {
+  const compressed = await compressForCategory(source, category);
+  const res = await api.uploadBookImage({
+    bookId,
+    category,
+    purpose: purpose || category,
+    image: {
+      dataBase64: await blobToBase64(compressed.blob),
+      mimeType: compressed.blob.type || "image/webp",
+      width: compressed.width,
+      height: compressed.height,
+    },
+    blurData: compressed.blurData,
   });
+  return { key: res.key, url: res.url, imageId: res.imageId };
 }
 
-/* ---------- legacy backfill ---------- */
+/** AI 生成 → 按分类压缩 → 统一接口登记 → 删临时原图。 */
+export async function generateBookImage(
+  bookId: number | null,
+  category: ImageCategory,
+  prompt: string,
+  orientation: "square" | "landscape" | "portrait",
+  purpose = "",
+): Promise<UploadedImage> {
+  const temp = await api.generateImage({ prompt, orientation, bookId, purpose: purpose || category });
+  try {
+    const blob = await (await fetch(temp.url)).blob();
+    return await uploadBookImageFile(bookId, category, blob, purpose);
+  } finally {
+    await api.discardTempImage({ key: temp.key, imageId: temp.imageId }).catch(() => undefined);
+  }
+}
 
-export interface BackfillProgress {
+/* ---------- 存量清理：先导出留底，再删原图与多余档 ---------- */
+
+export interface PruneProgress {
   done: number;
   total: number;
-  failed: number;
+  pruned: number;
+  freedBytes: number;
 }
 
-let backfillPromise: Promise<BackfillProgress> | null = null;
-
 /**
- * One-time compression of legacy originals that have no variants yet.
- * Idempotent and singleton: concurrent callers share the same run, and a
- * later open only processes whatever is still missing. Runs a few images
- * at a time so the page stays usable while it works.
+ * 执行一本书的保留档清理。backupExportedAt 是整书包留底导出的时间，
+ * 没有留底不许调用（服务端也会校验并记录留底清单）。
+ * 已有保留档的相片服务端直接提升删除；缺保留档的先在页面压缩再传入。
  */
-export function backfillImageVariants(
-  onProgress?: (p: BackfillProgress) => void,
-): Promise<BackfillProgress> {
-  if (backfillPromise) return backfillPromise;
-  backfillPromise = (async () => {
-    const status = await api.getImagePipeline({});
-    const queue = [...status.missing];
-    const progress: BackfillProgress = { done: 0, total: queue.length, failed: 0 };
-    onProgress?.({ ...progress });
-    const workers = Array.from({ length: Math.min(3, queue.length) }, async () => {
-      for (;;) {
-        const item = queue.shift();
-        if (!item) return;
-        try {
-          await ensureVariants(item.key, item.url, item.bytes);
-        } catch {
-          progress.failed += 1;
-        }
-        progress.done += 1;
-        onProgress?.({ ...progress });
+export async function pruneBookImages(
+  bookId: number,
+  backupExportedAt: string,
+  onProgress?: (p: PruneProgress) => void,
+): Promise<PruneProgress & { skipped: number; keptSharedBlobs: number }> {
+  const plan = await api.getImagePrunePlan({ bookId });
+  const pending = plan.items.filter((i) => !i.alreadyPruned);
+  const progress: PruneProgress = { done: 0, total: pending.length, pruned: 0, freedBytes: 0 };
+  let skipped = 0;
+  let keptSharedBlobs = 0;
+  onProgress?.({ ...progress });
+
+  const chunkSize = 20;
+  for (let at = 0; at < pending.length; at += chunkSize) {
+    const chunk = pending.slice(at, at + chunkSize);
+    const retainedUploads = [];
+    for (const item of chunk) {
+      if (item.needsUpload && item.sourceUrl) {
+        const blob = await (await fetch(item.sourceUrl)).blob();
+        const category = (["cover", "character", "atlas", "map", "material", "other"].includes(item.category)
+          ? item.category
+          : "other") as ImageCategory;
+        const compressed = await compressForCategory(blob, category);
+        retainedUploads.push({
+          imageId: item.imageId,
+          image: {
+            dataBase64: await blobToBase64(compressed.blob),
+            mimeType: compressed.blob.type || "image/webp",
+            width: compressed.width,
+            height: compressed.height,
+          },
+          blurData: compressed.blurData,
+        });
       }
+    }
+    const res = await api.pruneImageTiers({
+      bookId,
+      backupExportedAt,
+      imageIds: chunk.map((i) => i.imageId),
+      retainedUploads,
     });
-    await Promise.all(workers);
-    return progress;
-  })().finally(() => {
-    backfillPromise = null;
-  });
-  return backfillPromise;
+    progress.pruned += res.pruned;
+    progress.freedBytes += res.freedBytes;
+    skipped += res.skipped;
+    keptSharedBlobs += res.keptSharedBlobs;
+    progress.done += chunk.length;
+    onProgress?.({ ...progress });
+  }
+  return { ...progress, skipped, keptSharedBlobs };
 }
 
 export function fmtBytes(n: number): string {

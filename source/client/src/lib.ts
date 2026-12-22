@@ -1,3 +1,4 @@
+// 客户端类型与小工具（Book/Entity 类型、格式化、模块定义）。
 import type { ApiResponse } from "./api";
 import type { api } from "./api";
 
@@ -124,6 +125,7 @@ export function entityPayload(e: Entity, patch: Partial<Entity> & { data?: Recor
     sortOrder: patch.sortOrder ?? e.sortOrder,
     data: patch.data ?? e.data,
     imageKey: patch.imageKey !== undefined ? patch.imageKey : e.imageKey,
+    imageId: patch.imageId !== undefined ? patch.imageId : e.imageId,
   };
 }
 
@@ -179,6 +181,7 @@ export function bookPayload(b: Book, patch: Partial<Book>) {
     ending: patch.ending ?? b.ending,
     endingLocked: patch.endingLocked ?? b.endingLocked,
     coverKey: patch.coverKey !== undefined ? patch.coverKey : b.coverKey,
+    coverImageId: patch.coverImageId !== undefined ? patch.coverImageId : b.coverImageId,
     archived: patch.archived ?? b.archived,
   };
 }
