@@ -1,11 +1,11 @@
+// 通用 UI 件：toast、useMut（统一失效缓存+失败提示）、Modal/ConfirmModal、
+// 按钮/输入样式、归档切换、相片弹窗。删除确认统一走 ConfirmModal。
 import {
 createContext, useCallback, useContext, useEffect, useRef, useState,
 type ReactNode,
 } from "react";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { fileToBase64 } from "@hatch/space-sdk/client";
-import { api } from "./api";
-import { capOriginal, ensureVariants, pickUrl, type ImageSet } from "./images";
+import { generateBookImage, pickUrl, retainSpec, uploadBookImageFile, type ImageCategory, type ImageSet } from "./images";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
 
@@ -116,9 +116,9 @@ export function ConfirmModal({
     <Modal title={title} onClose={onCancel}>
       <p className="text-base leading-relaxed">{body}</p>
       <div className="mt-5 flex justify-end gap-2">
-        <button type="button" className={btnCls} onClick={onCancel}>取消</button>
+        <button type="button" className={btnCls} disabled={pending} onClick={onCancel}>取消</button>
         <button type="button" className={primaryBtnCls} disabled={pending} onClick={onConfirm}>
-          {pending ? "处理中…" : confirmLabel}
+          {pending ? "删除中…" : confirmLabel}
         </button>
       </div>
     </Modal>
@@ -188,10 +188,13 @@ export function SectionTitle({ children, right }: { children: ReactNode; right?:
 export interface ImageValue {
   key: string | null;
   url: string | null;
+  /** 图片编号（登记表 id）：记录保存时存编号。 */
+  imageId?: string | null;
 }
 
 export function ImagePicker({
   label, value, onChange, orientation = "portrait", genPlaceholder, aspect = "aspect-[3/4]",
+  bookId = null, category = "other", purpose = "",
 }: {
   label: string;
   value: ImageValue;
@@ -199,6 +202,10 @@ export function ImagePicker({
   orientation?: "square" | "landscape" | "portrait";
   genPlaceholder: string;
   aspect?: string;
+  /** 相片登记绑定到哪本书；分类决定保留档（封面/地图800，其余320）。 */
+  bookId?: number | null;
+  category?: ImageCategory;
+  purpose?: string;
 }) {
   const toast = useToast();
   const fileRef = useRef<HTMLInputElement>(null);
@@ -209,22 +216,10 @@ export function ImagePicker({
     if (!file) return;
     setBusy("upload");
     try {
-      // Compress before upload: original capped at 1600px WebP, plus
-      // thumb/medium tiers so list pages never download the big file.
-      const capped = await capOriginal(file);
-      const { dataBase64, mimeType } = await fileToBase64(
-        new File([capped], "image", { type: capped.type || file.type }),
-      );
-      const res = await api.uploadImage({ dataBase64, mimeType });
-      let preview = res.url;
-      try {
-        const v = await ensureVariants(res.key, capped);
-        preview = v.mediumUrl || preview;
-      } catch {
-        /* variants backfill on next open */
-      }
-      onChange({ key: res.key, url: preview });
-      toast("图片已上传并压缩");
+      // 统一上传：先按分类压到保留档，再走 uploadBookImage 登记绑定到书。
+      const res = await uploadBookImageFile(bookId, category, file, purpose);
+      onChange({ key: res.key, url: res.url, imageId: res.imageId });
+      toast(`相片已压缩（${retainSpec(category).label}）并登记`);
     } catch (e) {
       toast(e instanceof Error ? e.message : "上传失败，请重试");
     } finally {
@@ -240,17 +235,10 @@ export function ImagePicker({
     }
     setBusy("gen");
     try {
-      const res = await api.generateImage({ prompt: prompt.trim(), orientation });
-      let preview = res.url;
-      try {
-        // Derive thumb/medium from the fresh original right away.
-        const v = await ensureVariants(res.key, res.url);
-        preview = v.mediumUrl || preview;
-      } catch {
-        /* variants backfill on next open */
-      }
-      onChange({ key: res.key, url: preview });
-      toast("图片已生成");
+      // AI 生成与手动上传同一套：生成临时原图 → 压缩到保留档 → 统一接口登记 → 删临时原图。
+      const res = await generateBookImage(bookId, category, prompt.trim(), orientation, purpose);
+      onChange({ key: res.key, url: res.url, imageId: res.imageId });
+      toast(`图片已生成并压缩（${retainSpec(category).label}）`);
     } catch (e) {
       toast(e instanceof Error ? e.message : "生成失败，请重试");
     } finally {
@@ -275,7 +263,7 @@ export function ImagePicker({
               {busy === "upload" ? "上传中…" : "本地上传"}
             </button>
             {value.key ? (
-              <button type="button" className={btnCls} disabled={busy !== ""} onClick={() => onChange({ key: null, url: null })}>
+              <button type="button" className={btnCls} disabled={busy !== ""} onClick={() => onChange({ key: null, url: null, imageId: null })}>
                 移除
               </button>
             ) : null}
@@ -301,7 +289,7 @@ export function ImagePicker({
               {busy === "gen" ? "生成中…" : "AI 生成"}
             </button>
           </div>
-          <p className="text-xs text-[var(--faint)]">可以本地上传，也可以写一句画面描述让 Muse 生成后放进来。图片会自动压缩成小图，列表页只加载小图，点开才看高清原图。</p>
+          <p className="text-xs text-[var(--faint)]">可以本地上传，也可以写一句画面描述让 Muse 生成。相片只保留一档（{retainSpec(category).label}），不留原图；点开弹窗看的也是这一档。</p>
         </div>
       </div>
     </div>
@@ -326,11 +314,9 @@ export function Avatar({ name, url, size = 44 }: { name: string; url: string | n
 /* ---------- tiered image rendering ---------- */
 
 /**
- * Renders the right tier for the slot (thumb for walls, medium for detail)
- * with srcset so the browser can pick, native lazy loading so off-screen
- * images in a wall of hundreds never download, and the LQIP blur painted
- * underneath while the tier loads. `zoomable` opens the original full-size
- * (the only moment the ~600KB file is fetched).
+ * 渲染保留档相片（单档存储，thumb/medium 槽位只是兼容旧数据），
+ * lazy 加载 + LQIP 模糊占位。`zoomable` 点开进弹窗看图，
+ * 弹窗里显示的也是保留档（不保留原图）。
  */
 export function SmartImg({
   set, alt, tier = "thumb", sizes, className, eager, zoomable,
@@ -350,6 +336,9 @@ export function SmartImg({
   const srcSet = [
     set.thumb ? `${set.thumb} 320w` : null,
     set.medium && set.medium !== set.thumb ? `${set.medium} 800w` : null,
+    set.original && set.original !== set.thumb && set.original !== set.medium
+      ? `${set.original} 800w`
+      : null,
   ]
     .filter(Boolean)
     .join(", ");
@@ -370,12 +359,13 @@ export function SmartImg({
       }}
     />
   );
-  if (!zoomable || !set.original) return img;
+  const retainedUrl = set.original ?? set.medium ?? set.thumb;
+  if (!zoomable || !retainedUrl) return img;
   return (
     <>
       <button
         type="button"
-        aria-label={`查看高清原图：${alt}`}
+        aria-label={`弹窗查看相片：${alt}`}
         className="block h-full w-full cursor-zoom-in"
         onClick={(e) => {
           e.stopPropagation();
@@ -386,21 +376,31 @@ export function SmartImg({
       </button>
       {zoom ? (
         <div
-          className="fixed inset-0 z-[95] flex items-center justify-center bg-black/90 p-4"
+          className="fixed inset-0 z-[95] flex items-end justify-center bg-black/70 p-0 sm:items-center sm:p-6"
           role="dialog"
           aria-modal="true"
-          aria-label={`${alt}高清原图`}
+          aria-label={`${alt}相片弹窗`}
           onClick={() => setZoom(false)}
         >
-          <img src={set.original} alt={alt} className="max-h-full max-w-full object-contain" />
-          <button
-            type="button"
-            aria-label="关闭大图"
-            className="absolute right-4 top-4 flex h-10 w-10 items-center justify-center rounded-full bg-black/60 text-2xl text-white"
-            onClick={() => setZoom(false)}
+          <div
+            className="fade-in flex max-h-[94dvh] w-full max-w-2xl flex-col overflow-hidden rounded-t-2xl border border-[var(--border)] bg-[var(--surface)] shadow-2xl sm:rounded-2xl"
+            onClick={(e) => e.stopPropagation()}
           >
-            ×
-          </button>
+            <div className="flex items-center gap-2 border-b border-[var(--border)] px-4 py-3">
+              <h3 className="font-serif-cn min-w-0 flex-1 truncate text-base font-bold">{alt}</h3>
+              <button
+                type="button"
+                aria-label="关闭相片弹窗"
+                className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full text-xl text-[var(--dim)] hover:bg-[var(--surface-2)]"
+                onClick={() => setZoom(false)}
+              >
+                ×
+              </button>
+            </div>
+            <div className="flex min-h-0 flex-1 items-center justify-center bg-[var(--bg-2)] p-3">
+              <img src={retainedUrl} alt={alt} className="max-h-[76dvh] w-auto max-w-full rounded-lg object-contain" />
+            </div>
+          </div>
         </div>
       ) : null}
     </>

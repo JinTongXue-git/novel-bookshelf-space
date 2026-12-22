@@ -125,3 +125,91 @@ select.w-auto { width: auto; }
   color: var(--ce-placeholder, var(--faint));
   pointer-events: none;
 }
+
+/* Markdown 文档所见即所得编辑区（Tiptap）：打开即排版好的文档，点哪改哪 */
+.doc-editor-body {
+  outline: none;
+  font-size: 17px;
+  line-height: 1.9;
+  color: var(--text);
+  min-height: 46dvh;
+  caret-color: var(--gold);
+}
+.doc-editor-body > *:first-child { margin-top: 0; }
+.doc-editor-body h1 {
+  font-family: var(--serif);
+  font-size: 30px;
+  font-weight: 900;
+  line-height: 1.35;
+  margin: 0 0 18px;
+}
+.doc-editor-body h2 {
+  font-family: var(--serif);
+  font-size: 23px;
+  font-weight: 800;
+  line-height: 1.4;
+  margin: 30px 0 10px;
+}
+.doc-editor-body h3 {
+  font-size: 19px;
+  font-weight: 700;
+  line-height: 1.45;
+  margin: 24px 0 8px;
+}
+.doc-editor-body h4, .doc-editor-body h5, .doc-editor-body h6 {
+  font-size: 17px;
+  font-weight: 700;
+  margin: 20px 0 6px;
+}
+.doc-editor-body p { margin: 0 0 12px; }
+.doc-editor-body ul, .doc-editor-body ol { margin: 0 0 14px; padding-left: 1.5em; }
+.doc-editor-body ul { list-style: disc; }
+.doc-editor-body ol { list-style: decimal; }
+.doc-editor-body li { margin: 4px 0; }
+.doc-editor-body li > p { margin: 0; }
+.doc-editor-body blockquote {
+  margin: 0 0 14px;
+  padding: 2px 0 2px 14px;
+  border-left: 3px solid var(--gold);
+  color: var(--dim);
+}
+.doc-editor-body blockquote p { margin: 0 0 6px; }
+.doc-editor-body code {
+  font-family: ui-monospace, monospace;
+  font-size: 0.88em;
+  background: var(--surface-2);
+  border-radius: 5px;
+  padding: 1px 5px;
+}
+.doc-editor-body pre {
+  background: var(--bg-2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 14px 16px;
+  overflow-x: auto;
+  margin: 0 0 14px;
+  line-height: 1.6;
+}
+.doc-editor-body pre code { background: none; padding: 0; }
+.doc-editor-body hr {
+  border: none;
+  border-top: 1px solid var(--border-2);
+  margin: 26px 0;
+}
+.doc-editor-body a { color: var(--gold); text-decoration: underline; }
+.doc-editor-body table {
+  border-collapse: collapse;
+  width: 100%;
+  margin: 0 0 16px;
+  font-size: 15px;
+  line-height: 1.6;
+}
+.doc-editor-body th, .doc-editor-body td {
+  border: 1px solid var(--border-2);
+  padding: 7px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+.doc-editor-body th { background: var(--surface-2); font-weight: 700; }
+.doc-editor-body .selectedCell { background: var(--gold-soft); }
+.doc-editor-body img { max-width: 100%; border-radius: 10px; }
