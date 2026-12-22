@@ -1,3 +1,5 @@
+// 人物页：人物卡墙（定妆图/分层/势力/状态）、详情编辑、人物多图。
+// 点相片进弹窗看保留档（宽320）；归档只是隐藏不删除。
 import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
@@ -5,7 +7,7 @@ import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
 import { TIERS, archiveViewMatch, dstr, entityArchived, entityPayload, type ArchiveView, type Entity } from "./lib";
 import { defaultPortraitSet } from "./art";
-import { ensureVariants, entityImageSet, pickUrl } from "./images";
+import { entityImageSet, generateBookImage, pickUrl } from "./images";
 import {
 ArchiveIcon, ArchiveToggle, Avatar, ConfirmModal, Empty, Field, ImagePicker, Modal, SectionTitle, SmartImg,
 btnCls, chipCls, inputCls, primaryBtnCls, useIncremental, useMut, useToast, type ImageValue,
@@ -14,7 +16,7 @@ btnCls, chipCls, inputCls, primaryBtnCls, useIncremental, useMut, useToast, type
 const FIELDS = actionFields<typeof Actions>();
 
 const CHAR_FIELDS: { key: string; label: string; placeholder: string; rows?: number }[] = [
-  { key: "identity", label: "身份", placeholder: "如：宗门外门弟子 / 亡国公主" },
+  { key: "identity", label: "身份", placeholder: "如：青云宗外门弟子 / 亡国公主" },
   { key: "age", label: "年龄", placeholder: "如：17 岁（出场时）" },
   { key: "appearance", label: "外貌", placeholder: "长相、标志性特征、常穿什么", rows: 2 },
   { key: "personality", label: "性格", placeholder: "核心性格 + 缺陷", rows: 2 },
@@ -43,7 +45,7 @@ export function CharacterEditor({
   const [bio, setBio] = useState(character?.body ?? "");
   const [tags, setTags] = useState(character?.tags ?? "");
   const [data, setData] = useState<Record<string, unknown>>({ ...(character?.data ?? {}) });
-  const [img, setImg] = useState<ImageValue>({ key: character?.imageKey ?? null, url: character?.imageMediumUrl ?? character?.imageUrl ?? (character ? pickUrl(defaultPortraitSet(character.title), "medium") : null) });
+  const [img, setImg] = useState<ImageValue>({ key: character?.imageKey ?? null, url: character?.imageMediumUrl ?? character?.imageUrl ?? (character ? pickUrl(defaultPortraitSet(character.title), "medium") : null), imageId: character?.imageId ?? null });
   const [error, setError] = useState("");
   const [newImgLabel, setNewImgLabel] = useState("");
 
@@ -52,7 +54,7 @@ export function CharacterEditor({
       const payload = {
         bookId, kind: "character", title: name.trim(), category: faction.trim(),
         status: tier, body: bio, tags, sortOrder: character?.sortOrder ?? 9999,
-        data, imageKey: img.key,
+        data, imageKey: img.key, imageId: img.imageId ?? null,
       };
       if (character) return await api.updateEntity({ id: character.id, ...payload });
       return await api.createEntity(payload);
@@ -61,11 +63,11 @@ export function CharacterEditor({
   );
 
   const addImage = useMut(
-    (args: { key: string; label: string }) =>
+    (args: { key: string; label: string; imageId?: string | null }) =>
       api.createEntity({
         bookId, kind: "char_image", title: args.label, category: "", status: "",
         body: "", tags: "", sortOrder: 0,
-        data: { characterId: character?.id }, imageKey: args.key,
+        data: { characterId: character?.id }, imageKey: args.key, imageId: args.imageId ?? null,
       }),
     { success: "人物图已添加" },
   );
@@ -73,13 +75,14 @@ export function CharacterEditor({
   const setMain = useMut(
     (key: string) => {
       if (!character) throw new Error("先保存人物");
-      return api.updateEntity(entityPayload(character, { imageKey: key }));
+      const found = charImages.find((i) => i.imageKey === key);
+      return api.updateEntity(entityPayload(character, { imageKey: key, imageId: found?.imageId ?? null }));
     },
     {
       success: "已设为主图",
       onSuccess: (_res, key) => {
         const found = charImages.find((i) => i.imageKey === key);
-        setImg({ key, url: found?.imageMediumUrl ?? found?.imageUrl ?? img.url });
+        setImg({ key, url: found?.imageMediumUrl ?? found?.imageUrl ?? img.url, imageId: found?.imageId ?? null });
       },
     },
   );
@@ -93,6 +96,9 @@ export function CharacterEditor({
           onChange={setImg}
           orientation="portrait"
           genPlaceholder="描述人物形象，如：17岁少年剑客，青衫束发，玄幻立绘"
+          bookId={bookId}
+          category="character"
+          purpose="character"
         />
         <div className="grid gap-4 sm:grid-cols-3">
           <Field label="姓名">
@@ -104,7 +110,7 @@ export function CharacterEditor({
             </select>
           </Field>
           <Field label="势力 / 阵营">
-            <input {...FIELDS.createEntity.category} aria-label="势力" className={inputCls} placeholder="如：某某宗门" value={faction} onChange={(e) => setFaction(e.target.value)} />
+            <input {...FIELDS.createEntity.category} aria-label="势力" className={inputCls} placeholder="如：青云宗" value={faction} onChange={(e) => setFaction(e.target.value)} />
           </Field>
         </div>
         <Field label="人物小传">
@@ -167,12 +173,15 @@ export function CharacterEditor({
                 value={{ key: null, url: null }}
                 onChange={(v) => {
                   if (v.key) {
-                    addImage.mutate({ key: v.key, label: newImgLabel.trim() });
+                    addImage.mutate({ key: v.key, label: newImgLabel.trim(), imageId: v.imageId ?? null });
                     setNewImgLabel("");
                   }
                 }}
                 orientation="portrait"
                 genPlaceholder={`描述${name || "这个人物"}的新造型`}
+                bookId={bookId}
+                category="character"
+                purpose="char_image"
               />
             </div>
           </div>
@@ -274,16 +283,12 @@ export function CharactersModule({
       setGenProgress(`正在生成头像 ${done + 1}/${noImage.length}：${c.title}`);
       try {
         const desc = [dstr(c, "appearance"), dstr(c, "identity"), c.category].filter(Boolean).join("，");
-        const res = await api.generateImage({
-          prompt: `小说人物立绘：${c.title}${desc ? `，${desc}` : ""}，半身像，精致插画风`,
-          orientation: "portrait",
-        });
-        try {
-          await ensureVariants(res.key, res.url);
-        } catch {
-          /* variants backfill on next open */
-        }
-        await api.updateEntity(entityPayload(c, { imageKey: res.key }));
+        const res = await generateBookImage(
+          bookId, "character",
+          `小说人物立绘：${c.title}${desc ? `，${desc}` : ""}，半身像，精致插画风`,
+          "portrait", "character",
+        );
+        await api.updateEntity(entityPayload(c, { imageKey: res.key, imageId: res.imageId }));
         done += 1;
       } catch {
         toast(`${c.title} 的头像生成失败，跳过`);
@@ -361,40 +366,36 @@ export function CharactersModule({
             return (
               <article key={c.id} className="flex flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)]">
                 <div className="relative shrink-0">
+                  <div className="aspect-[4/3] w-full bg-[var(--bg-2)]">
+                    {entityImageSet(c, defaultPortraitSet(c.title)) ? (
+                      <SmartImg
+                        set={entityImageSet(c, defaultPortraitSet(c.title)) as NonNullable<ReturnType<typeof entityImageSet>>}
+                        alt={`${c.title}人物图`}
+                        tier="thumb"
+                        sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw"
+                        zoomable
+                        className="h-full w-full object-cover object-[center_18%]"
+                      />
+                    ) : (
+                      <div className="flex h-full flex-col items-center justify-center gap-1">
+                        <span aria-hidden className="font-serif-cn text-5xl font-black text-[var(--gold)]">{c.title.slice(0, 1)}</span>
+                        <span className="text-xs text-[var(--faint)]">暂无人物图</span>
+                      </div>
+                    )}
+                  </div>
+                  <span className="font-serif-cn pointer-events-none absolute left-2 top-2 max-w-[calc(100%-3.5rem)] truncate rounded-md bg-black/55 px-2 py-0.5 text-base font-bold leading-6 text-[#fff7ee] backdrop-blur-sm">
+                    {c.title}
+                  </span>
                   <button
                     type="button"
                     aria-label={`编辑人物 ${c.title}`}
-                    title="点图片编辑"
-                    className="block w-full cursor-pointer text-left"
+                    title="编辑人物"
+                    className="absolute bottom-2 right-2 flex h-9 w-9 items-center justify-center rounded-full bg-black/55 text-[#fff7ee] backdrop-blur-sm transition hover:bg-[var(--gold)] hover:text-black"
                     onClick={() => setEditing(c)}
                   >
-                    <div className="aspect-[4/3] w-full bg-[var(--bg-2)]">
-                      {entityImageSet(c, defaultPortraitSet(c.title)) ? (
-                        <SmartImg
-                          set={entityImageSet(c, defaultPortraitSet(c.title)) as NonNullable<ReturnType<typeof entityImageSet>>}
-                          alt={`${c.title}人物图`}
-                          tier="thumb"
-                          sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw"
-                          className="h-full w-full object-cover object-[center_18%]"
-                        />
-                      ) : (
-                        <div className="flex h-full flex-col items-center justify-center gap-1">
-                          <span aria-hidden className="font-serif-cn text-5xl font-black text-[var(--gold)]">{c.title.slice(0, 1)}</span>
-                          <span className="text-xs text-[var(--faint)]">暂无人物图</span>
-                        </div>
-                      )}
-                    </div>
-                    <span className="font-serif-cn absolute left-2 top-2 max-w-[calc(100%-3.5rem)] truncate rounded-md bg-black/55 px-2 py-0.5 text-base font-bold leading-6 text-[#fff7ee] backdrop-blur-sm">
-                      {c.title}
-                    </span>
-                    <span
-                      aria-hidden
-                      className="absolute bottom-2 right-2 flex h-7 w-7 items-center justify-center rounded-full bg-black/50 text-[#fff7ee] backdrop-blur-sm"
-                    >
-                      <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
-                        <path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
-                      </svg>
-                    </span>
+                    <svg aria-hidden width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" strokeLinejoin="round">
+                      <path d="M17 3a2.8 2.8 0 1 1 4 4L7.5 20.5 2 22l1.5-5.5Z" />
+                    </svg>
                   </button>
                   <button
                     type="button"
@@ -506,7 +507,7 @@ export function CharactersModule({
                 </select>
               </Field>
               <Field label="统一势力（可选）">
-                <input {...FIELDS.bulkCreateCharacters.faction} aria-label="批量势力" className={inputCls} placeholder="如：某某宗门" value={bulkFaction} onChange={(e) => setBulkFaction(e.target.value)} />
+                <input {...FIELDS.bulkCreateCharacters.faction} aria-label="批量势力" className={inputCls} placeholder="如：青云宗" value={bulkFaction} onChange={(e) => setBulkFaction(e.target.value)} />
               </Field>
             </div>
             <div className="flex justify-end gap-2">

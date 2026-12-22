@@ -1,8 +1,10 @@
+// 七图鉴共用页（法宝/功法/植物/符箓/丹药/传承/宗门）：卡墙、详情、
+// 登场状态（已登场/传闻中/未登场）、归档切换。点相片进弹窗看保留档。
 import { useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
 import { defaultPortraitSet } from "./art";
-import { ensureVariants, entityImageSet } from "./images";
+import { entityImageSet, generateBookImage } from "./images";
 import {
 ARTIFACT_CATEGORIES, GRADE_FILTER_KEYWORDS, INHERITANCE_CATEGORIES, PILL_CATEGORIES,
 PLANT_CATEGORIES, SECT_CATEGORIES, TALISMAN_CATEGORIES, TECHNIQUE_CATEGORIES,
@@ -57,22 +59,22 @@ const ATLAS_CONFIG: Record<AtlasKind, AtlasConfig> = {
     addLabel: "收一件法宝", searchLabel: "搜索法宝", searchPlaceholder: "搜法宝名、持有者、来历…",
     categoryLabel: "形制", allCategories: "全部形制", holderLabel: "持有者", holderVerb: "持有",
     gradeLabel: "品阶", originLabel: "来历", chapterLabel: "出现",
-    titleLabel: "法宝名称（中文）", titlePlaceholder: "如：青铜古塔碎片",
+    titleLabel: "法宝名称（中文）", titlePlaceholder: "如：九层残塔碎片",
     gradePlaceholder: "如：凡铁剑 / 品阶不明，疑似上古法宝残片", originPlaceholder: "从哪来、谁炼的、哪一脉传承",
-    holderPlaceholder: "现在在谁手里", chapterPlaceholder: "如：第6章得此宝",
+    holderPlaceholder: "现在在谁手里", chapterPlaceholder: "如：第6章得碎片",
     bodyLabel: "图鉴介绍", bodyPlaceholder: "威力、限制、代价、与剧情的牵连",
     emptyText: "法宝图鉴还是空的。第一件登场的法宝收进来，品阶、来历、持有者写清。",
     emptyAction: "收第一件法宝", defaultCategory: "剑",
-    imageLabel: "法宝图", genPlaceholder: "描述法宝画面，如：裂纹的青铜古塔，雾中悬浮",
+    imageLabel: "法宝图", genPlaceholder: "描述法宝画面，如：裂纹的九层青铜残塔，雾中悬浮",
   },
   technique_atlas: {
     categories: TECHNIQUE_CATEGORIES,
-    intro: "各种具体功法与修炼书籍——功法是招式与法门，不是修炼体系；体系与流派去传承图鉴。品阶、能修到的境界、完整度（残篇/完整/圆满）三样分开标，品阶体系按本书设定填写。",
+    intro: "各种具体功法与修炼书籍——功法是招式与法门，不是修炼体系；体系与流派去传承图鉴。各体系皆可与大道争锋，不存在剑修独强。功法品阶走天梯：黄阶最低，玄、地、天、仙阶往上，帝阶最高，每阶分下/中/上品；玄苍界上限天阶下品，大界域上限仙阶中品，真仙界才补全到帝阶，另有世界初开孕育、与帝阶同级的界生功法。品阶、能修到的境界、完整度（残篇/完整/圆满）三样分开标。",
     addLabel: "收一门功法", searchLabel: "搜索功法", searchPlaceholder: "搜功法名、修炼者、体系…",
     categoryLabel: "体系", allCategories: "全部体系", holderLabel: "修炼者", holderVerb: "修炼",
     gradeLabel: "品阶", originLabel: "来历", chapterLabel: "出现",
-    titleLabel: "功法 / 修炼书籍名称（中文）", titlePlaceholder: "如：《某某剑诀》",
-    gradePlaceholder: "品阶·完整度·境界，如：黄阶下品·残篇·只到炼气", originPlaceholder: "哪一脉传下来的",
+    titleLabel: "功法 / 修炼书籍名称（中文）", titlePlaceholder: "如：《青崖剑诀》",
+    gradePlaceholder: "天梯品阶·完整度·境界，如：黄阶下品·残篇·只到炼气（玄苍界上限天阶下品）", originPlaceholder: "哪一脉传下来的",
     holderPlaceholder: "谁在练这一门", chapterPlaceholder: "如：第1章",
     bodyLabel: "图鉴介绍", bodyPlaceholder: "练法、威力、限制、代价",
     emptyText: "功法图鉴还是空的。第一本修炼书籍、第一门功法收进来。",
@@ -85,13 +87,13 @@ const ATLAS_CONFIG: Record<AtlasKind, AtlasConfig> = {
     addLabel: "收一株灵植", searchLabel: "搜索植物", searchPlaceholder: "搜植物名、产地、用途…",
     categoryLabel: "类别", allCategories: "全部类别", holderLabel: "产地 / 采药人", holderVerb: "产于",
     gradeLabel: "品阶", originLabel: "来历", chapterLabel: "出现",
-    titleLabel: "植物名称（中文）", titlePlaceholder: "如：赤色灵芝",
+    titleLabel: "植物名称（中文）", titlePlaceholder: "如：赤髓芝",
     gradePlaceholder: "如：疗伤灵药 / 百年火候", originPlaceholder: "长在哪里、谁采谁卖",
-    holderPlaceholder: "产地，或现在谁手里", chapterPlaceholder: "如：第3章药铺购得",
+    holderPlaceholder: "产地，或现在谁手里", chapterPlaceholder: "如：第3章药铺",
     bodyLabel: "图鉴介绍", bodyPlaceholder: "药性、采摘讲究、副作用、与剧情的牵连",
     emptyText: "植物图鉴还是空的。第一株登场的灵药收进来，产地与药性写清。",
     emptyAction: "收第一株灵植", defaultCategory: "疗伤灵药",
-    imageLabel: "植物图", genPlaceholder: "描述植物画面，如：赤红灵芝生于雾中石缝",
+    imageLabel: "植物图", genPlaceholder: "描述植物画面，如：赤红灵芝生于雾中青崖石缝",
   },
   talisman_atlas: {
     categories: TALISMAN_CATEGORIES,
@@ -115,7 +117,7 @@ const ATLAS_CONFIG: Record<AtlasKind, AtlasConfig> = {
     gradeLabel: "品阶", originLabel: "丹方来历", chapterLabel: "出现",
     titleLabel: "丹药名称（中文）", titlePlaceholder: "如：筑基丹",
     gradePlaceholder: "如：下品疗伤丹 / 丹成九品", originPlaceholder: "丹方从哪来、谁炼的",
-    holderPlaceholder: "谁炼的，或现在谁手里", chapterPlaceholder: "如：第2章告示提及",
+    holderPlaceholder: "谁炼的，或现在谁手里", chapterPlaceholder: "如：第2章听风墙告示",
     bodyLabel: "图鉴介绍", bodyPlaceholder: "功效、丹毒、服用讲究、价格行情",
     emptyText: "丹药图鉴还是空的。第一味登场的丹收进来，功效与丹毒写清。",
     emptyAction: "收第一味丹药", defaultCategory: "疗伤丹",
@@ -127,7 +129,7 @@ const ATLAS_CONFIG: Record<AtlasKind, AtlasConfig> = {
     addLabel: "收一条传承", searchLabel: "搜索传承", searchPlaceholder: "搜传承名、势力、完整度…",
     categoryLabel: "传承类别", allCategories: "全部传承", holderLabel: "掌握势力", holderVerb: "掌握",
     gradeLabel: "完整度", originLabel: "源流", chapterLabel: "势力层级",
-    titleLabel: "传承名称（中文）", titlePlaceholder: "如：某某家族剑道传承",
+    titleLabel: "传承名称（中文）", titlePlaceholder: "如：青崖沈氏剑道传承",
     gradePlaceholder: "如：单条残缺（只到炼气）/ 单条完整（至金丹）/ 多条完整（至化神）",
     originPlaceholder: "源头在哪、怎么传下来的、断过没有",
     holderPlaceholder: "哪个家族/宗门/族群掌握", chapterPlaceholder: "如：边缘家族 / 上层家族 / 大宗门",
@@ -138,13 +140,13 @@ const ATLAS_CONFIG: Record<AtlasKind, AtlasConfig> = {
   },
   sect_atlas: {
     categories: SECT_CATEGORIES,
-    intro: "宗门与势力按坐镇境界与传承条数分级，层级划分按本书设定填写：家族、小宗门、中型宗门、大宗门、圣地大教，逐级往上收。",
+    intro: "只论玄苍界：宗门按坐镇境界与传承条数分级——家族筑基坐镇、功法残缺，小宗门金丹坐镇、单条传承，中型宗门元婴坐镇、数条传承，大宗门化神坐镇、多条完整传承，圣地大教只留传说。",
     addLabel: "收一个势力", searchLabel: "搜索宗门势力", searchPlaceholder: "搜势力名、层级、辖境…",
     categoryLabel: "势力类别", allCategories: "全部势力", holderLabel: "辖境", holderVerb: "辖",
     gradeLabel: "层级 / 坐镇境界", originLabel: "传承条数", chapterLabel: "上属势力",
-    titleLabel: "宗门 / 势力名称（中文）", titlePlaceholder: "如：某某宗",
+    titleLabel: "宗门 / 势力名称（中文）", titlePlaceholder: "如：玄衡宗",
     gradePlaceholder: "如：大宗门 · 化神坐镇（只闻其名）", originPlaceholder: "如：多条完整传承（剑/扇/琴/丹/符/阵）",
-    holderPlaceholder: "如：辖境数千里，主角家乡在其边缘", chapterPlaceholder: "如：名义上属上宗，听调不听宣",
+    holderPlaceholder: "如：辖境数千里，青崖镇在其西南极边缘", chapterPlaceholder: "如：名义上属玄衡宗，听调不听宣",
     bodyLabel: "图鉴介绍", bodyPlaceholder: "与上下层的关系、纳贡名分、传承干涉、与剧情的牵连",
     emptyText: "宗门图鉴还是空的。先收主角所在的家族，再往上宗、大宗门补。",
     emptyAction: "收第一个势力", defaultCategory: "修仙家族",
@@ -245,6 +247,7 @@ export function AtlasModule({
     else sections.push({ key: k, items: [e] });
   }
   const missingImage = items.filter((e) => !e.imageKey && !defaultPortraitSet(e.title) && !entityArchived(e));
+  const pendingRegen = items.filter((e) => dstr(e, "imgStyle") !== "bright2").length;
 
   async function batchGenerate() {
     if (!missingImage.length) return;
@@ -252,16 +255,12 @@ export function AtlasModule({
     for (const e of missingImage) {
       setGenProgress(`正在生成图鉴图 ${done + 1}/${missingImage.length}：${e.title}`);
       try {
-        const res = await api.generateImage({
-          prompt: `中国玄幻彩色插画：${e.title}（${e.category}${dstr(e, "grade") ? `，品阶：${dstr(e, "grade")}` : ""}）。${e.body.replace(/\s+/g, "").slice(0, 80)}。色彩鲜亮鲜艳、阳光明亮通透，不要灰暗水墨；外观独一无二。无人物特写、无文字、无水印，竖版构图。`,
-          orientation: "portrait",
-        });
-        try {
-          await ensureVariants(res.key, res.url);
-        } catch {
-          /* variants backfill on next open */
-        }
-        await api.updateEntity(entityPayload(e, { imageKey: res.key }));
+        const res = await generateBookImage(
+          bookId, "atlas",
+          `中国玄幻彩色插画：${e.title}（${e.category}${dstr(e, "grade") ? `，品阶：${dstr(e, "grade")}` : ""}）。${e.body.replace(/\s+/g, "").slice(0, 80)}。色彩鲜亮鲜艳、阳光明亮通透，不要灰暗水墨；外观独一无二。无人物特写、无文字、无水印，竖版构图。`,
+          "portrait", kind,
+        );
+        await api.updateEntity(entityPayload(e, { imageKey: res.key, imageId: res.imageId }));
         done += 1;
       } catch {
         toast(`${e.title} 的图片生成失败，跳过`);
@@ -269,6 +268,28 @@ export function AtlasModule({
     }
     setGenProgress("");
     toast(`批量补图完成：${done}/${missingImage.length} 张`);
+    void qc.invalidateQueries({ queryKey: ["book"] });
+    void qc.invalidateQueries({ queryKey: ["books"] });
+  }
+
+  async function regenerateAll() {
+    let remaining = pendingRegen;
+    let guard = 0;
+    while (remaining > 0 && guard < 60) {
+      guard += 1;
+      setGenProgress(`正在重生图片（鲜亮版），还剩 ${remaining} 条…`);
+      try {
+        const res = await api.regenerateAtlasImages({ bookId, kind, maxImages: 8 });
+        remaining = res.remaining;
+        void qc.invalidateQueries({ queryKey: ["book"] });
+        if (res.generated === 0) break;
+      } catch {
+        toast("图片重生中断，已生成的保留，稍后再点继续");
+        break;
+      }
+    }
+    setGenProgress("");
+    if (remaining === 0) toast("本图鉴图片已全部重生为鲜亮版");
     void qc.invalidateQueries({ queryKey: ["book"] });
     void qc.invalidateQueries({ queryKey: ["books"] });
   }
@@ -281,19 +302,14 @@ export function AtlasModule({
         key={e.id}
         className={`relative h-full overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] ${archived ? "opacity-75" : ""}`}
       >
-        <button
-          type="button"
-          aria-label={`查看图鉴 ${e.title}`}
-          className="block h-full w-full text-left"
-          onClick={() => setDetail(e)}
-        >
-          <div className="relative aspect-[2/3] w-full bg-[var(--bg-2)]">
+        <div className="relative aspect-[2/3] w-full bg-[var(--bg-2)]">
             {img ? (
               <SmartImg
                 set={img}
                 alt={`${e.title}图鉴图`}
                 tier="thumb"
                 sizes="(min-width: 1024px) 280px, (min-width: 640px) 33vw, 50vw"
+                zoomable
                 className={`h-full w-full object-cover ${archived ? "opacity-70 saturate-50" : ""}`}
               />
             ) : (
@@ -305,9 +321,15 @@ export function AtlasModule({
               </div>
             )}
             {archived ? (
-              <span className="absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-xs font-semibold text-[var(--dim)]">已归档</span>
+              <span className="pointer-events-none absolute left-2 top-2 rounded-full bg-black/60 px-2 py-0.5 text-xs font-semibold text-[var(--dim)]">已归档</span>
             ) : null}
-          </div>
+        </div>
+        <button
+          type="button"
+          aria-label={`查看图鉴 ${e.title}`}
+          className="block w-full text-left"
+          onClick={() => setDetail(e)}
+        >
           <div className="p-3">
             <h3 className="font-serif-cn truncate text-lg font-bold">{e.title}</h3>
             <div className="mt-1 flex flex-wrap gap-1.5">
@@ -345,18 +367,13 @@ export function AtlasModule({
         className={`relative flex h-full flex-col overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] ${archived ? "opacity-75" : ""}`}
       >
         <div className="relative aspect-[2/3] w-full shrink-0 bg-[var(--bg-2)]">
-          <button
-            type="button"
-            aria-label={`查看图鉴 ${e.title}`}
-            className="absolute inset-0 block h-full w-full"
-            onClick={() => setDetail(e)}
-          >
-            {img ? (
+          {img ? (
               <SmartImg
                 set={img}
                 alt={`${e.title}图鉴图`}
                 tier="thumb"
                 sizes="(min-width: 1280px) 220px, (min-width: 640px) 33vw, 50vw"
+                zoomable
                 className={`h-full w-full object-cover ${archived ? "opacity-70 saturate-50" : ""}`}
               />
             ) : (
@@ -367,7 +384,6 @@ export function AtlasModule({
                 <span className="text-xs text-[var(--faint)]">{e.category}</span>
               </div>
             )}
-          </button>
           <span className="font-serif-cn pointer-events-none absolute left-2 top-2 max-w-[70%] truncate rounded-md bg-black/55 px-2 py-0.5 text-sm font-bold text-white backdrop-blur-sm">
             {e.title}
           </span>
@@ -406,7 +422,12 @@ export function AtlasModule({
             </svg>
           </button>
         </div>
-        <div className="flex min-h-0 flex-1 flex-col p-2.5">
+        <button
+          type="button"
+          aria-label={`查看图鉴 ${e.title}`}
+          className="flex min-h-0 flex-1 flex-col p-2.5 text-left"
+          onClick={() => setDetail(e)}
+        >
           <p className="truncate text-[13px] font-medium text-[var(--gold)]">
             {[dstr(e, "grade"), e.category].filter(Boolean).join(" · ")}
           </p>
@@ -416,7 +437,7 @@ export function AtlasModule({
           {e.body ? (
             <p className="mt-0.5 line-clamp-3 text-[13px] leading-snug text-[var(--dim)]">{e.body}</p>
           ) : null}
-        </div>
+        </button>
       </article>
     );
   }
@@ -466,6 +487,10 @@ export function AtlasModule({
         {missingImage.length ? (
           <button type="button" className={btnCls} disabled={genProgress !== ""} onClick={() => void batchGenerate()}>
             {genProgress || `为 ${missingImage.length} 条缺图生成图片`}
+          </button>
+        ) : pendingRegen > 0 ? (
+          <button type="button" className={btnCls} disabled={genProgress !== ""} onClick={() => void regenerateAll()}>
+            {genProgress || `重生本图鉴图片 · 鲜亮版（剩 ${pendingRegen} 条）`}
           </button>
         ) : null}
         <button type="button" className={primaryBtnCls} onClick={() => setEditing("new")}>

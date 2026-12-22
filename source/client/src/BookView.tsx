@@ -1,9 +1,11 @@
+// 书内页：左边栏（模块导航，Wong 定版不要乱动）+ 右侧模块分发。
+// 模块：总览/设定/人物/关系图/世界地图/大纲/章节/伏笔/时间线/图鉴/素材/审稿/发布/API 目录。
 import { useEffect, useMemo, useState, type ReactNode } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import {
-FORESHADOW_STATUSES, MATERIAL_CATEGORIES, MODULES, OUTLINE_LEVELS,
-OUTLINE_STATUSES, PUBLISH_CATEGORIES, REVIEW_STATUSES, SETTING_CATEGORIES,
+MATERIAL_CATEGORIES, MODULES,
+PUBLISH_CATEGORIES, REVIEW_STATUSES,
 chapterHeading, chapterNo, dnum, dstr, entityArchived, entityPayload, fmtDate, fmtWords,
 sortedChapters,
 type Book, type Entity, type ModuleKey,
@@ -14,13 +16,15 @@ ConfirmModal, Empty, SectionTitle, SmartImg, btnCls, chipCls, inputCls, primaryB
 import { EntityEditor, type EntityDraft, type FieldSpec } from "./editor";
 import { BookEditor } from "./Bookshelf";
 import { CharactersModule } from "./Characters";
-import { WorldMap } from "./WorldMap";
+import { WorldMapMerged, type MapSubPage } from "./map/WorldMapMerged";
 import { RelationshipGraph } from "./RelationshipGraph";
 import { AtlasModule } from "./Atlas";
 import { ApiCatalogModule } from "./ApiCatalog";
 import { defaultCoverSet } from "./art";
 import { bookCoverSet, entityImageSet } from "./images";
 import { ReaderModule } from "./Reader";
+import { ForeshadowDocs, OutlineDocs, SettingsDocs, TimelineDocs, isDocOf } from "./MarkdownDocs";
+import { exportBookPackageZip } from "./bookPackage";
 
 /* ---------- generic module list ---------- */
 
@@ -162,256 +166,6 @@ function GenericModule({ bookId, items, config, layout }: { bookId: number; item
   );
 }
 
-/* ---------- settings with secondary categories ---------- */
-
-const ALL_SETTINGS = "全部设定";
-
-function SettingsModule({
-  bookId, items, categoryEntities,
-}: {
-  bookId: number;
-  items: Entity[];
-  categoryEntities: Entity[];
-}) {
-  const [selected, setSelected] = useState<string>(() => {
-    try {
-      return localStorage.getItem(`novel-space-setting-cat-${bookId}`) || ALL_SETTINGS;
-    } catch {
-      return ALL_SETTINGS;
-    }
-  });
-  const [newCat, setNewCat] = useState("");
-  const [catError, setCatError] = useState("");
-  const [renaming, setRenaming] = useState<string | null>(null);
-  const [renameValue, setRenameValue] = useState("");
-
-  useEffect(() => {
-    try {
-      localStorage.setItem(`novel-space-setting-cat-${bookId}`, selected);
-    } catch {
-      /* storage unavailable */
-    }
-  }, [bookId, selected]);
-
-  // Preset categories + custom ones (registered via setting_category rows so
-  // an empty category survives, or simply used by an existing setting).
-  // A preset that was renamed away is hidden by a registry row.
-  const hidden = new Set(
-    categoryEntities.filter((e) => e.data.hidden === true).map((e) => e.title),
-  );
-  const custom = [
-    ...new Set([
-      ...categoryEntities.filter((e) => e.data.hidden !== true).map((e) => e.title),
-      ...items.map((e) => e.category).filter(Boolean),
-    ]),
-  ].filter((c) => !SETTING_CATEGORIES.includes(c));
-  const categories = [
-    ...SETTING_CATEGORIES.filter((c) => c !== "其他" && !hidden.has(c)),
-    ...custom,
-    ...(hidden.has("其他") ? [] : ["其他"]),
-  ];
-  const active = selected === ALL_SETTINGS || categories.includes(selected) ? selected : ALL_SETTINGS;
-  const countOf = (cat: string) =>
-    cat === ALL_SETTINGS ? items.length : items.filter((e) => e.category === cat).length;
-
-  const catIndex = (cat: string) => {
-    const i = categories.indexOf(cat);
-    return i === -1 ? categories.length : i;
-  };
-  const visibleItems = (active === ALL_SETTINGS ? [...items] : items.filter((e) => e.category === active)).sort(
-    (a, b) => catIndex(a.category) - catIndex(b.category) || a.sortOrder - b.sortOrder || a.id - b.id,
-  );
-
-  const createCat = useMut(
-    async (name: string) => {
-      const hiddenRow = categoryEntities.find((e) => e.title === name && e.data.hidden === true);
-      if (hiddenRow) return await api.deleteEntity({ id: hiddenRow.id });
-      return await api.createEntity({
-        bookId,
-        kind: "setting_category",
-        title: name,
-        category: "",
-        status: "",
-        body: "",
-        tags: "",
-        sortOrder: 0,
-        data: {},
-        imageKey: null,
-      });
-    },
-    {
-      success: "分类已建好",
-      onSuccess: (_res, name) => {
-        setSelected(name);
-        setNewCat("");
-        setCatError("");
-      },
-    },
-  );
-  const renameCat = useMut(
-    (args: { from: string; to: string }) => api.renameSettingCategory({ bookId, from: args.from, to: args.to }),
-    {
-      success: "分类名已改，该类设定已一起搬过去",
-      onSuccess: (_res, args) => {
-        setSelected(args.to);
-        setRenaming(null);
-        setCatError("");
-      },
-    },
-  );
-
-  function submitNewCat() {
-    const name = newCat.trim();
-    if (!name) {
-      setCatError("先写分类名");
-      return;
-    }
-    if (name === ALL_SETTINGS || categories.includes(name)) {
-      setCatError("这个分类已经有了");
-      return;
-    }
-    setCatError("");
-    createCat.mutate(name);
-  }
-
-  function submitRename(from: string) {
-    const to = renameValue.trim();
-    if (!to || to === from) {
-      setRenaming(null);
-      return;
-    }
-    if (to === ALL_SETTINGS) {
-      setCatError("不能改成「全部设定」");
-      return;
-    }
-    setCatError("");
-    renameCat.mutate({ from, to });
-  }
-
-  const rowCls = (cat: string) =>
-    `flex shrink-0 items-center gap-1 rounded-full border py-1 pl-3 pr-1.5 transition lg:w-full lg:rounded-lg lg:py-1.5 ${
-      active === cat
-        ? "border-[var(--accent)] bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
-        : "border-[var(--border)] text-[var(--dim)] hover:bg-[var(--surface)] hover:text-[var(--text)] lg:border-transparent"
-    }`;
-
-  return (
-    <div className="flex flex-col gap-4 lg:flex-row lg:items-start">
-      <aside aria-label="设定二级分类" className="shrink-0 lg:sticky lg:top-6 lg:w-52">
-        <nav aria-label="设定分类" className="no-scrollbar flex gap-1.5 overflow-x-auto pb-1 lg:flex-col lg:overflow-visible lg:pb-0">
-          {[ALL_SETTINGS, ...categories].map((cat) =>
-            renaming === cat ? (
-              <div key={cat} className="flex shrink-0 items-center gap-1 lg:w-full">
-                <input
-                  aria-label={`新的分类名（原「${cat}」）`}
-                  className={`${inputCls} min-w-28 flex-1 px-2 py-1.5`}
-                  value={renameValue}
-                  autoFocus
-                  onChange={(e) => setRenameValue(e.target.value)}
-                  onKeyDown={(e) => {
-                    if (e.key === "Enter") submitRename(cat);
-                    if (e.key === "Escape") setRenaming(null);
-                  }}
-                />
-                <button type="button" className={btnCls} disabled={renameCat.isPending} onClick={() => submitRename(cat)}>保存</button>
-                <button type="button" className={btnCls} onClick={() => setRenaming(null)}>取消</button>
-              </div>
-            ) : (
-              <div key={cat} className={rowCls(cat)}>
-                <button
-                  type="button"
-                  aria-current={active === cat ? "page" : undefined}
-                  aria-label={`只看「${cat}」分类的设定，共 ${countOf(cat)} 条`}
-                  className="flex min-w-0 flex-1 items-center gap-2 whitespace-nowrap text-left text-[15px]"
-                  onClick={() => setSelected(cat)}
-                >
-                  <span className="truncate">{cat}</span>
-                  <span className={`ml-auto rounded-full px-1.5 text-xs ${active === cat ? "bg-[var(--accent)] font-bold text-white" : "bg-[var(--surface-2)] text-[var(--faint)]"}`}>
-                    {countOf(cat)}
-                  </span>
-                </button>
-                {cat !== ALL_SETTINGS ? (
-                  <button
-                    type="button"
-                    aria-label={`改分类名：${cat}`}
-                    title="改分类名（该类设定一起搬）"
-                    className="flex h-7 w-7 shrink-0 items-center justify-center rounded-full text-sm text-[var(--faint)] hover:bg-[var(--surface-2)] hover:text-[var(--gold)]"
-                    onClick={() => {
-                      setRenaming(cat);
-                      setRenameValue(cat);
-                    }}
-                  >
-                    ✎
-                  </button>
-                ) : null}
-              </div>
-            ),
-          )}
-        </nav>
-        <div className="mt-2.5 flex items-center gap-1.5">
-          <input
-            aria-label="新分类名"
-            className={`${inputCls} min-w-0 flex-1 px-2.5 py-1.5`}
-            placeholder="新建分类名"
-            value={newCat}
-            onChange={(e) => setNewCat(e.target.value)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter") submitNewCat();
-            }}
-          />
-          <button type="button" className={btnCls} disabled={createCat.isPending} onClick={submitNewCat}>
-            ＋ 分类
-          </button>
-        </div>
-        {catError ? <p role="alert" className="mt-1.5 text-sm text-[var(--accent)]">{catError}</p> : null}
-        <p className="mt-2 hidden text-xs leading-relaxed text-[var(--faint)] lg:block">
-          点分类只看该类设定；每条设定的分类在编辑里改，也可直接输入新分类名。
-        </p>
-      </aside>
-
-      <div className="min-w-0 flex-1">
-        <GenericModule
-          key={active}
-          layout="masonry"
-          bookId={bookId}
-          items={visibleItems}
-          config={{
-            kind: "setting",
-            addLabel: "新增设定",
-            searchPlaceholder: active === ALL_SETTINGS ? "搜索设定：名称、分类、内容、标签…" : `在「${active}」里搜索设定…`,
-            searchKeys: (e) => [e.title, e.category, e.status, e.body, e.tags].join(" "),
-            emptyText:
-              active === ALL_SETTINGS
-                ? "设定圣经还是空的。修炼体系、世界尺度、势力宗门、地理秘境——写下来并锁定，写作时不自相矛盾。"
-                : `「${active}」分类下还没有设定。点「新增设定」，第一条就归到这一类。`,
-            defaults: { category: active === ALL_SETTINGS ? "修炼体系" : active, status: "草案" },
-            fields: [
-              {
-                key: "category",
-                label: "分类（二级栏目）",
-                type: "combo",
-                options: categories,
-                required: true,
-                hint: "选已有分类，或直接输入新分类名，保存后左边会自动出现",
-              },
-              { key: "title", label: "设定名称", required: true, placeholder: "如：境界体系 / 小地方的修炼体系" },
-              { key: "status", label: "状态", type: "select", options: ["草案", "已锁定"], hint: "锁定的设定之后改动会留版本记录" },
-              { key: "body", label: "设定内容", type: "textarea", rows: 8, placeholder: "规则写具体：能做什么、不能做什么、代价是什么、谁知道谁不知道" },
-              { key: "tags", label: "标签", placeholder: "用空格分隔" },
-            ],
-            quickActions: (e, act) =>
-              e.status !== "已锁定" ? (
-                <button type="button" className={btnCls} onClick={() => act({ status: "已锁定" })}>锁定这条设定</button>
-              ) : (
-                <button type="button" className={btnCls} onClick={() => act({ status: "草案" })}>解锁</button>
-              ),
-          }}
-        />
-      </div>
-    </div>
-  );
-}
-
 /* ---------- overview ---------- */
 
 function Overview({
@@ -423,16 +177,12 @@ function Overview({
   onWrite: (chapterId: number | null) => void;
 }) {
   const chapters = entities.filter((e) => e.kind === "chapter");
-  const maxChapterNo = chapters.reduce((m, c) => Math.max(m, dnum(c, "no", 0)), 0);
   const buffer = chapters.filter((c) => c.status === "已通过").length;
   const published = chapters.filter((c) => c.status === "已发布").length;
-  const overdue = entities.filter(
-    (e) => e.kind === "foreshadow" && e.status === "未回收" && dnum(e, "recoverChapter", Infinity) <= maxChapterNo && maxChapterNo > 0,
-  );
   const risks: string[] = [];
   if (!book.ending) risks.push("结局方向还没定——先定结局，整本书才保证写完收尾");
   else if (!book.endingLocked) risks.push("结局还没锁定，写作中容易跑偏");
-  for (const f of overdue) risks.push(`伏笔「${f.title}」计划第 ${dnum(f, "recoverChapter")} 章回收，已经超期`);
+  if (book.openForeshadows > 0) risks.push(`伏笔台账里有 ${book.openForeshadows} 条未回收，盯住回收章节别挖坑不填`);
   if (book.pendingReviews > 0) risks.push(`有 ${book.pendingReviews} 条审稿事项等你拍板`);
   if (chapters.length > 0 && buffer === 0 && book.status === "连载中") risks.push("存稿缓冲为 0，连载容易断更");
 
@@ -550,108 +300,13 @@ function Overview({
   );
 }
 
-/* ---------- outline tree ---------- */
-
-function OutlineModule({ bookId, items }: { bookId: number; items: Entity[] }) {
-  const [collapsed, setCollapsed] = useState<Record<number, boolean>>({});
-  const [editing, setEditing] = useState<Entity | null | "new">(null);
-  const [deleting, setDeleting] = useState<Entity | null>(null);
-  const del = useMut((id: number) => api.deleteEntity({ id }), { success: "已删除", onSuccess: () => setDeleting(null) });
-
-  const generals = items.filter((e) => e.category === "总纲");
-  const volumes = items.filter((e) => e.category === "卷纲");
-  const chapters = items.filter((e) => e.category === "章纲");
-  const orphanChapters = chapters.filter((c) => !volumes.some((v) => v.id === dnum(c, "parentId", -1)));
-
-  const fields: FieldSpec[] = [
-    { key: "category", label: "层级", type: "select", options: OUTLINE_LEVELS, required: true },
-    { key: "title", label: "标题", required: true, placeholder: "如：第一卷 · 青云初入 / 第1章 退婚" },
-    { key: "status", label: "状态", type: "select", options: OUTLINE_STATUSES },
-    { key: "data.parentId", label: "所属卷（章纲填卷纲的编号，见下方提示）", type: "number", hint: volumes.length ? `卷纲编号：${volumes.map((v) => `${v.id}=${v.title}`).join("；")}` : "还没有卷纲，先建卷纲再挂章纲" },
-    { key: "body", label: "内容", type: "textarea", rows: 5, placeholder: "总纲：全书主线+结局；卷纲：本卷目标、主要冲突、卷末高潮；章纲：一句话剧情" },
-    { key: "data.hook", label: "爽点 / 钩子", placeholder: "这一章读者爽在哪" },
-    { key: "data.cliff", label: "章末悬念", placeholder: "章末留什么钩子让读者追更" },
-  ];
-
-  const row = (e: Entity, indent: boolean) => (
-    <article key={e.id} className={`rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 ${indent ? "ml-5 sm:ml-10" : ""}`}>
-      <div className="flex flex-wrap items-center gap-2">
-        {e.category === "卷纲" ? (
-          <button type="button" aria-label={collapsed[e.id] ? "展开本卷章纲" : "折叠本卷章纲"} className="text-[var(--gold)]" onClick={() => setCollapsed((c) => ({ ...c, [e.id]: !c[e.id] }))}>
-            {collapsed[e.id] ? "▸" : "▾"}
-          </button>
-        ) : null}
-        <h3 className="font-serif-cn flex-1 font-bold">{e.title}</h3>
-        <span className={chipCls}>{e.category}</span>
-        {e.status ? <span className={chipCls}>{e.status}</span> : null}
-      </div>
-      {e.body ? <p className="mt-1.5 whitespace-pre-wrap text-sm leading-relaxed text-[var(--dim)]">{e.body}</p> : null}
-      {dstr(e, "hook") ? <p className="mt-1 text-sm"><b className="text-[var(--gold)]">爽点：</b>{dstr(e, "hook")}</p> : null}
-      {dstr(e, "cliff") ? <p className="mt-0.5 text-sm"><b className="text-[var(--accent)]">章末悬念：</b>{dstr(e, "cliff")}</p> : null}
-      <div className="mt-2.5 flex gap-2">
-        <button type="button" className={btnCls} onClick={() => setEditing(e)}>编辑</button>
-        <button type="button" className={btnCls} onClick={() => setDeleting(e)}>删除</button>
-      </div>
-    </article>
-  );
-
-  return (
-    <div>
-      <div className="mb-4 flex flex-wrap items-center gap-2">
-        <p className="flex-1 text-sm text-[var(--dim)]">总纲锁结局 → 卷纲定冲突 → 章纲排爽点和钩子。</p>
-        <button type="button" className={primaryBtnCls} onClick={() => setEditing("new")}>＋ 新增大纲节点</button>
-      </div>
-      {items.length === 0 ? (
-        <Empty text="还没有大纲。先写总纲（主线+锁定结局），再拆卷纲和章纲。" action={<button type="button" className={primaryBtnCls} onClick={() => setEditing("new")}>＋ 写总纲</button>} />
-      ) : (
-        <div className="flex flex-col gap-3">
-          {generals.map((e) => row(e, false))}
-          {volumes.map((v) => (
-            <div key={v.id} className="flex flex-col gap-3">
-              {row(v, false)}
-              {!collapsed[v.id] ? chapters.filter((c) => dnum(c, "parentId", -1) === v.id).map((c) => row(c, true)) : null}
-            </div>
-          ))}
-          {orphanChapters.length ? (
-            <>
-              <h3 className="font-serif-cn mt-2 font-bold text-[var(--dim)]">未挂卷的章纲</h3>
-              {orphanChapters.map((c) => row(c, true))}
-            </>
-          ) : null}
-        </div>
-      )}
-      {editing !== null ? (
-        <EntityEditor
-          heading={editing === "new" ? "新增大纲节点" : `编辑大纲 · ${editing.title}`}
-          bookId={bookId}
-          kind="outline"
-          entity={editing === "new" ? null : editing}
-          defaults={{ category: generals.length === 0 ? "总纲" : "章纲", status: "未写" }}
-          fields={fields}
-          onClose={() => setEditing(null)}
-        />
-      ) : null}
-      {deleting ? (
-        <ConfirmModal
-          title="删除这个大纲节点？"
-          body={`「${deleting.title}」会被删除。`}
-          confirmLabel="确认删除"
-          pending={del.isPending}
-          onCancel={() => setDeleting(null)}
-          onConfirm={() => del.mutate(deleting.id)}
-        />
-      ) : null}
-    </div>
-  );
-}
-
 /* ---------- book shell ---------- */
 
 const KIND_TO_MODULE: Record<string, ModuleKey> = {
   setting: "settings", character: "characters", artifact_atlas: "artifacts",
   technique_atlas: "techniques", plant_atlas: "plants", talisman_atlas: "talismans",
   pill_atlas: "pills", inheritance_atlas: "inheritances", sect_atlas: "sects", relationship: "graph",
-  outline: "outline", chapter: "read", annotation: "read", foreshadow: "foreshadows",
+  outline: "outline", chapter: "read", annotation: "read", foreshadow: "foreshadows", foreshadowing: "foreshadows",
   timeline: "timeline", material: "materials", review: "reviews",
   publish: "publish",
 };
@@ -659,7 +314,7 @@ const KIND_LABEL: Record<string, string> = {
   setting: "设定", character: "人物", artifact_atlas: "法宝图鉴", technique_atlas: "功法图鉴",
   plant_atlas: "植物图鉴", talisman_atlas: "符箓图鉴", pill_atlas: "丹药图鉴", inheritance_atlas: "传承图鉴", sect_atlas: "宗门图鉴",
   relationship: "关系", outline: "大纲",
-  chapter: "章节", annotation: "批注", foreshadow: "伏笔", timeline: "时间线", material: "素材",
+  chapter: "章节", annotation: "批注", foreshadow: "伏笔", foreshadowing: "伏笔", markdown_doc: "文档", timeline: "时间线", material: "素材",
   review: "审稿", publish: "发布",
 };
 
@@ -686,7 +341,39 @@ export function BookView({
   const [editingChar, setEditingChar] = useState<Entity | null | "new">(null);
   const [globalSearch, setGlobalSearch] = useState("");
   const [focusChapterId, setFocusChapterId] = useState<number | null>(null);
+  const [focusDocId, setFocusDocId] = useState<number | null>(null);
+  // 世界地图二级栏目：顶部「地图编辑」，其下逐张地图（切地图只走边栏），
+  // 再下沙盒地图（原沙盒快照已并入）、地点图/人物图/沙盒构图素材纯展示页、备份、方案/API 说明。
+  const [mapSubPage, setMapSubPage] = useState<MapSubPage>("photo");
+  const [selectedMapId, setSelectedMapId] = useState<number | null>(null);
+  const [currentMapId, setCurrentMapId] = useState<number | null>(null);
+  const mapsQuery = useQuery({
+    queryKey: ["maps", bookId],
+    queryFn: () => api.getMaps({ bookId }),
+    enabled: module === "map",
+  });
+  const sidebarMaps = mapsQuery.data?.maps ?? [];
   const toast = useToast();
+  const [packageProgress, setPackageProgress] = useState("");
+  const exportPackage = async () => {
+    if (packageProgress) return;
+    setPackageProgress("正在打包整本书（数据 + 全部照片本体）…");
+    try {
+      const res = await exportBookPackageZip(bookId, (done, total) =>
+        setPackageProgress(`正在打包照片本体 ${done}/${total}…`));
+      const url = URL.createObjectURL(res.blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = res.filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast(`整本书包已导出：含 ${res.images} 张照片本体与对照表`);
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "导出书包失败，请重试");
+    } finally {
+      setPackageProgress("");
+    }
+  };
   const exportMut = useMut(() => api.exportBook({ bookId }), {
     onSuccess: (res) => {
       const blob = new Blob([res.markdown], { type: "text/markdown;charset=utf-8" });
@@ -720,7 +407,7 @@ export function BookView({
     const q = globalSearch.trim();
     if (!q) return [];
     return entities
-      .filter((e) => KIND_TO_MODULE[e.kind] && !entityArchived(e) && [e.title, e.category, e.body, e.tags].some((s) => s.includes(q)))
+      .filter((e) => (KIND_TO_MODULE[e.kind] || e.kind === "markdown_doc") && !entityArchived(e) && [e.title, e.category, e.body, e.tags].some((s) => s.includes(q)))
       .slice(0, 20);
   }, [entities, globalSearch]);
 
@@ -753,7 +440,8 @@ export function BookView({
                 }`}
                 onClick={() => {
                   setModule(m.key);
-                                  }}
+                  if (m.key === "map") setMapSubPage("photo");
+                }}
               >
                 <span aria-hidden className="w-5 text-center">{m.icon}</span>
                 {m.label}
@@ -764,6 +452,60 @@ export function BookView({
                   <span className="ml-auto rounded-full bg-[var(--gold)] px-1.5 text-xs font-bold text-black">{book.openForeshadows}</span>
                 ) : null}
               </button>
+              {m.key === "map" && module === "map" ? (
+                <div className="mb-1 ml-5 flex flex-col gap-0.5 border-l border-[var(--border)] pl-2" aria-label="世界地图二级菜单">
+                  <button
+                    type="button"
+                    aria-current={mapSubPage === "mapedit" ? "page" : undefined}
+                    className={`rounded-lg px-2.5 py-1.5 text-left text-sm transition ${
+                      mapSubPage === "mapedit"
+                        ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                        : "text-[var(--dim)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                    }`}
+                    onClick={() => setMapSubPage("mapedit")}
+                  >
+                    └ 地图编辑
+                  </button>
+                  {sidebarMaps.map((mp) => (
+                    <button
+                      key={mp.id}
+                      type="button"
+                      aria-current={mapSubPage === "photo" && currentMapId === mp.id ? "page" : undefined}
+                      className={`rounded-lg px-2.5 py-1.5 text-left text-sm transition ${
+                        mapSubPage === "photo" && currentMapId === mp.id
+                          ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                          : "text-[var(--dim)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                      }`}
+                      onClick={() => { setSelectedMapId(mp.id); setMapSubPage("photo"); }}
+                    >
+                      └ {mp.name}
+                    </button>
+                  ))}
+                  {([
+                    { key: "sandbox", label: "沙盒地图" },
+                    { key: "places", label: "地点图" },
+                    { key: "figures", label: "人物图" },
+                    { key: "sandboxmats", label: "沙盒构图素材" },
+                    { key: "backup", label: "备份" },
+                    { key: "guide", label: "方案说明" },
+                    { key: "api", label: "API 说明" },
+                  ] as { key: MapSubPage; label: string }[]).map((item) => (
+                    <button
+                      key={item.key}
+                      type="button"
+                      aria-current={mapSubPage === item.key ? "page" : undefined}
+                      className={`rounded-lg px-2.5 py-1.5 text-left text-sm transition ${
+                        mapSubPage === item.key
+                          ? "bg-[var(--accent-soft)] font-semibold text-[var(--accent)]"
+                          : "text-[var(--dim)] hover:bg-[var(--surface)] hover:text-[var(--text)]"
+                      }`}
+                      onClick={() => setMapSubPage(item.key)}
+                    >
+                      └ {item.label}
+                    </button>
+                  ))}
+                </div>
+              ) : null}
             </div>
           ))}
         </nav>
@@ -794,8 +536,12 @@ export function BookView({
                   type="button"
                   className="flex w-full items-center gap-2 px-4 py-2.5 text-left text-sm hover:bg-[var(--surface-2)]"
                   onClick={() => {
-                    const target = KIND_TO_MODULE[e.kind];
+                    const docModule = (["setting", "outline", "foreshadow", "timeline"] as const).find((m) => isDocOf(e, m));
+                    const target = docModule
+                      ? ({ setting: "settings", outline: "outline", foreshadow: "foreshadows", timeline: "timeline" } as const)[docModule]
+                      : KIND_TO_MODULE[e.kind];
                     if (target) setModule(target);
+                    if (docModule) setFocusDocId(e.id);
                     if (e.kind === "character") setEditingChar(e);
                     if (e.kind === "chapter") setFocusChapterId(e.id);
                     if (e.kind === "annotation") setFocusChapterId(dnum(e, "chapterId", 0) || null);
@@ -818,10 +564,13 @@ export function BookView({
           <button type="button" className={btnCls} disabled={exportMut.isPending} onClick={() => exportMut.mutate(undefined as never)}>
             {exportMut.isPending ? "导出中…" : "导出整本书备份"}
           </button>
+          <button type="button" className={btnCls} disabled={!!packageProgress} onClick={() => void exportPackage()}>
+            {packageProgress || "导出整本书包（含照片）"}
+          </button>
         </div>
         ) : null}
 
-        {module !== "read" && module !== "overview" && module !== "characters" && module !== "graph" && module !== "settings" && module !== "map" ? (
+        {module !== "read" && module !== "overview" && module !== "characters" && module !== "graph" && module !== "settings" && module !== "map" && module !== "outline" && module !== "foreshadows" && module !== "timeline" ? (
           <SectionTitle>{moduleTitle}</SectionTitle>
         ) : null}
 
@@ -851,7 +600,7 @@ export function BookView({
         ) : null}
 
         {module === "settings" ? (
-          <SettingsModule bookId={bookId} items={byKind("setting")} categoryEntities={byKind("setting_category")} />
+          <SettingsDocs bookId={bookId} entities={entities} focusId={focusDocId} clearFocus={() => setFocusDocId(null)} />
         ) : null}
 
         {module === "characters" ? (
@@ -902,67 +651,25 @@ export function BookView({
         ) : null}
 
         {module === "map" ? (
-          <WorldMap bookId={bookId} />
+          <WorldMapMerged
+            bookId={bookId}
+            novelMaxChapter={maxChapterNo}
+            subPage={mapSubPage}
+            onSubPage={setMapSubPage}
+            selectedMapId={selectedMapId}
+            onSelectMap={setSelectedMapId}
+            onCurrentMap={setCurrentMapId}
+          />
         ) : null}
 
-        {module === "outline" ? <OutlineModule bookId={bookId} items={byKind("outline")} /> : null}
+        {module === "outline" ? <OutlineDocs bookId={bookId} entities={entities} focusId={focusDocId} clearFocus={() => setFocusDocId(null)} /> : null}
 
         {module === "foreshadows" ? (
-          <GenericModule
-            bookId={bookId}
-            items={byKind("foreshadow")}
-            config={{
-              kind: "foreshadow",
-              addLabel: "埋一条伏笔",
-              emptyText: "伏笔台账是空的。埋了什么坑、计划哪章填，都记在这里，超期会自动标红，防挖坑不填。",
-              defaults: { status: "未回收" },
-              fields: [
-                { key: "title", label: "伏笔内容", required: true, placeholder: "如：主角玉佩里封着老祖残魂" },
-                { key: "data.plantedChapter", label: "埋设章节", type: "number" },
-                { key: "data.recoverChapter", label: "计划回收章节", type: "number" },
-                { key: "status", label: "状态", type: "select", options: FORESHADOW_STATUSES },
-                { key: "body", label: "回收方式 / 备注", type: "textarea", rows: 3, placeholder: "打算怎么回收，回收时要揭开什么" },
-              ],
-              filterOptions: { label: "按状态筛选伏笔", values: FORESHADOW_STATUSES, get: (e) => e.status },
-              renderMeta: (e) => (
-                <span>埋于第 {dnum(e, "plantedChapter") || "?"} 章 · 计划第 {dnum(e, "recoverChapter") || "?"} 章回收</span>
-              ),
-              alert: (e) =>
-                e.status === "未回收" && maxChapterNo > 0 && dnum(e, "recoverChapter", Infinity) <= maxChapterNo
-                  ? `已写到第 ${maxChapterNo} 章，这条伏笔超期未回收`
-                  : null,
-              quickActions: (e, act) =>
-                e.status === "未回收" ? (
-                  <button type="button" className={btnCls} onClick={() => act({ status: "已回收" })}>标记已回收</button>
-                ) : null,
-            }}
-          />
+          <ForeshadowDocs bookId={bookId} entities={entities} maxChapterNo={maxChapterNo} focusId={focusDocId} clearFocus={() => setFocusDocId(null)} />
         ) : null}
 
         {module === "timeline" ? (
-          <GenericModule
-            bookId={bookId}
-            items={[...byKind("timeline")].sort((a, b) => a.sortOrder - b.sortOrder || a.id - b.id)}
-            config={{
-              kind: "timeline",
-              addLabel: "记一个时间点",
-              emptyText: "时间线是空的。故事内哪天发生了什么、人物当时在哪，记下来防时间错乱。",
-              fields: [
-                { key: "category", label: "故事内时间", required: true, placeholder: "如：天启三年春 / 入学第 7 天" },
-                { key: "title", label: "事件", required: true },
-                { key: "data.chapter", label: "对应章节", placeholder: "如：第 12 章" },
-                { key: "data.location", label: "地点", placeholder: "发生在哪里" },
-                { key: "data.people", label: "在场人物", placeholder: "谁在场" },
-                { key: "sortOrder", label: "排序序号", type: "number", hint: "数字越小越靠前" },
-                { key: "body", label: "详情", type: "textarea", rows: 3 },
-              ],
-              renderMeta: (e) => (
-                <span>
-                  {[dstr(e, "chapter"), dstr(e, "location"), dstr(e, "people")].filter(Boolean).join(" · ")}
-                </span>
-              ),
-            }}
-          />
+          <TimelineDocs bookId={bookId} entities={entities} focusId={focusDocId} clearFocus={() => setFocusDocId(null)} />
         ) : null}
 
         {module === "materials" ? (

@@ -1,0 +1,1553 @@
+{
+ "generatedAt": "2026-12-22",
+ "sourceSlug": "xiao-shuo-su-cai-kong-jian",
+ "files": [
+  {
+   "path": "source/AGENTS.md",
+   "repoPath": "source/AGENTS.md",
+   "kind": "text",
+   "bytes": 1444,
+   "sha256": "080e04c79fc86603024e6e4c2e4a1619a620a1b7f2ebdce7765800279dedb87a"
+  },
+  {
+   "path": "source/AI-GUIDE.md",
+   "repoPath": "source/AI-GUIDE.md",
+   "kind": "text",
+   "bytes": 12319,
+   "sha256": "4852bbd4605fd26dafb3a0ebd18a6fd2d9c15919230f73a2ae1cdc650a2ceb19"
+  },
+  {
+   "path": "source/DATA-PLAN.md",
+   "repoPath": "source/DATA-PLAN.md",
+   "kind": "text",
+   "bytes": 22791,
+   "sha256": "1473db95ce293ac12d8cc4537e44ccf2217376610bbf63ffeef1c10ac2e5b6fa"
+  },
+  {
+   "path": "source/bun.lock",
+   "repoPath": "source/bun.lock",
+   "kind": "text",
+   "bytes": 63821,
+   "sha256": "4c60139d68af28a30d07bc73a8fb2b6c93a6078fd23058076b97e728ef2692e4"
+  },
+  {
+   "path": "source/bunfig.toml",
+   "repoPath": "source/bunfig.toml",
+   "kind": "text",
+   "bytes": 497,
+   "sha256": "77c99038fe2cbbdb274e3b324fc20cd0a02a3d3c1db2674d8703e0d2c8b7145e"
+  },
+  {
+   "path": "source/client/build.mjs",
+   "repoPath": "source/client/build.mjs",
+   "kind": "text",
+   "bytes": 361,
+   "sha256": "e828666e5d505cbc481c7ddddd0d16000832fc26faf4177f3e312db2fdf1c4cc"
+  },
+  {
+   "path": "source/client/index.html",
+   "repoPath": "source/client/index.html",
+   "kind": "text",
+   "bytes": 595,
+   "sha256": "f779a2c17d2349c69fd0cb956ccde136d84fcde60de79ac3ebf7f3b9a8c1de1d"
+  },
+  {
+   "path": "source/client/src/ApiCatalog.tsx",
+   "repoPath": "source/client/src/ApiCatalog.tsx",
+   "kind": "text",
+   "bytes": 9620,
+   "sha256": "06b4e2f0a3868d0f6c913877a29837c7d55a75b2f14290c1985271c885d0f4e2"
+  },
+  {
+   "path": "source/client/src/App.tsx",
+   "repoPath": "source/client/src/App.tsx",
+   "kind": "text",
+   "bytes": 1539,
+   "sha256": "0f41ae630a13bbdb5f4fac4e3b1325f23b222669456d717907b068915d7882fa"
+  },
+  {
+   "path": "source/client/src/Atlas.tsx",
+   "repoPath": "source/client/src/Atlas.tsx",
+   "kind": "text",
+   "bytes": 34888,
+   "sha256": "fc2e2ee439d7158c03990e2a2af99adf722d76321629a077eff0b77f224dd91e"
+  },
+  {
+   "path": "source/client/src/BookView.tsx",
+   "repoPath": "source/client/src/BookView.tsx",
+   "kind": "text",
+   "bytes": 40438,
+   "sha256": "006835c675f01ddd4fcb882dfb578307775d0e560b546530f2803eb55e3ab89c"
+  },
+  {
+   "path": "source/client/src/Bookshelf.tsx",
+   "repoPath": "source/client/src/Bookshelf.tsx",
+   "kind": "text",
+   "bytes": 44017,
+   "sha256": "3c0486be884a15d1349d75ed26283b9a13533b7a66b63556a47d1be8e19d6c94"
+  },
+  {
+   "path": "source/client/src/Characters.tsx",
+   "repoPath": "source/client/src/Characters.tsx",
+   "kind": "text",
+   "bytes": 28456,
+   "sha256": "7d978892a58500a4bf918b8a7ed36d75fb0576fb36e038b3b097871ed62e5d93"
+  },
+  {
+   "path": "source/client/src/MarkdownDocs.tsx",
+   "repoPath": "source/client/src/MarkdownDocs.tsx",
+   "kind": "text",
+   "bytes": 50518,
+   "sha256": "1a7fa98de9c67a2c2d9d6556ad9929feb3a45e3c24d041d97fc5af5a794dd5bd"
+  },
+  {
+   "path": "source/client/src/Reader.tsx",
+   "repoPath": "source/client/src/Reader.tsx",
+   "kind": "text",
+   "bytes": 69021,
+   "sha256": "21297b57d7fc9064c28c50011a26286074ac08a8e1fe9a8193ae028cc9cc5f20"
+  },
+  {
+   "path": "source/client/src/RelationshipGraph.tsx",
+   "repoPath": "source/client/src/RelationshipGraph.tsx",
+   "kind": "text",
+   "bytes": 40767,
+   "sha256": "6b6d0c48797ca9f7c9dea3e925cd55390adfc0dc55a7c70e67da48f2e7e83be0"
+  },
+  {
+   "path": "source/client/src/WritingGuide.tsx",
+   "repoPath": "source/client/src/WritingGuide.tsx",
+   "kind": "text",
+   "bytes": 8559,
+   "sha256": "2e13805d3e1f6563d71bccf218f8afde48bb06e0d48ed2d07daa7d1d3c9f9725"
+  },
+  {
+   "path": "source/client/src/api.ts",
+   "repoPath": "source/client/src/api.ts",
+   "kind": "text",
+   "bytes": 935,
+   "sha256": "b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69"
+  },
+  {
+   "path": "source/client/src/art.ts",
+   "repoPath": "source/client/src/art.ts",
+   "kind": "text",
+   "bytes": 8045,
+   "sha256": "1a85f3c4805ab4a3e9aca91c5809c6d9d3edfa3bd29a55c2fa8b3adc760e08c5"
+  },
+  {
+   "path": "source/client/src/assets/jindan-cover.webp",
+   "repoPath": "source/client/src/assets/jindan-cover.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 591468,
+   "sha256": "f561e124d449bc8a23605d6ec5942d67c4e3eac4b5da4bd1055c0667e3ed455c"
+  },
+  {
+   "path": "source/client/src/assets/media-generation-character-and-artifact-design-sheet-for-1797825050.json",
+   "repoPath": "source/client/src/assets/media-generation-character-and-artifact-design-sheet-for-1797825050.json",
+   "kind": "text",
+   "bytes": 401,
+   "sha256": "57f05e1a506ce48b190b152ea8e6adca486e257e8bdf2952b76a417b9c72480d"
+  },
+  {
+   "path": "source/client/src/assets/media-generation-character-design-sheet-for-a-chinese-xua-1797825045.json",
+   "repoPath": "source/client/src/assets/media-generation-character-design-sheet-for-a-chinese-xua-1797825045.json",
+   "kind": "text",
+   "bytes": 402,
+   "sha256": "4651340d30583fbc9726fde53354704b6da46fa905f224a7d3b7349a633be96f"
+  },
+  {
+   "path": "source/client/src/assets/media-generation-character-design-sheet-for-a-chinese-xua-1797825048.json",
+   "repoPath": "source/client/src/assets/media-generation-character-design-sheet-for-a-chinese-xua-1797825048.json",
+   "kind": "text",
+   "bytes": 402,
+   "sha256": "80376c9976baa9ce8375345dee16bcffd5d6b361cb4965d94a136af7420f9b22"
+  },
+  {
+   "path": "source/client/src/assets/media-generation-vertical-chinese-xuanhuan-web-novel-book-1797825044.json",
+   "repoPath": "source/client/src/assets/media-generation-vertical-chinese-xuanhuan-web-novel-book-1797825044.json",
+   "kind": "text",
+   "bytes": 401,
+   "sha256": "e49a6b2c7aba2e300d89642eff43fc69c6153446e8fca5af3c64301911bbcf00"
+  },
+  {
+   "path": "source/client/src/assets/medium/cover.webp",
+   "repoPath": "source/client/src/assets/medium/cover.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 130578,
+   "sha256": "5c9f7d121632aea3b3c0f3a68d27c204356104be5c9c1b672b133912fb3a35ac"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p01.jpg",
+   "repoPath": "source/client/src/assets/portraits/p01.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 35863,
+   "sha256": "2bd30fafd99b41730d924d9baa89eda993d61c9679639edfb32544fb866733cb"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p02.jpg",
+   "repoPath": "source/client/src/assets/portraits/p02.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 40993,
+   "sha256": "87f9286f014bc6c12959c7ac3bb1ff702ab3e0fbbc403907dbeebcd6c9c135d6"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p03.jpg",
+   "repoPath": "source/client/src/assets/portraits/p03.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 34472,
+   "sha256": "230e0476fcfceb0f1bffc40eaaf479e81476c9ecbee23e9a404d1d9b2fc3948a"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p04.jpg",
+   "repoPath": "source/client/src/assets/portraits/p04.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 31987,
+   "sha256": "3a0b5d07173f0d56799d4d9184cfcb3c0ad0085f7cffa29927f8ea55cbfc587f"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p05.jpg",
+   "repoPath": "source/client/src/assets/portraits/p05.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 42103,
+   "sha256": "33488f3aa4aff5bf774b9ad825412d73d3d65915e6f83cf388e2c8e3a33ce04b"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p06.jpg",
+   "repoPath": "source/client/src/assets/portraits/p06.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 39299,
+   "sha256": "d56ecbceacb718220ef7587574827abdb47159e5b04b931891f1e8bd4f97de42"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p07.jpg",
+   "repoPath": "source/client/src/assets/portraits/p07.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 36857,
+   "sha256": "24403de04ad250e6e4ed499a6c2d47dc26a69d67df09b021952b7b06e36c55b0"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p08.jpg",
+   "repoPath": "source/client/src/assets/portraits/p08.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 45065,
+   "sha256": "eb59cb3739766db45ca492a8a146877c47835fea68bbc363243c298918f9f3c8"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p09.jpg",
+   "repoPath": "source/client/src/assets/portraits/p09.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 43052,
+   "sha256": "e496d88b27de893adbfbfe9b6649ac0c3f59db3262d1cb478a5bc993994e986b"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p10.jpg",
+   "repoPath": "source/client/src/assets/portraits/p10.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 47935,
+   "sha256": "47ce564e6ebfb3fe4f580b7ebcf8aafaa65b8a0d876e728ef4c80cb63dd3230a"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p11.jpg",
+   "repoPath": "source/client/src/assets/portraits/p11.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 32717,
+   "sha256": "851bd355ca9332e86b5e5ce80a0b53ce310d740928fbcc5c145447b61b44cfd6"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p12.jpg",
+   "repoPath": "source/client/src/assets/portraits/p12.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 43317,
+   "sha256": "e72dbe27e40d8c194f4dd9a0b40df424d41df2bf4539569d717a50cbd762e3bd"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p13.jpg",
+   "repoPath": "source/client/src/assets/portraits/p13.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 41124,
+   "sha256": "f7450da328fc32124cdd29916770d3b4a09b0956d706b30416839e7fe472d88f"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p14.jpg",
+   "repoPath": "source/client/src/assets/portraits/p14.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 45466,
+   "sha256": "c3b88a3a26de34d9afd6f86adb4f26d1d3a19aaed24b9076da717432e6677651"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p15.jpg",
+   "repoPath": "source/client/src/assets/portraits/p15.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 46305,
+   "sha256": "47a4a95f23875a66e545661a2d2201eb4f341e2ad2594bbbc041ec3a6a36c49b"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p16.jpg",
+   "repoPath": "source/client/src/assets/portraits/p16.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 44195,
+   "sha256": "901e66d19db0cdb3b59ce4ce7c366a55e561b0a50cb32f444d1e5babb1b4eddb"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p17.jpg",
+   "repoPath": "source/client/src/assets/portraits/p17.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 40137,
+   "sha256": "87ac7988e17ab067e0f7fa367c36085e1d148d10f9588906af6ca2c2586187ba"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p18.jpg",
+   "repoPath": "source/client/src/assets/portraits/p18.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 37834,
+   "sha256": "c56469ef18ec1f34227e559ef3fe0ca18dd065cb8b8e1ee873711a8ea011d0f8"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p19.jpg",
+   "repoPath": "source/client/src/assets/portraits/p19.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 44918,
+   "sha256": "9433c045cc4844924b168c108138dc3ab765d5f3667c75d095ce9d0df700d25a"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p20.jpg",
+   "repoPath": "source/client/src/assets/portraits/p20.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 37387,
+   "sha256": "5ced9e3e2ffd2b7fb7d1f24f630a8b11bccc279a0baac76d15750e17b79c6183"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p21.jpg",
+   "repoPath": "source/client/src/assets/portraits/p21.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 38867,
+   "sha256": "b0322e218cbc68f6b22aef04c71d91715684a87f79f7fa7461b0044920a03c80"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p22.jpg",
+   "repoPath": "source/client/src/assets/portraits/p22.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 40650,
+   "sha256": "3eeff82b8ebe6cdb84a759bf80cbdb4e4846697f3f0e832e6687979d0742f595"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p23.jpg",
+   "repoPath": "source/client/src/assets/portraits/p23.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 39395,
+   "sha256": "b72e80eed319552e319010a3967295a3c0de978b7e671fc9bd4ef9dc5b56f7b3"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p24.jpg",
+   "repoPath": "source/client/src/assets/portraits/p24.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 39178,
+   "sha256": "f3b48132af4ad6b799dfe2bf48dac7fab8b5c40891a2d8aeeaad21f326dde5b4"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p25.jpg",
+   "repoPath": "source/client/src/assets/portraits/p25.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 51178,
+   "sha256": "3d13ea3b7ecb43255eedb75f55694d6e0dcfcc3c56fdfb1c10235897b274c744"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p26.jpg",
+   "repoPath": "source/client/src/assets/portraits/p26.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 46962,
+   "sha256": "b763f9b8d24abec6e26856fabad834114ae4c2681b7c6fc67bdc702f40e25054"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p27.jpg",
+   "repoPath": "source/client/src/assets/portraits/p27.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 35939,
+   "sha256": "ee6d3308880439b1b9e7d14ad6c6cc3d6354d3cee8e589b01b5a492ab7e0828b"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p28.jpg",
+   "repoPath": "source/client/src/assets/portraits/p28.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 40350,
+   "sha256": "7af2bc3f4e4e28e08dd4a4f96cec8b4015257aa6bdb44a3ec588cdab4d8e525b"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p29.jpg",
+   "repoPath": "source/client/src/assets/portraits/p29.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 51591,
+   "sha256": "48cf64e3545a6525b2a43b946ea72f2fd948b3c15459209b70e0ea8671b15eb5"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p30.jpg",
+   "repoPath": "source/client/src/assets/portraits/p30.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 46191,
+   "sha256": "ce759f3f2cb631708e865b26d1d4745ccf7182d19a581a20c60b8d85220f9e36"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p31.jpg",
+   "repoPath": "source/client/src/assets/portraits/p31.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 43830,
+   "sha256": "dd245bf61622352f684249fef08e5c445c593626c4bfbb8d229535a409420fe2"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p32.jpg",
+   "repoPath": "source/client/src/assets/portraits/p32.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 47615,
+   "sha256": "51be7a22a6572cbd4ebc1ccd8d565a62a6bed228b95c010c0074abb588a20c6d"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p33.jpg",
+   "repoPath": "source/client/src/assets/portraits/p33.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 40224,
+   "sha256": "ac6b8eeb04ff2bf9b018f4dde5157596aae063d0241459c8d8cc05b3496202e3"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p34.jpg",
+   "repoPath": "source/client/src/assets/portraits/p34.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 52796,
+   "sha256": "06511a9a5545fd069d3409fd26cdf2d87c60dd5ce1a62f8d22271cb4a2b83581"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p35.jpg",
+   "repoPath": "source/client/src/assets/portraits/p35.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 47245,
+   "sha256": "fe9f20ab28dd3c572779c3e1b1500bf7e5051adba76148e76e42992c3e433bad"
+  },
+  {
+   "path": "source/client/src/assets/portraits/p36.jpg",
+   "repoPath": "source/client/src/assets/portraits/p36.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 46096,
+   "sha256": "1d101f1c3b64103939e0539e219061fd45266200eff950d65afcb7cfc191b173"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/cover.webp",
+   "repoPath": "source/client/src/assets/thumbs/cover.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 20304,
+   "sha256": "11af60384c0a4cb72227f6d0568c40b9d623e72d145be3cb70368e30c326f79a"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p01.webp",
+   "repoPath": "source/client/src/assets/thumbs/p01.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 10960,
+   "sha256": "b7aa0742df3298f45a81bd26633792f83f2f8eca962cc76de958db1b0a634aa9"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p02.webp",
+   "repoPath": "source/client/src/assets/thumbs/p02.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 13232,
+   "sha256": "59ad44cc8073e981befb4462872918d7a0af9ddba96c765461e0ceeefac43e8c"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p03.webp",
+   "repoPath": "source/client/src/assets/thumbs/p03.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 9554,
+   "sha256": "71d86596161eb40bc9bec2de2540629f679bc4af71611f70bb78003c551bb25c"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p04.webp",
+   "repoPath": "source/client/src/assets/thumbs/p04.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 8792,
+   "sha256": "c9d2f7532b74d72a7a91538386c775d096637cc241450fae7c436203373d0de1"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p05.webp",
+   "repoPath": "source/client/src/assets/thumbs/p05.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 14062,
+   "sha256": "99cc0615cc549394a437859da9d28b814e9669d3c73b0b84b52ce2389992f529"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p06.webp",
+   "repoPath": "source/client/src/assets/thumbs/p06.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 12762,
+   "sha256": "7245a1af4ab48cc0d118e4feee78931a577af1108a52a486918d16f32416aca6"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p07.webp",
+   "repoPath": "source/client/src/assets/thumbs/p07.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 11194,
+   "sha256": "78d39e96033a4f003fdfcdbc5c573f18ff6772665eccc32c25b074deef3e91e5"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p08.webp",
+   "repoPath": "source/client/src/assets/thumbs/p08.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 15554,
+   "sha256": "5fc58078fa6b8e14eb05cca7cc90feae44c76af1162c8b6184410bbd6fbbfa89"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p09.webp",
+   "repoPath": "source/client/src/assets/thumbs/p09.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 14270,
+   "sha256": "cb834a63783c7d1101ef1287fb10dd887d568bfefb93559da33d9dcdd05ccb26"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p10.webp",
+   "repoPath": "source/client/src/assets/thumbs/p10.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 17324,
+   "sha256": "ddfd251d631601a1944fbd09a082031f0236cec48b5b0478974421c66513bd0e"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p11.webp",
+   "repoPath": "source/client/src/assets/thumbs/p11.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 9606,
+   "sha256": "2d625a4189c6b16cc819f7cd8f50ce873eaae0e5fe9993ab70bcaa0df3e17869"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p12.webp",
+   "repoPath": "source/client/src/assets/thumbs/p12.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 15102,
+   "sha256": "8c4cab349c9d51a5c37b980edd8fe52c3f95d51424ff544670c8d35ec09de987"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p13.webp",
+   "repoPath": "source/client/src/assets/thumbs/p13.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 13304,
+   "sha256": "efab7d1c0560df3b52c703d9fb2cdff35a17f31aeb96ee89ef07278e38d15bf4"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p14.webp",
+   "repoPath": "source/client/src/assets/thumbs/p14.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 16340,
+   "sha256": "8cbbb79bebcf4045c61dae34b27fa6e6cd1ddc6ef042f7221b6773c8d9925044"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p15.webp",
+   "repoPath": "source/client/src/assets/thumbs/p15.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 16646,
+   "sha256": "91a322a0aa257ea1fba2f005e3df2b7a6426ff9efdc03649f11b1946bfb17101"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p16.webp",
+   "repoPath": "source/client/src/assets/thumbs/p16.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 15272,
+   "sha256": "3d4bdb806967d46d47ef24147c2d63b78ecb7ac4854e2764165ecc78264b79bd"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p17.webp",
+   "repoPath": "source/client/src/assets/thumbs/p17.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 12856,
+   "sha256": "16da013306b9546794a15bfcd6df3a865e906e70276373daf14a89af59308b32"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p18.webp",
+   "repoPath": "source/client/src/assets/thumbs/p18.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 11252,
+   "sha256": "ccd9ecaa961b735eab50a34b2533679d869840d9582b25e23518044bdc8de665"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p19.webp",
+   "repoPath": "source/client/src/assets/thumbs/p19.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 14854,
+   "sha256": "2196ef285251b18c199757dc639e6760bf1a4021429d9d39757a1affb01d176e"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p20.webp",
+   "repoPath": "source/client/src/assets/thumbs/p20.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 12230,
+   "sha256": "e6e9560e80abb7c33fbb9509e00c93203480f2a0839c3a5622f045d6dc1da93a"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p21.webp",
+   "repoPath": "source/client/src/assets/thumbs/p21.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 11976,
+   "sha256": "c6167f458c927976e40a99095f5838aad4d17b3ab5b52e99ae1973a6c4ab4c6e"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p22.webp",
+   "repoPath": "source/client/src/assets/thumbs/p22.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 12458,
+   "sha256": "2f3072e7b5c3b61d6de9ad7d4d2f9a52e21bf16a7152988007ac9f6c4528f073"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p23.webp",
+   "repoPath": "source/client/src/assets/thumbs/p23.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 12142,
+   "sha256": "da68e7284e48b98149106b63c3bf3c3de31a8958b5f1c1d4c24efe697b11549f"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p24.webp",
+   "repoPath": "source/client/src/assets/thumbs/p24.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 12064,
+   "sha256": "8ff681242dfe3ebe8781abdf5593b3e06f4f3cc286f7452703a454348af46765"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p25.webp",
+   "repoPath": "source/client/src/assets/thumbs/p25.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 19406,
+   "sha256": "3d480971a82de32a83307a1a7ffdf3b3073446eeee1de296fb08f633188a1b71"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p26.webp",
+   "repoPath": "source/client/src/assets/thumbs/p26.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 16306,
+   "sha256": "17b01615aa4534d14635dea34abb08fa4491fd04aa87795057817e3bac78d0d4"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p27.webp",
+   "repoPath": "source/client/src/assets/thumbs/p27.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 10806,
+   "sha256": "26ba688acb007e5a5a8f352c31043fcbcfc350f52979c9600630c70193a0e042"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p28.webp",
+   "repoPath": "source/client/src/assets/thumbs/p28.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 12556,
+   "sha256": "ca97f5a7668749751a94420d84621fd435eaa42f1e851868c1f10a2771d51f9d"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p29.webp",
+   "repoPath": "source/client/src/assets/thumbs/p29.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 19244,
+   "sha256": "501f5a4c8ee39b3b05abc72e74cd77523158d99c50803391cf1b7bcc07e6ec15"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p30.webp",
+   "repoPath": "source/client/src/assets/thumbs/p30.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 16028,
+   "sha256": "4ca27be54220a29386f5befa519fbb1856d6575d988cd6ec6645dac18b188012"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p31.webp",
+   "repoPath": "source/client/src/assets/thumbs/p31.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 14472,
+   "sha256": "5c48c073093ce325280a3457c936df7f1aa477e56fb7a9322226dfd388b34c58"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p32.webp",
+   "repoPath": "source/client/src/assets/thumbs/p32.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 16506,
+   "sha256": "2bd581f1f9c871e93318c99a9f6b72768ae3bad33fd9a7aecf05464b18ab59ff"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p33.webp",
+   "repoPath": "source/client/src/assets/thumbs/p33.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 12400,
+   "sha256": "db90dbdc66e5394d82ccb6ce6a9a0cdda0e15520bbf621532e31e9916dc99a74"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p34.webp",
+   "repoPath": "source/client/src/assets/thumbs/p34.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 19612,
+   "sha256": "9dd624ff4ac45828de6673cd4b5c228b70ba963658a8f2db67587b7e47ef8214"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p35.webp",
+   "repoPath": "source/client/src/assets/thumbs/p35.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 16018,
+   "sha256": "19459d9e8e1a0216f2f903a84ddfa05b7b61508f75ea250d8464d81be060a0dd"
+  },
+  {
+   "path": "source/client/src/assets/thumbs/p36.webp",
+   "repoPath": "source/client/src/assets/thumbs/p36.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 16388,
+   "sha256": "ea71609d936d5dc94b5524d7879a4eb09ffb6ee0c78ce9552142438ef6653130"
+  },
+  {
+   "path": "source/client/src/bookPackage.ts",
+   "repoPath": "source/client/src/bookPackage.ts",
+   "kind": "text",
+   "bytes": 42044,
+   "sha256": "4927e5dca5964cea6ae069f252b4c9a8c48a426a97ba0c1d90de8d062c9fdc12"
+  },
+  {
+   "path": "source/client/src/editor.tsx",
+   "repoPath": "source/client/src/editor.tsx",
+   "kind": "text",
+   "bytes": 8688,
+   "sha256": "672f16d4f24707d5119f14f0052ac73c61869568aab5d801aa75b9295e8d22b2"
+  },
+  {
+   "path": "source/client/src/globals.d.ts",
+   "repoPath": "source/client/src/globals.d.ts",
+   "kind": "text",
+   "bytes": 235,
+   "sha256": "80890437b6dbce81f85aac2b257049a9dff377c4865c791eb9949675657c6b7e"
+  },
+  {
+   "path": "source/client/src/images.ts",
+   "repoPath": "source/client/src/images.ts",
+   "kind": "text",
+   "bytes": 10371,
+   "sha256": "d0586b04cd89b9e8d724e535bfcc5db658c88b2e1d2a638024a9d41c464bb1ba"
+  },
+  {
+   "path": "source/client/src/lib.ts",
+   "repoPath": "source/client/src/lib.ts",
+   "kind": "text",
+   "bytes": 9570,
+   "sha256": "16d6740f307ced2cf39a89aff2f36fd457f1b84cf6d64c3d9b723e851487eaec"
+  },
+  {
+   "path": "source/client/src/main.tsx",
+   "repoPath": "source/client/src/main.tsx",
+   "kind": "text",
+   "bytes": 1199,
+   "sha256": "9ede1da7dc6b386f90bb79cd8ed328f5b12dbe4e667e49e8e2948c12f8ec9d8b"
+  },
+  {
+   "path": "source/client/src/map/LeafletPhotoMap.tsx",
+   "repoPath": "source/client/src/map/LeafletPhotoMap.tsx",
+   "kind": "text",
+   "bytes": 76619,
+   "sha256": "c53e8469286008e6d15ce6aa7169cf19a7200288a6e875dee6054ad24bfec213"
+  },
+  {
+   "path": "source/client/src/map/SandboxMap.tsx",
+   "repoPath": "source/client/src/map/SandboxMap.tsx",
+   "kind": "text",
+   "bytes": 35434,
+   "sha256": "e54b2c66847eaf4d7731f7ddd0f95e66aef24355ed9ed4605b96c00d1bff6c1e"
+  },
+  {
+   "path": "source/client/src/map/WorldMapMerged.tsx",
+   "repoPath": "source/client/src/map/WorldMapMerged.tsx",
+   "kind": "text",
+   "bytes": 42514,
+   "sha256": "a9c54acebab46ada52332b72b2e73fe563a474addf503d8a6afaf12ec0a9e615"
+  },
+  {
+   "path": "source/client/src/map/assets/chenzao.webp",
+   "repoPath": "source/client/src/map/assets/chenzao.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 64970,
+   "sha256": "b1f56cf0471f5635f0ef691a09f565efd8f6d31ef8774d97233139db4d52bcb7"
+  },
+  {
+   "path": "source/client/src/map/assets/hero-shenlinyuan.webp",
+   "repoPath": "source/client/src/map/assets/hero-shenlinyuan.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 60612,
+   "sha256": "17b296333f7be77df32e6ba8a1eaf1302c406026b8e0dfe46fb759301e2fd445"
+  },
+  {
+   "path": "source/client/src/map/assets/jiaojiao.webp",
+   "repoPath": "source/client/src/map/assets/jiaojiao.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 61826,
+   "sha256": "cc08fda6dc4008304c3d4dc92f60fb3e9621478dd6124e67aa8ac93a57af185b"
+  },
+  {
+   "path": "source/client/src/map/assets/luoxia-plate-1600.webp",
+   "repoPath": "source/client/src/map/assets/luoxia-plate-1600.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 512162,
+   "sha256": "65f81100be9df3206685e64cca067878ecc753cd9e9146c3034ad5f03c66b174"
+  },
+  {
+   "path": "source/client/src/map/assets/snapshot-cell-0.jpg",
+   "repoPath": "source/client/src/map/assets/snapshot-cell-0.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 148600,
+   "sha256": "2911dcb69131e0c18a7a3a82ec21de846dc4bae915aa95abf56b7e0eb9823913"
+  },
+  {
+   "path": "source/client/src/map/assets/snapshot-cell-1.jpg",
+   "repoPath": "source/client/src/map/assets/snapshot-cell-1.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 162071,
+   "sha256": "4b6014bba54e236fa68ebf9036a57cdf828e44816ddabda40ae5af4b83fd8fde"
+  },
+  {
+   "path": "source/client/src/map/assets/snapshot-cell-2.jpg",
+   "repoPath": "source/client/src/map/assets/snapshot-cell-2.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 171480,
+   "sha256": "75d2caeee65dc88c00a5ae07b3819e8ac5f08f772cf86823fb6d45a6be87ce3a"
+  },
+  {
+   "path": "source/client/src/map/assets/snapshot-cell-3.jpg",
+   "repoPath": "source/client/src/map/assets/snapshot-cell-3.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 155916,
+   "sha256": "3a37e0e97685bb99e70a8ec169956e03ffe95dbb42f0b27e21c288c985c3f6f7"
+  },
+  {
+   "path": "source/client/src/map/assets/snapshot-cell-4.jpg",
+   "repoPath": "source/client/src/map/assets/snapshot-cell-4.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 217120,
+   "sha256": "e885a508f326eed42601b85582f7e8a8bd979ab088f66f4b0856307104c076ec"
+  },
+  {
+   "path": "source/client/src/map/assets/snapshot-cell-5.jpg",
+   "repoPath": "source/client/src/map/assets/snapshot-cell-5.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 157171,
+   "sha256": "390372e656531f3a9d947dc3703886c2aa213809644a05c231b68f64623cc9c1"
+  },
+  {
+   "path": "source/client/src/map/assets/snapshot-cell-6.jpg",
+   "repoPath": "source/client/src/map/assets/snapshot-cell-6.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 177154,
+   "sha256": "3045140fe04c9a0a29d50d54ba8d13cb13f44d7e0a733b52c4ca7e669c7241f6"
+  },
+  {
+   "path": "source/client/src/map/assets/snapshot-cell-7.jpg",
+   "repoPath": "source/client/src/map/assets/snapshot-cell-7.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 166158,
+   "sha256": "4bed9ff7a590cd4542abdee7f149a0b45bad0d9cf7c26c5e86abc48f40492651"
+  },
+  {
+   "path": "source/client/src/map/assets/snapshot-cell-8.jpg",
+   "repoPath": "source/client/src/map/assets/snapshot-cell-8.jpg.b64",
+   "kind": "binary-base64",
+   "bytes": 139390,
+   "sha256": "98521fe4df8fe918bccadb37be851f86ca22002283a25c63e22ca0573fca6206"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/array-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/array-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 6140,
+   "sha256": "2ae0b678ed0c059244a3eb4fb59c15b22d7f42b4bd7aaf3b375ea86dc672a9a0"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/array-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/array-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 17052,
+   "sha256": "9c50f34cd44af848e651718bc1dcdee07bd312bcd5b1bb575da8c75f21305aa1"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/camp-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/camp-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 5032,
+   "sha256": "32fc019443408542c475e75c26899d9cfdf29120a7aaf6fa28042d7650fdc120"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/camp-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/camp-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 14254,
+   "sha256": "71599f0d0dcb05b158fee3283ce32505f9bbc4c635b39d8c6b8d0bfe58847cfc"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/cave-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/cave-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 6540,
+   "sha256": "ca84489c0b42d781cd289c6bf87e3dd719d1b9d6ebc0302574e0eaa8f4d5a14a"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/cave-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/cave-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 18794,
+   "sha256": "8f68fcddc604e0bed11a4d6e0c0144f522f7dffc7e72d47bcf997dcc2ef2cb60"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/city-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/city-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 6064,
+   "sha256": "d7d44ffa138cf338f5bceacc400a1323562ee94db7babe20777add5d41f9b57e"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/city-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/city-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 16912,
+   "sha256": "1155a67af3154c78af2dcdeda0fffb162ad1a3a3b60b12feec2b7f388310c3e8"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/cliff-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/cliff-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 5518,
+   "sha256": "6a73c7215a5091ead6bf873cc9d70e45516702532836aa422cb36c7322ce1358"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/cliff-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/cliff-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 14908,
+   "sha256": "35115c4804cc1d785f3f9f8e162ed8a3bffd0fe5af1e3508039c13509f12aa1e"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/forbidden-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/forbidden-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 6050,
+   "sha256": "8c529917cffb90e2f18fbd4908f32914cfa4e7425ddc731888e16e3b9bf3e819"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/forbidden-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/forbidden-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 16534,
+   "sha256": "9e4cadd49dedf5455f00b585729a70032cb0fdb76ec9443703b3fbbc019ae564"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-beastforest-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-beastforest-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 7552,
+   "sha256": "e4fb281a31a5cb1ea4a465dbcdad6e81fa8616157f2b7238ed9aacaf02db0c0c"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-beastforest-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-beastforest-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 22288,
+   "sha256": "074adca5e4f5f17ab41bdc394671a3b06208aa521ea9067465d3df9fde6b60d2"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-camp-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-camp-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 9744,
+   "sha256": "d96817411ffd61f1e5cb8748089bf64b1ff04fc23036a2befe5e70f9a20a7bc4"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-camp-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-camp-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 27096,
+   "sha256": "1d5805c52a1d6b8f4a241ee9a73954a6b6eeb45b705afe949a2d5197d63e4580"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-fruitcliff-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-fruitcliff-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 7940,
+   "sha256": "08524a2fa63a555a284a800ae530364741dbbd4b8ba4f05d3a6f7de95a47aed9"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-fruitcliff-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-fruitcliff-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 22706,
+   "sha256": "5abde5989915edf54618c9e860384943d7e5d20bfe95ca361ba1c5ebd72e3a07"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-gorge-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-gorge-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 11888,
+   "sha256": "5b6155d9bd7b0a27ca0934b35fdd7b5ce9a247ead2ba66ce507ad09ed42f8efc"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-gorge-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-gorge-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 35382,
+   "sha256": "3a9712d7f3294c61caf924eef005f22a8042d9e72b7e63dfc940a3aa18b829fa"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-herb-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-herb-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 9310,
+   "sha256": "7ec807e12ad966ffb6bfe78079cc8bbe66fd7357f521e315901fc0288861cb1c"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-herb-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-herb-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 27062,
+   "sha256": "6cee12a9ed54d11a5faa2937a346d7c037e6c09f3ff382d904c11586f39a8346"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-river-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-river-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 7382,
+   "sha256": "b0cd9818fe3830e8879f12aa9bdfd38f58aa9bc8899ec10693c42a84956428d3"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-river-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-river-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 21202,
+   "sha256": "0a036d479451fa82448cd7491504e848c00cd74df009e998dce548eb902e3e77"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-swordwall-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-swordwall-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 8312,
+   "sha256": "e3e8435a3993d2c73311a39936df0f4f18968e48ab8dfa6035c6b52b887e218e"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-swordwall-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-swordwall-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 22330,
+   "sha256": "76e07f99a64ae2a763ba3c52e771319f5b52e47cfce2dec2f21aa47ad19ab80e"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-tower-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-tower-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 10300,
+   "sha256": "4eb53733d509b811ce4ecc10115f40a266cf544e5282199332373f48b4dcb70a"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/luoxia-tower-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/luoxia-tower-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 30154,
+   "sha256": "81b4c84390c0b6123423152c74dfdd6ac84269ace37a69d7a8c509479e5dc906"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/pass-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/pass-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 6978,
+   "sha256": "1e4f045d82710d967466f5352414deb3700df9d2120d7aea83a17d42def2520f"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/pass-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/pass-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 19450,
+   "sha256": "97143967ccfa1de7061d260430e90ed35f710db7fea56e2fb15476177787f26d"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/port-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/port-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 6176,
+   "sha256": "24a58bbc3b7268306f1b16b5de351164974a139abdfbbfb04d16a648ec6b6a78"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/port-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/port-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 17066,
+   "sha256": "c370b5cf7a4835a17b9da9effd31723d9efbd48e8f65b5bbea997d7500bbe399"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/rift-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/rift-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 7294,
+   "sha256": "0fe94e4e657580169591b9762ab8689969ac0fc13068d62ffd1f49af650d99e9"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/rift-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/rift-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 19604,
+   "sha256": "3b9859760b347c3baee3962d52d7155db1e562752d6d11df77e6dc4d50f943f2"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/ruin-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/ruin-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 6992,
+   "sha256": "ea22156ebdb7a3de2880531ebefde8e76f9df73bedaae7e2aa2c7de1108b95db"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/ruin-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/ruin-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 18940,
+   "sha256": "aeb07f1ad099b5cf6f31e9efa4a9198c0efa11ae16acf7d942019695dc086219"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/secret-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/secret-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 7154,
+   "sha256": "41a59d3e14c7b9d478a59716a6e056cfc4709ee2612d3325f2a9070fcfa15b8c"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/secret-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/secret-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 19468,
+   "sha256": "20c6c7e00eba28a2db608df44a07d2d0e566f7245843d18942c824853f09f475"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/sect-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/sect-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 7300,
+   "sha256": "46c2bb634fa48e700a585dbac8351f8a47a64556bfbe15a385624890f82e4198"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/sect-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/sect-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 21504,
+   "sha256": "6f7b44109815964ef0ff678a13a47546d083081784171c91f335a2ec84c06f45"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/teleport-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/teleport-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 6476,
+   "sha256": "80bea6ce56da61dc5dea793a440ffbc0b860a8257af19e6c0588acf66e126bcd"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/teleport-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/teleport-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 17826,
+   "sha256": "02685d8ff5867533861c325cd4958b4baa43e568cfce3fc6c44dadc55b2b5196"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/tower-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/tower-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 6138,
+   "sha256": "a3ca8f9746cedcbc25530b83e9d5045aaaad3ac71115ff899d3447c20084bd02"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/tower-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/tower-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 16810,
+   "sha256": "40027e730a4f8dd4888e2311271e06b0a9b8870da6fdb44216c2809a8501858f"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/town-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/town-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 5650,
+   "sha256": "a3d51ddf4ec525af2019a7e66591b35b17e13ddbf5582eb751598c8a61db926a"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/town-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/town-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 16024,
+   "sha256": "e186fbee88a134738d10aea65d21a3535e2df5a5c9ae514d9e358335967b67dd"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/vein-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/vein-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 6864,
+   "sha256": "5881754501da005a35a1fd419efa06c20f68ccebab104345ba2db41fced22fb5"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/vein-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/vein-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 17110,
+   "sha256": "b2d7d5f72b3c40f1f5f4e4cf669c775b21ec093da23efb552dad43b4b5527e31"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/village-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/village-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 5824,
+   "sha256": "a271c699ebf81055443676ce5f89a8ceea0ff068b3f986b4690ec7e77c2a0779"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/village-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/village-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 16178,
+   "sha256": "bfe2120523ef726e40b38d466c8bc71b820b2a941863b1715b0c9512ceb79be7"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/waterfall-128.webp",
+   "repoPath": "source/client/src/map/assets/sprites/waterfall-128.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 7612,
+   "sha256": "f2f50d09bf1301b7656e25c8373d192a88d7d8e51ce6b673dc97b96f864e6cc9"
+  },
+  {
+   "path": "source/client/src/map/assets/sprites/waterfall-256.webp",
+   "repoPath": "source/client/src/map/assets/sprites/waterfall-256.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 20448,
+   "sha256": "5fc6dc6836f67641270c40dd07e37dbf923397c1522ff0c9417f220944747422"
+  },
+  {
+   "path": "source/client/src/map/assets/world-center-1600.webp",
+   "repoPath": "source/client/src/map/assets/world-center-1600.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 709632,
+   "sha256": "60735600cfb05ea64d0f76ad605795a5c4f9f36fc8460936967a9a6eb48daff9"
+  },
+  {
+   "path": "source/client/src/map/assets/world-east-1600.webp",
+   "repoPath": "source/client/src/map/assets/world-east-1600.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 462142,
+   "sha256": "40a224a31da77ceb33902c72ff4284b961284bbb3ce62ede40d2fc077fdd0c97"
+  },
+  {
+   "path": "source/client/src/map/assets/world-ne-1408.webp",
+   "repoPath": "source/client/src/map/assets/world-ne-1408.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 85266,
+   "sha256": "bf17fb61b7fd6cb560e3c719fe4532f27fe9e269f2e9cf4d2c6160530bf49d57"
+  },
+  {
+   "path": "source/client/src/map/assets/world-north-1408.webp",
+   "repoPath": "source/client/src/map/assets/world-north-1408.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 248890,
+   "sha256": "20045948f6e6f917c8d8475a6cad11eaf59c3d23f90b7ef3efa7fc4dc5dfe385"
+  },
+  {
+   "path": "source/client/src/map/assets/world-nw-1408.webp",
+   "repoPath": "source/client/src/map/assets/world-nw-1408.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 139812,
+   "sha256": "f75ea38e893e367ed96015f5f16c03bceed749acf7fd41129f017bdcaaf50849"
+  },
+  {
+   "path": "source/client/src/map/assets/world-se-1600.webp",
+   "repoPath": "source/client/src/map/assets/world-se-1600.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 373038,
+   "sha256": "c0ba0a5fe6ba96b859c7b2c912de72d27656daedcc807e09010218838e94f304"
+  },
+  {
+   "path": "source/client/src/map/assets/world-south-1408.webp",
+   "repoPath": "source/client/src/map/assets/world-south-1408.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 340582,
+   "sha256": "b64f3f5de4f61c0120aa0cfcb59527be264243338ec0a4c3673d609c3046d846"
+  },
+  {
+   "path": "source/client/src/map/assets/world-sw-1408.webp",
+   "repoPath": "source/client/src/map/assets/world-sw-1408.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 298168,
+   "sha256": "ff520e5f26107e1de3df0122eb27cdd524dfc6cdf1327254cb0afe40e8eece27"
+  },
+  {
+   "path": "source/client/src/map/assets/world-west-1408.webp",
+   "repoPath": "source/client/src/map/assets/world-west-1408.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 269644,
+   "sha256": "25ffd0036dc3de5e2a8fb583b9eb0769b9d779d3a659f1c8b30bb54dbfb1a7a7"
+  },
+  {
+   "path": "source/client/src/map/distance.ts",
+   "repoPath": "source/client/src/map/distance.ts",
+   "kind": "text",
+   "bytes": 8137,
+   "sha256": "3bfdb5f3d35a26ee6b83e0d017eb6ddf373c3c0b332fb4b97c85c0cf7939624e"
+  },
+  {
+   "path": "source/client/src/map/docs.ts",
+   "repoPath": "source/client/src/map/docs.ts",
+   "kind": "text",
+   "bytes": 9331,
+   "sha256": "e02692b89621511d6165c8ff498d84fa2368a510d9fae2a80bde67e6a71f71c5"
+  },
+  {
+   "path": "source/client/src/map/leafletKit.ts",
+   "repoPath": "source/client/src/map/leafletKit.ts",
+   "kind": "text",
+   "bytes": 7396,
+   "sha256": "cc79561d281e945a612b59a25b5f9366afc55a4f011eeb2145ed85c63497b6c1"
+  },
+  {
+   "path": "source/client/src/map/mapCanvas.css",
+   "repoPath": "source/client/src/map/mapCanvas.css",
+   "kind": "text",
+   "bytes": 19873,
+   "sha256": "a258eace42a2be168ad9ad3e3ca8d5d583d850fa42346f4654d080372512cabc"
+  },
+  {
+   "path": "source/client/src/map/mapRender.ts",
+   "repoPath": "source/client/src/map/mapRender.ts",
+   "kind": "text",
+   "bytes": 14835,
+   "sha256": "5ace1a61d385ae8e5d73b98a25c8588e1b3180901daeefca13f5c47d67b27d04"
+  },
+  {
+   "path": "source/client/src/map/materials.ts",
+   "repoPath": "source/client/src/map/materials.ts",
+   "kind": "text",
+   "bytes": 49013,
+   "sha256": "1551c9aa38b8545c89ba240c2984bcdeaacaba99ab1d0f5e0c66071f6e81a1eb"
+  },
+  {
+   "path": "source/client/src/map/sprites.ts",
+   "repoPath": "source/client/src/map/sprites.ts",
+   "kind": "text",
+   "bytes": 11862,
+   "sha256": "69cf35ae6f0958fb7897c629d6a3867e60860be7adee5cbe2e63caea796a06c6"
+  },
+  {
+   "path": "source/client/src/theme.css",
+   "repoPath": "source/client/src/theme.css",
+   "kind": "text",
+   "bytes": 5481,
+   "sha256": "801fccfab3e60dca2914957548fb362307a4abcc05037f2489608c3120b449db"
+  },
+  {
+   "path": "source/client/src/ui.tsx",
+   "repoPath": "source/client/src/ui.tsx",
+   "kind": "text",
+   "bytes": 17181,
+   "sha256": "04771a9f4a28e88c84336ac93844409ca06f7c3381351d91777219ca2658ed9f"
+  },
+  {
+   "path": "source/client/tsconfig.json",
+   "repoPath": "source/client/tsconfig.json",
+   "kind": "text",
+   "bytes": 430,
+   "sha256": "d9cc6609a832013b9cdb0d81c0c997a426e20b94c93fee3fa1472916bb42c971"
+  },
+  {
+   "path": "source/drizzle/0001_initial.sql",
+   "repoPath": "source/drizzle/0001_initial.sql",
+   "kind": "text",
+   "bytes": 265,
+   "sha256": "9d0ce3a4104592ad945fa542a9a987544fd27f214e2214f15af1b9d1c38ea8f4"
+  },
+  {
+   "path": "source/drizzle/0002_novel_material_space_tables.sql",
+   "repoPath": "source/drizzle/0002_novel_material_space_tables.sql",
+   "kind": "text",
+   "bytes": 1217,
+   "sha256": "cd021b56f7fe9b7626a4e595298e96d3f9a3d1ff909c3b187ad5ee8e6abc6581"
+  },
+  {
+   "path": "source/drizzle/0003_add_image_variants_mapping.sql",
+   "repoPath": "source/drizzle/0003_add_image_variants_mapping.sql",
+   "kind": "text",
+   "bytes": 445,
+   "sha256": "04c7e259aee4dc1e02fc5ffde8c93df2b0466e9ed97a3ebb3b28ca523ceb8056"
+  },
+  {
+   "path": "source/drizzle/0004_merge_world_map_tables.sql",
+   "repoPath": "source/drizzle/0004_merge_world_map_tables.sql",
+   "kind": "text",
+   "bytes": 2377,
+   "sha256": "fc6cac8877c980e84a225aeb3242e1c9c4e2a85cb394765b5bd5368eaf0936fa"
+  },
+  {
+   "path": "source/drizzle/0005_add_map_material_usage.sql",
+   "repoPath": "source/drizzle/0005_add_map_material_usage.sql",
+   "kind": "text",
+   "bytes": 255,
+   "sha256": "501b575ffb5107a8b701daee5c018fd2127dd687428b26930d925c13110bd5d4"
+  },
+  {
+   "path": "source/drizzle/0006_image_registry_and_book_package.sql",
+   "repoPath": "source/drizzle/0006_image_registry_and_book_package.sql",
+   "kind": "text",
+   "bytes": 1320,
+   "sha256": "463dc4f700a4edb7773e6c777b38a9aec254a3e2351f6d452427d6431ff35889"
+  },
+  {
+   "path": "source/drizzle/0007_body_upload_chunks.sql",
+   "repoPath": "source/drizzle/0007_body_upload_chunks.sql",
+   "kind": "text",
+   "bytes": 444,
+   "sha256": "1b3208afa6ff787df4bb2e31938f81f5ab06e3e6138ec53bc9155f4275d92b3a"
+  },
+  {
+   "path": "source/drizzle/0008_leaflet_merge_sandbox_and_link_color.sql",
+   "repoPath": "source/drizzle/0008_leaflet_merge_sandbox_and_link_color.sql",
+   "kind": "text",
+   "bytes": 573,
+   "sha256": "4bd01c425eed2c429bbe42fc9b081464bf7f3fc5baa9611937326662d7e0f89f"
+  },
+  {
+   "path": "source/drizzle/0009_sandbox_snapshot_merge_and_material_kinds.sql",
+   "repoPath": "source/drizzle/0009_sandbox_snapshot_merge_and_material_kinds.sql",
+   "kind": "text",
+   "bytes": 461,
+   "sha256": "53a3820d00d5f8984dcdbc9d9261c615fdb56d62ff9537ab656462492361c4ec"
+  },
+  {
+   "path": "source/drizzle/0010_book_uuid_and_content_fingerprint.sql",
+   "repoPath": "source/drizzle/0010_book_uuid_and_content_fingerprint.sql",
+   "kind": "text",
+   "bytes": 145,
+   "sha256": "3e411b2529bbc93bff2a0e88aaff601ce616e8cfcbadc83d22a8735166706940"
+  },
+  {
+   "path": "source/drizzle/meta/_journal.json",
+   "repoPath": "source/drizzle/meta/_journal.json",
+   "kind": "text",
+   "bytes": 1606,
+   "sha256": "faabaa8799ff1bb7173e06176e232877d993f32d7c486be2ba809e7945871617"
+  },
+  {
+   "path": "source/icon.webp",
+   "repoPath": "source/icon.webp.b64",
+   "kind": "binary-base64",
+   "bytes": 30926,
+   "sha256": "ba4fe6d9372001174285aee78b8ad34c99edbea7f00eb23497b7257654361e91"
+  },
+  {
+   "path": "source/package.json",
+   "repoPath": "source/package.json",
+   "kind": "text",
+   "bytes": 16291,
+   "sha256": "5bf9be03ed0cb4b7e847c469bfc10eb8025661e4d908ffafaa6cb8b92dc67464"
+  },
+  {
+   "path": "source/server/src/actions.ts",
+   "repoPath": "source/server/src/actions.ts",
+   "kind": "text",
+   "bytes": 214664,
+   "sha256": "a5954496aee2ec13a92c8566ccad9e182f44a034e529bcba4861dd7c3c445d07"
+  },
+  {
+   "path": "source/server/src/aiActions.ts",
+   "repoPath": "source/server/src/aiActions.ts",
+   "kind": "text",
+   "bytes": 42789,
+   "sha256": "9c7d1b2f11da27b6cbdc1acbb8da0094f654257b97f0cdee655356639916a7ef"
+  },
+  {
+   "path": "source/server/src/expandedChapterActions.ts",
+   "repoPath": "source/server/src/expandedChapterActions.ts",
+   "kind": "text",
+   "bytes": 6699,
+   "sha256": "95358fc83cf2615f4e9263fbeb98244679cc5099b4f95d9dfe82d9227e6d8540"
+  },
+  {
+   "path": "source/server/src/expandedChaptersVol1.ts",
+   "repoPath": "source/server/src/expandedChaptersVol1.ts",
+   "kind": "text",
+   "bytes": 94654,
+   "sha256": "6affc46f1ae4b16f01242dc2b5f691b25f7de7a8e515f0f977a866ca2698543b"
+  },
+  {
+   "path": "source/server/src/imageRegistry.ts",
+   "repoPath": "source/server/src/imageRegistry.ts",
+   "kind": "text",
+   "bytes": 123160,
+   "sha256": "1fa3e22365c286ac1ce83e50c96226e7060f9564c7341438c5418e26207665aa"
+  },
+  {
+   "path": "source/server/src/imageRetention.ts",
+   "repoPath": "source/server/src/imageRetention.ts",
+   "kind": "text",
+   "bytes": 17910,
+   "sha256": "d4694d0e1f50e3ce06da574870e9b9573b8deeee47f53a5332da5f2908fb111b"
+  },
+  {
+   "path": "source/server/src/luoxiaActions.ts",
+   "repoPath": "source/server/src/luoxiaActions.ts",
+   "kind": "text",
+   "bytes": 32964,
+   "sha256": "ec91d583beb8a075f9c3525c3c8984b856742a6df928a7b040f3d248229aba9b"
+  },
+  {
+   "path": "source/server/src/mapActions.ts",
+   "repoPath": "source/server/src/mapActions.ts",
+   "kind": "text",
+   "bytes": 112051,
+   "sha256": "ffa7ff77c87335c06ca1246e043db2343ba866ef8dd0dd722e06454cdb5c2d0e"
+  },
+  {
+   "path": "source/server/src/mapAssetBodies.ts",
+   "repoPath": "source/server/src/mapAssetBodies.ts",
+   "kind": "text",
+   "bytes": 2425829,
+   "sha256": "d4aaf59d25dfea648a235deb21fc076331d184c2045d6632b22db4efc10aee6f"
+  },
+  {
+   "path": "source/server/src/materialOwnership.ts",
+   "repoPath": "source/server/src/materialOwnership.ts",
+   "kind": "text",
+   "bytes": 4275,
+   "sha256": "28945ee7e9a4f4ab9068ff3d576aa48fd1ef3f2c8540c8f8f919b1eb6398807b"
+  },
+  {
+   "path": "source/server/src/mergeActions.ts",
+   "repoPath": "source/server/src/mergeActions.ts",
+   "kind": "text",
+   "bytes": 61129,
+   "sha256": "984bf379923b1ebdcfd1c854d926f1a018f7ece7a7a2a17f768b3cceea793a98"
+  },
+  {
+   "path": "source/server/src/migratedBackups.ts",
+   "repoPath": "source/server/src/migratedBackups.ts",
+   "kind": "text",
+   "bytes": 59010,
+   "sha256": "918f97004a6149242e24ef09de88838059277de3c2d364f29b75911a73b92da1"
+  },
+  {
+   "path": "source/server/src/schema.ts",
+   "repoPath": "source/server/src/schema.ts",
+   "kind": "text",
+   "bytes": 14894,
+   "sha256": "241323233be10c96481838e1531867fa88a2c43203b08982370258beebe9aa76"
+  },
+  {
+   "path": "source/server/src/worldComposition.ts",
+   "repoPath": "source/server/src/worldComposition.ts",
+   "kind": "text",
+   "bytes": 12791,
+   "sha256": "7bd65115ec3a28f233b6b32748f60aae064e40ae6ac48ce3eaa33070bfd4e75d"
+  },
+  {
+   "path": "source/server/tsconfig.json",
+   "repoPath": "source/server/tsconfig.json",
+   "kind": "text",
+   "bytes": 343,
+   "sha256": "5698f6c130a85287640ab69e8ea859d49aba21266333a68494afc52e92c335a5"
+  },
+  {
+   "path": "source/space.json",
+   "repoPath": "source/space.json",
+   "kind": "text",
+   "bytes": 407,
+   "sha256": "056bd0b429d4c8440c5428d44a14bc68e80ad9881a7f8cc1f306494b17743286"
+  },
+  {
+   "path": "source/tsconfig.base.json",
+   "repoPath": "source/tsconfig.base.json",
+   "kind": "text",
+   "bytes": 635,
+   "sha256": "1000b5fb48cee172a53a1ad37c821330b3f48b227f4fc580070b393e1d80ba1f"
+  }
+ ]
+}

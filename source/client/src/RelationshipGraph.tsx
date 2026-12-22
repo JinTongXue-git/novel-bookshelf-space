@@ -1,3 +1,4 @@
+// 人物关系图：二维网格画布自由缩放拖动（借地图画布技术，只换显示层，数据不变）。
 import { useEffect, useMemo, useRef, useState, type PointerEvent as RPointerEvent } from "react";
 import { api } from "./api";
 import {
@@ -15,7 +16,9 @@ const FIELDS = actionFields<typeof Actions>();
    与「人物」页绑定：有多少人物，画布上就有多少个节点（头像只加载压缩小图）。
    位置不靠手动摆：力导向算法按关系自动排布——连上关系的两个人被弹簧拉到
    固定距离、所有人互相弹开防重叠、同势力弱聚拢；连新关系或点「刷新排列」
-   后节点会动画弹开到新位置。画布铺满页面，按钮全部浮在画布上。 */
+   后节点会动画弹开到新位置。画布铺满页面，按钮全部浮在画布上。
+   2026-12-22 借世界地图的二维画布技术提升显示：网格画布底（随缩放拖动）、
+   上下半透明渐变浮层、毛玻璃药丸控件；只借技术，不搬地图功能，节点与关系数据不变。 */
 
 type Pt = { x: number; y: number };
 
@@ -209,8 +212,8 @@ function boundsOf(positions: Map<number, Pt>, nodes: LayoutNode[]) {
 
 /* ---------- component ---------- */
 
-const overlayBtn = `${btnCls} shadow-lg backdrop-blur`;
-const overlaySelect = `${inputCls} w-auto shadow-lg backdrop-blur`;
+const overlayBtn = "rounded-full border border-white/15 bg-[#14161c]/70 px-3.5 py-1.5 text-sm text-[var(--text)] shadow-lg backdrop-blur-md transition hover:bg-[#14161c]/85";
+const overlaySelect = "w-auto rounded-full border border-white/15 bg-[#14161c]/70 px-3.5 py-1.5 text-sm text-[var(--text)] shadow-lg backdrop-blur-md";
 
 export function RelationshipGraph({
   bookId, characters, relationships, onEditCharacter,
@@ -535,7 +538,7 @@ export function RelationshipGraph({
   return (
     <div
       ref={wrapRef}
-      className="relative -mx-3 h-[calc(100dvh-12.75rem)] min-h-[430px] overflow-hidden bg-[radial-gradient(circle_at_50%_42%,var(--surface-2),var(--bg-2)_78%)] sm:-mx-5 md:h-[calc(100dvh-4.5rem)]"
+      className="relative -mx-3 -mt-4 h-[calc(100dvh-9.75rem)] min-h-[430px] overflow-hidden bg-[var(--bg)] sm:-mx-5 md:-mb-12 md:-mt-6 md:h-[100dvh]"
     >
       <svg
         ref={svgRef}
@@ -548,12 +551,23 @@ export function RelationshipGraph({
         onPointerCancel={onUp}
       >
         <defs>
+          <pattern id="relgrid-minor" width="32" height="32" patternUnits="userSpaceOnUse"
+            patternTransform={`translate(${view.x} ${view.y}) scale(${view.scale})`}>
+            <path d="M 32 0 H 0 V 32" fill="none" stroke="rgba(201,163,92,0.10)" strokeWidth={1 / Math.max(view.scale, 0.2)} />
+          </pattern>
+          <pattern id="relgrid-major" width="160" height="160" patternUnits="userSpaceOnUse"
+            patternTransform={`translate(${view.x} ${view.y}) scale(${view.scale})`}>
+            <path d="M 160 0 H 0 V 160" fill="none" stroke="rgba(201,163,92,0.20)" strokeWidth={1 / Math.max(view.scale, 0.2)} />
+          </pattern>
           {visible.map((c) => (
             <clipPath key={c.id} id={`relclip-${c.id}`}>
               <circle cx={0} cy={0} r={radiusOf(c)} />
             </clipPath>
           ))}
         </defs>
+        <rect x={0} y={0} width={size.w} height={size.h} fill="var(--bg-2)" />
+        <rect x={0} y={0} width={size.w} height={size.h} fill="url(#relgrid-minor)" />
+        <rect x={0} y={0} width={size.w} height={size.h} fill="url(#relgrid-major)" />
         <g transform={`translate(${view.x} ${view.y}) scale(${view.scale})`}>
           {edges.map((r) => {
             const fromId = dnum(r, "fromId", -1);
@@ -667,6 +681,8 @@ export function RelationshipGraph({
 
       {/* ---- floating controls, bound to the canvas corners ---- */}
       <div className="pointer-events-none absolute inset-0">
+        <div aria-hidden className="absolute inset-x-0 top-0 h-24 bg-[linear-gradient(180deg,rgba(10,11,15,0.72),transparent)]" />
+        <div aria-hidden className="absolute inset-x-0 bottom-0 h-24 bg-[linear-gradient(0deg,rgba(10,11,15,0.72),transparent)]" />
         <div className="absolute left-3 top-3 max-w-[calc(100%-1.5rem)] sm:max-w-[55%]">
           <h2 className="font-serif-cn text-xl font-bold [text-shadow:0_1px_8px_var(--bg)]">
             关系图

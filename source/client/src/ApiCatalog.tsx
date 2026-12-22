@@ -1,3 +1,4 @@
+// 页面内 API 目录：数据来自服务端 apiCatalog 接口，与 AI-GUIDE.md 同源维护。
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
@@ -82,7 +83,7 @@ export function ApiCatalogModule({ bookId }: { bookId: number }) {
             {...FIELDS.searchAtlas.keyword}
             aria-label="试查关键词"
             className={`${inputCls} min-w-36 flex-1`}
-            placeholder="关键词，如：导出 / 地图 / 人物"
+            placeholder="关键词，如：传讯 / 水灵芝 / 沈临渊"
             value={keyword}
             onChange={(e) => setKeyword(e.target.value)}
             onKeyDown={(e) => {

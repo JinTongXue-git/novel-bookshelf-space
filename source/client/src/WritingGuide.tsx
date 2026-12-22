@@ -1,3 +1,4 @@
+// 书架「写作提示词」页：怎么写修仙小说的条目库（kind=writing_prompt，跨书共用），可增删改。
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { api } from "./api";
@@ -6,12 +7,14 @@ import { ConfirmModal, Empty, btnCls, chipCls, inputCls, primaryBtnCls, useMut, 
 import { EntityEditor } from "./editor";
 
 export const WRITING_CATEGORIES = [
+"本书专用·第零条", "本书专用·开篇", "本书专用·节奏", "本书专用·章节", "本书专用·爽点与期待",
+"本书专用·大纲与升级", "本书专用·人物", "本书专用·避坑", "本书专用·番茄平台要点", "本书专用·写章自检",
 "开篇", "节奏", "章节", "爽点与期待", "大纲与升级", "人物", "避坑", "番茄平台要点",
 ];
 
 /**
-* 书架级「写作提示词」页：写书时查的提示词库，条目化存储
-* （kind=writing_prompt，跨书共用），软件不预置，随书架层数据包导入。
+* 书架级「怎么写修仙小说 · 写作提示词」页：给 Muse 写书时查的提示词库，
+* 条目化存储（kind=writing_prompt，跨书共用），Wong 可增删改，后续继续收集。
 */
 export function WritingGuide({ onBack}: { onBack: () => void}) {
 const query = useQuery({ queryKey: ["writing-prompts"], queryFn: () => api.listWritingPrompts({})});
@@ -23,6 +26,7 @@ const [category, setCategory] = useState("全部");
 const [editing, setEditing] = useState<Entity | null | "new">(null);
 const [deleting, setDeleting] = useState<Entity | null>(null);
 
+const seed = useMut(() => api.seedWritingPrompts({}), { success: "预置提示词已载入", onSuccess: refresh});
 const del = useMut((id: number) => api.deleteEntity({ id}), {
 success: "已删除",
 onSuccess: () => { setDeleting(null); refresh();},
@@ -115,8 +119,12 @@ onClick={() => setCategory(c)}
 </div>
 ): prompts.length === 0? (
 <Empty
-text="提示词库还是空的。软件不预置提示词——在书架上「导入书架数据」把提示词包导进来，或在这里手动新建第一条。"
-action={<button type="button" className={primaryBtnCls} onClick={() => setEditing("new")}>＋ 新建第一条提示词</button>}
+text="提示词库还是空的。先载入预置的一套（开篇、节奏、章节、爽点、大纲、人物、避坑、番茄平台要点），之后随时增删改。"
+action={
+<button type="button" className={primaryBtnCls} disabled={seed.isPending} onClick={() => seed.mutate(undefined as never)}>
+{seed.isPending? "载入中…": "载入预置提示词"}
+</button>
+}
 />
 ): visible.length === 0? (
 <Empty text="没有符合搜索的提示词，换个关键词或分类试试。" />

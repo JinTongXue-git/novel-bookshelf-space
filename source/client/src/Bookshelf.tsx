@@ -1,17 +1,20 @@
-import { useMemo, useState } from "react";
+// 书架页：全部书卡片墙 + 导入书包/导出整本书/复制一本/完整性对照/归档/删除，
+// 以及灵感池、写作提示词、相片保留档面板入口。
+// 导入重复不拦截（书名加递增数字）；打包走 bookPackage.ts 通用多线程管线。
+import { useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { useQuery } from "@tanstack/react-query";
 import { api } from "./api";
 import { BOOK_STATUSES, bookPayload, fmtDate, fmtWords, type Book, type Entity, type ModuleKey } from "./lib";
 import {
 ConfirmModal, Empty, Field, ImagePicker, Modal, SmartImg,
-btnCls, chipCls, inputCls, primaryBtnCls, useMut, type ImageValue,
+btnCls, chipCls, inputCls, primaryBtnCls, useMut, useToast, type ImageValue,
 } from "./ui";
 import { EntityEditor } from "./editor";
 import { WritingGuide } from "./WritingGuide";
-import { PackagePanel, type PackageMode } from "./PackagePanel";
+import { checkBookPackageFile, completeBookBodyCopy, duplicateBookWithBodies, exportBookPackageZip, importBookPackageZip } from "./bookPackage";
 import { defaultCoverSet } from "./art";
-import { backfillImageVariants, bookCoverSet, entityImageSet, fmtBytes } from "./images";
+import { bookCoverSet, entityImageSet, fmtBytes, pruneBookImages } from "./images";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
 
@@ -34,7 +37,7 @@ export function BookEditor({
   const [audience, setAudience] = useState(book?.audience ?? "");
   const [ending, setEnding] = useState(book?.ending ?? "");
   const [endingLocked, setEndingLocked] = useState(book?.endingLocked ?? false);
-  const [cover, setCover] = useState<ImageValue>({ key: book?.coverKey ?? null, url: book?.coverMediumUrl ?? book?.coverUrl ?? null });
+  const [cover, setCover] = useState<ImageValue>({ key: book?.coverKey ?? null, url: book?.coverMediumUrl ?? book?.coverUrl ?? null, imageId: book?.coverImageId ?? null });
   const [error, setError] = useState("");
 
   const save = useMut(
@@ -43,7 +46,7 @@ export function BookEditor({
         title: title.trim(), genre, status, platform,
         targetWords: Number(targetWords) || 0,
         pitch, coreSetting, audience, ending, endingLocked,
-        coverKey: cover.key, archived: book?.archived ?? false,
+        coverKey: cover.key, coverImageId: cover.imageId ?? null, archived: book?.archived ?? false,
       };
       if (book) return await api.updateBook({ id: book.id, ...payload });
       return await api.createBook(payload);
@@ -66,6 +69,9 @@ export function BookEditor({
           onChange={setCover}
           orientation="portrait"
           genPlaceholder="描述封面画面，如：少年立于云海之巅，玄幻小说封面"
+          bookId={book?.id ?? null}
+          category="cover"
+          purpose="cover"
         />
         <div className="grid gap-4 sm:grid-cols-2">
           <Field label="书名（可暂定）">
@@ -130,8 +136,9 @@ function CoverArt({ book }: { book: Book }) {
       <SmartImg
         set={cover}
         alt={`《${book.title}》封面`}
-        tier="thumb"
+        tier="medium"
         sizes="(min-width: 1536px) 300px, (min-width: 1280px) 260px, (min-width: 640px) 30vw, 50vw"
+        zoomable
         className="h-full w-full object-cover object-top"
       />
     );
@@ -144,73 +151,128 @@ function CoverArt({ book }: { book: Book }) {
   );
 }
 
-function ImagePipelinePanel() {
+function BookRetentionRow({ book }: { book: Book }) {
   const qc = useQueryClient();
-  const [running, setRunning] = useState("");
+  const toast = useToast();
+  const [exportedAt, setExportedAt] = useState("");
+  const [busy, setBusy] = useState("");
+  const [confirming, setConfirming] = useState(false);
   const query = useQuery({
-    queryKey: ["image-pipeline"],
-    queryFn: () => api.getImagePipeline({}),
+    queryKey: ["image-prune-plan", book.id],
+    queryFn: () => api.getImagePrunePlan({ bookId: book.id }),
   });
   const d = query.data;
-  if (!d || d.referenced === 0) return null;
-  const missing = d.missing.length;
-  const avg = (total: number, n: number) => (n > 0 ? fmtBytes(Math.round(total / n)) : "—");
+  if (!d || d.total === 0) return null;
+
+  const exportBackup = async () => {
+    if (busy) return;
+    setBusy("正在导出整书包留底…");
+    try {
+      const res = await exportBookPackageZip(book.id, (done, total) =>
+        setBusy(`正在打包照片本体 ${done}/${total}…`));
+      const url = URL.createObjectURL(res.blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = res.filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      setExportedAt(new Date().toISOString());
+      toast(`留底已导出：含 ${res.images} 张照片本体，确认文件无误后再清理`);
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "导出留底失败，请重试");
+    } finally {
+      setBusy("");
+    }
+  };
+
+  const prune = async () => {
+    if (busy || !exportedAt) return;
+    setConfirming(false);
+    setBusy("正在清理…");
+    try {
+      const res = await pruneBookImages(book.id, exportedAt, (p) =>
+        setBusy(`正在清理相片 ${p.done}/${p.total}…`));
+      toast(
+        `清理完成：${res.pruned} 张只保留单档，释放 ${fmtBytes(res.freedBytes)}` +
+          (res.keptSharedBlobs ? `；${res.keptSharedBlobs} 份本体与别的书共用，已保留` : ""),
+      );
+      setExportedAt("");
+      await qc.invalidateQueries({ queryKey: ["image-prune-plan", book.id] });
+      await qc.invalidateQueries({ queryKey: ["books"] });
+      await qc.invalidateQueries({ queryKey: ["book"] });
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "清理失败，已清理的部分保留，可重试");
+    } finally {
+      setBusy("");
+    }
+  };
+
   return (
-    <section className="mt-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4" aria-label="图片加速">
-      <div className="flex flex-wrap items-center justify-between gap-2">
-        <h2 className="font-serif-cn text-lg font-bold">图片加速</h2>
-        {missing > 0 ? (
+    <div className="flex flex-wrap items-center gap-x-3 gap-y-2 border-t border-[var(--border)] py-3 first:border-t-0">
+      <span className="font-serif-cn font-bold">《{book.title}》</span>
+      <span className="text-sm text-[var(--dim)]">
+        {d.total} 张相片 · 现占 {fmtBytes(d.currentBytes)}
+        {d.pending > 0
+          ? ` · 清理后约 ${fmtBytes(d.retainedBytes)}，可释放 ${fmtBytes(d.releasableBytes)}`
+          : " · 已只保留单档 ✓"}
+      </span>
+      {d.pending > 0 ? (
+        <span className="ml-auto flex flex-wrap gap-2">
+          <button type="button" className={btnCls} disabled={busy !== ""} onClick={() => void exportBackup()}>
+            {busy && !exportedAt ? busy : exportedAt ? "① 留底已导出 ✓（可重新导出）" : "① 导出整书包留底（含原图）"}
+          </button>
           <button
             type="button"
-            className={btnCls}
-            disabled={running !== ""}
-            onClick={() => {
-              setRunning("压缩中…");
-              void backfillImageVariants((p) => setRunning(`压缩中 ${p.done}/${p.total}…`))
-                .then(() => {
-                  void qc.invalidateQueries({ queryKey: ["image-pipeline"] });
-                  void qc.invalidateQueries({ queryKey: ["books"] });
-                  void qc.invalidateQueries({ queryKey: ["book"] });
-                })
-                .finally(() => setRunning(""));
-            }}
+            className={primaryBtnCls}
+            disabled={busy !== "" || !exportedAt}
+            title={exportedAt ? "删除原图与多余档位，只保留单档" : "先导出整书包留底，确认无误后才能清理"}
+            onClick={() => setConfirming(true)}
           >
-            {running || `压缩存量图片（还剩 ${missing} 张）`}
+            {busy && exportedAt ? busy : "② 清理原图与多余档"}
           </button>
-        ) : (
-          <span className="text-sm text-[var(--green)]">全部图片已压缩 ✓</span>
-        )}
-      </div>
-      <p className="mt-1.5 text-sm leading-relaxed text-[var(--dim)]">
-        每张 AI 原图都会自动派生小图：卡片墙、关系图、地图只加载约 320px 的缩略图，详情看约 800px
-        中图，点开大图才加载高清原图；新上传/生成的图自动压缩，存量图打开空间时一次性补齐。
-      </p>
-      <dl className="mt-3 grid grid-cols-2 gap-3 text-sm sm:grid-cols-4">
-        <div>
-          <dt className="text-[var(--faint)]">原图（{d.referenced} 张）</dt>
-          <dd className="font-serif-cn text-lg font-bold">{fmtBytes(d.originalBytes)}</dd>
-          <dd className="text-xs text-[var(--dim)]">平均 {avg(d.originalBytes, d.referenced)}/张</dd>
-        </div>
-        <div>
-          <dt className="text-[var(--faint)]">缩略图（列表加载）</dt>
-          <dd className="font-serif-cn text-lg font-bold text-[var(--green)]">{fmtBytes(d.thumbBytes)}</dd>
-          <dd className="text-xs text-[var(--dim)]">平均 {avg(d.thumbBytes, d.optimized)}/张</dd>
-        </div>
-        <div>
-          <dt className="text-[var(--faint)]">中图（详情加载）</dt>
-          <dd className="font-serif-cn text-lg font-bold">{fmtBytes(d.mediumBytes)}</dd>
-          <dd className="text-xs text-[var(--dim)]">平均 {avg(d.mediumBytes, d.optimized)}/张</dd>
-        </div>
-        <div>
-          <dt className="text-[var(--faint)]">已压缩</dt>
-          <dd className="font-serif-cn text-lg font-bold">{d.optimized}/{d.referenced} 张</dd>
-          <dd className="text-xs text-[var(--dim)]">
-            {d.optimized > 0 && d.thumbBytes > 0
-              ? `列表流量约降为原来的 ${Math.max(1, Math.round((d.thumbBytes / Math.max(1, d.originalBytes)) * 100))}%`
-              : "压缩后这里显示对比"}
-          </dd>
-        </div>
-      </dl>
+        </span>
+      ) : null}
+      {confirming ? (
+        <ConfirmModal
+          title="清理相片原图？"
+          body={`《${book.title}》${d.pending} 张相片将只保留一档（封面800、人物/图鉴320），原图与多余档位删除后不可恢复，可释放约 ${fmtBytes(d.releasableBytes)}。请确认刚导出的整书包留底文件完好。`}
+          confirmLabel="确认清理"
+          pending={busy !== ""}
+          onCancel={() => setConfirming(false)}
+          onConfirm={() => void prune()}
+        />
+      ) : null}
+    </div>
+  );
+}
+
+function ImageRetentionPanel({ books }: { books: Book[] }) {
+  const [open, setOpen] = useState(false);
+  if (!books.length) return null;
+  return (
+    <section className="mt-10 rounded-xl border border-[var(--border)] bg-[var(--surface)] px-4 py-2" aria-label="相片保留档">
+      <button
+        type="button"
+        className="flex w-full items-center gap-2 py-2 text-left"
+        aria-expanded={open}
+        aria-label={open ? "收起相片保留档" : "展开相片保留档，处理存量清理"}
+        onClick={() => setOpen((v) => !v)}
+      >
+        <span className="font-serif-cn text-lg font-bold">相片保留档</span>
+        <span className="text-sm text-[var(--dim)]">封面800 · 人物/图鉴320 · 不留原图</span>
+        <span aria-hidden className="ml-auto text-[var(--dim)]">{open ? "▾" : "▸"}</span>
+      </button>
+      {open ? (
+        <>
+          <p className="mt-1 text-sm leading-relaxed text-[var(--dim)]">
+            每张相片只保留一档：封面与地图类宽800，人物/图鉴/素材宽320，不留原图，点开弹窗看的也是保留档。
+            存量相片清理前先导出整书包（含原图）留底，确认无误再删原图与多余档位。
+          </p>
+          {books.map((b) => (
+            <BookRetentionRow key={b.id} book={b} />
+          ))}
+        </>
+      ) : null}
     </section>
   );
 }
@@ -223,20 +285,136 @@ export function Bookshelf({ onOpenBook }: { onOpenBook: (id: number, module?: Mo
   const [sort, setSort] = useState<"updated" | "title" | "words">("updated");
   const [editing, setEditing] = useState<Book | null | "new">(null);
   const [deleting, setDeleting] = useState<Book | null>(null);
-  const [packageMode, setPackageMode] = useState<PackageMode | null>(null);
   const [menuFor, setMenuFor] = useState<number | null>(null);
   const [page, setPage] = useState<"shelf" | "inspirations" | "guide">("shelf");
   const [inspEditing, setInspEditing] = useState<Entity | null | "new">(null);
   const [moveFor, setMoveFor] = useState<Entity | null>(null);
+  const toast = useToast();
+  const queryClient = useQueryClient();
+  const packageFileRef = useRef<HTMLInputElement>(null);
+  const [importProgress, setImportProgress] = useState("");
+  const [importChoice, setImportChoice] = useState<{
+    file: File;
+    check: Awaited<ReturnType<typeof checkBookPackageFile>>["check"];
+  } | null>(null);
+  const runImport = async (file: File, mode: "new" | "copy" | "overwrite") => {
+    setImportChoice(null);
+    setImportProgress("正在导入书包…");
+    try {
+      const res = await importBookPackageZip(file, (done, total) =>
+        setImportProgress(`正在存回照片本体 ${done}/${total}…`), mode);
+      await queryClient.invalidateQueries({ queryKey: ["books"] });
+      toast(`《${res.title}》已导入：照片 ${res.imagesPresent}/${res.images} 张本体齐全${res.missing ? `，缺 ${res.missing} 张` : ""}${res.notes.length ? `；${res.notes.join("；")}` : ""}`);
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "导入书包失败，请重试");
+    } finally {
+      setImportProgress("");
+      if (packageFileRef.current) packageFileRef.current.value = "";
+    }
+  };
+  const importPackage = async (file: File | undefined) => {
+    if (!file || importProgress) return;
+    setImportProgress("正在核对书包…");
+    try {
+      const { check } = await checkBookPackageFile(file);
+      // 书架已有这本书不拦截：identical 照常重复导入，服务端给新书
+      // 书名后加递增数字（2、3、4…）；只有内容不同才让用户选覆盖/另存。
+      if (check.status === "different") {
+        setImportProgress("");
+        setImportChoice({ file, check });
+        return;
+      }
+      await runImport(file, "new");
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "导入书包失败，请重试");
+      setImportProgress("");
+      if (packageFileRef.current) packageFileRef.current.value = "";
+    }
+  };
 
-  const duplicate = useMut((id: number) => api.duplicateBook({ id }), { success: "已复制成一本新书" });
+  const [duplicateProgress, setDuplicateProgress] = useState("");
+  const duplicateBook = async (id: number) => {
+    if (duplicateProgress) return;
+    setDuplicateProgress("正在复制全书（含地图）…");
+    try {
+      const res = await duplicateBookWithBodies(id, (done, total) =>
+        setDuplicateProgress(`正在复制照片本体到副本 ${done}/${total}…`));
+      await queryClient.invalidateQueries({ queryKey: ["books"] });
+      toast(`已复制成自包含副本：图片 ${res.images} 张、地图 ${res.maps} 张（地点 ${res.mapFeatures}、位置点 ${res.chapterPoints}），本体已复制 ${res.copiedBodies} 份`);
+    } catch (e) {
+      await queryClient.invalidateQueries({ queryKey: ["books"] });
+      toast(e instanceof Error ? `副本已建但本体复制中断：${e.message}` : "复制失败，请重试");
+    } finally {
+      setDuplicateProgress("");
+    }
+  };
+  const [exportProgress, setExportProgress] = useState("");
+  const exportBook = async (book: Book) => {
+    if (exportProgress) return;
+    setExportProgress("正在导出整本书…");
+    try {
+      const res = await exportBookPackageZip(book.id, (done, total) =>
+        setExportProgress(`正在打包照片本体 ${done}/${total}…`));
+      const url = URL.createObjectURL(res.blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = res.filename;
+      a.click();
+      URL.revokeObjectURL(url);
+      toast(`《${book.title}》整书包已导出：含 ${res.images} 张照片本体（含地图资产），可用书架「导入书包」导回对照`);
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "导出整本书失败，请重试");
+    } finally {
+      setExportProgress("");
+    }
+  };
+  const [compareFor, setCompareFor] = useState<Book | null>(null);
+  const [compareResult, setCompareResult] = useState<{
+    sourceTitle: string; copyTitle: string; ok: boolean; mismatches: string[];
+    sharedImageIds: number; sharedBlobKeys: number;
+    source: Record<string, unknown>; copy: Record<string, unknown>;
+  } | null>(null);
+  const runCompare = async (source: Book, copy: Book) => {
+    try {
+      const r = await api.compareBooks({ sourceBookId: source.id, copyBookId: copy.id });
+      setCompareResult({
+        sourceTitle: source.title, copyTitle: copy.title, ok: r.ok,
+        mismatches: r.mismatches, sharedImageIds: r.sharedImageIds,
+        sharedBlobKeys: r.sharedBlobKeys,
+        source: r.source as Record<string, unknown>, copy: r.copy as Record<string, unknown>,
+      });
+      setCompareFor(null);
+    } catch (e) {
+      toast(e instanceof Error ? e.message : "对照失败，请重试");
+    }
+  };
+  const completeBodies = async (id: number) => {
+    if (duplicateProgress) return;
+    setDuplicateProgress("正在补齐照片本体…");
+    try {
+      const res = await completeBookBodyCopy(id, (done, total) =>
+        setDuplicateProgress(`正在复制照片本体到副本 ${done}/${total}…`));
+      await queryClient.invalidateQueries({ queryKey: ["books"] });
+      toast(res.sharedImages
+        ? `照片本体已补齐：${res.sharedImages} 张已复制到副本专属位置，不再与原书共享`
+        : "这本书的照片本体已经全部独立");
+    } catch (e) {
+      await queryClient.invalidateQueries({ queryKey: ["books"] });
+      toast(e instanceof Error ? `本体补齐中断（已复制的部分保留，可重试）：${e.message}` : "本体补齐失败，请重试");
+    } finally {
+      setDuplicateProgress("");
+    }
+  };
   const archive = useMut(
     (b: Book) => api.updateBook(bookPayload(b, { archived: !b.archived })),
     { success: "已更新" },
   );
+  // 删书：成功提示带真实删除计数（服务端核对存在后整批清表），失败由 useMut 弹错误原因。
   const del = useMut((id: number) => api.deleteBook({ id }), {
-    success: "这本书已删除",
-    onSuccess: () => setDeleting(null),
+    onSuccess: (res) => {
+      setDeleting(null);
+      toast(`《${res.title}》已删除（条目 ${res.entities}、图片登记 ${res.images}、地图 ${res.maps} 张一并清掉）`);
+    },
   });
   const delInsp = useMut((id: number) => api.deleteEntity({ id }), { success: "已删除" });
   const move = useMut(
@@ -273,7 +451,7 @@ export function Bookshelf({ onOpenBook }: { onOpenBook: (id: number, module?: Mo
   }
 
   return (
-    <div className="w-full px-3 pb-28 pt-3 sm:px-5 md:pb-10">
+    <div className="w-full px-3 pb-44 pt-3 sm:px-5 md:pb-16">
       {page === "guide" ? (
         <WritingGuide onBack={() => setPage("shelf")} />
       ) : page === "inspirations" ? (
@@ -340,8 +518,8 @@ export function Bookshelf({ onOpenBook }: { onOpenBook: (id: number, module?: Mo
             <div className="order-2 ml-auto flex items-center gap-2 sm:order-none">
               <button
                 type="button"
-                aria-label="写作提示词"
-                title="写作提示词库（书架层数据，随书架包迁移）"
+                aria-label="写作提示词，怎么写修仙小说"
+                title="写作提示词：怎么写修仙小说（开篇/节奏/爽点/大纲…）"
                 className="relative flex h-10 w-10 items-center justify-center rounded-full border border-[var(--border-2)] bg-[var(--surface-2)] text-[var(--gold)] transition hover:border-[var(--gold)]"
                 onClick={() => setPage("guide")}
               >
@@ -368,21 +546,36 @@ export function Bookshelf({ onOpenBook }: { onOpenBook: (id: number, module?: Mo
                   </span>
                 ) : null}
               </button>
-              <button type="button" className={btnCls} onClick={() => setPackageMode({ type: "importBook" })}>导入书包</button>
-              <button type="button" className={btnCls} onClick={() => setPackageMode({ type: "shelf" })}>书架数据</button>
+              <button type="button" className={btnCls} disabled={!!importProgress} onClick={() => packageFileRef.current?.click()}>
+                {importProgress || "导入书包"}
+              </button>
+              <input
+                ref={packageFileRef}
+                type="file"
+                accept=".zip,application/zip"
+                aria-label="导入整本书包"
+                className="hidden"
+                onChange={(e) => void importPackage(e.target.files?.[0])}
+              />
               <button type="button" className={primaryBtnCls} onClick={() => setEditing("new")}>＋ 新建一本书</button>
             </div>
           </div>
 
+          {duplicateProgress ? (
+            <p role="status" className="mb-3 rounded-lg border border-[var(--border-2)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--gold)]">
+              {duplicateProgress}（请保持页面打开；中断了再点一次补齐即可续上）
+            </p>
+          ) : null}
+          {exportProgress ? (
+            <p role="status" className="mb-3 rounded-lg border border-[var(--border-2)] bg-[var(--surface)] px-3 py-2 text-sm text-[var(--gold)]">
+              {exportProgress}（请保持页面打开，打包完会自动下载整书包 zip）
+            </p>
+          ) : null}
+
           {books.length === 0 ? (
             <Empty
-              text={allBooks.length === 0 ? "书架还是空的，软件不预置任何书。新建一本，或导入一本已有书的数据包。" : "没有符合筛选的书，换个关键词或状态试试。"}
-              action={allBooks.length === 0 ? (
-                <span className="flex flex-wrap justify-center gap-2">
-                  <button type="button" className={primaryBtnCls} onClick={() => setEditing("new")}>＋ 新建一本书</button>
-                  <button type="button" className={btnCls} onClick={() => setPackageMode({ type: "importBook" })}>导入书数据包</button>
-                </span>
-              ) : undefined}
+              text={allBooks.length === 0 ? "书架还是空的。建第一本书，填个暂定名和一句话创意就能开始，之后慢慢补。" : "没有符合筛选的书，换个关键词或状态试试。"}
+              action={allBooks.length === 0 ? <button type="button" className={primaryBtnCls} onClick={() => setEditing("new")}>＋ 新建一本书</button> : undefined}
             />
           ) : (
             <div className="grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4 xl:grid-cols-5 2xl:grid-cols-6">
@@ -390,15 +583,15 @@ export function Bookshelf({ onOpenBook }: { onOpenBook: (id: number, module?: Mo
                 const pct = book.targetWords > 0 ? Math.min(100, Math.round((book.wordCount / book.targetWords) * 100)) : 0;
                 return (
                   <article key={book.id} className="group relative aspect-[3/4] overflow-hidden rounded-xl border border-[var(--border)] bg-[var(--surface)] shadow-lg">
+                    <div className="absolute inset-0">
+                      <CoverArt book={book} />
+                    </div>
                     <button
                       type="button"
                       aria-label={`打开《${book.title}》`}
-                      className="absolute inset-0 block h-full w-full text-left"
+                      className="absolute inset-x-0 bottom-0 block h-3/5 w-full text-left"
                       onClick={() => onOpenBook(book.id)}
                     >
-                      <div className="absolute inset-0">
-                        <CoverArt book={book} />
-                      </div>
                       <div
                         aria-hidden
                         className="pointer-events-none absolute inset-x-0 bottom-0 h-3/5 bg-gradient-to-t from-black/95 via-black/60 to-transparent"
@@ -424,6 +617,11 @@ export function Bookshelf({ onOpenBook }: { onOpenBook: (id: number, module?: Mo
                             {book.openForeshadows > 0 ? `未回收伏笔 ${book.openForeshadows}` : ""}
                           </p>
                         )}
+                        {book.sharedBodyImages > 0 && (
+                          <p className="mt-0.5 text-xs font-medium text-[#ffd28a]">
+                            照片本体与原书共享 {book.sharedBodyImages} 张，点 ⋯ 补齐复制
+                          </p>
+                        )}
                         <p className="mt-0.5 text-xs text-white/60">最近更新 {fmtDate(book.updatedAt)}</p>
                       </div>
                     </button>
@@ -436,13 +634,19 @@ export function Bookshelf({ onOpenBook }: { onOpenBook: (id: number, module?: Mo
                       ⋯
                     </button>
                     {menuFor === book.id ? (
-                      <div className="absolute right-2 top-12 z-20 flex w-36 flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-xl">
+                      <div className="absolute right-2 top-12 z-20 flex w-44 flex-col overflow-hidden rounded-lg border border-[var(--border)] bg-[var(--surface)] shadow-xl">
                         {[
                           { label: "编辑信息", fn: () => { setEditing(book); setMenuFor(null); } },
-                          { label: "复制一本", fn: () => { duplicate.mutate(book.id); setMenuFor(null); } },
-                          { label: "导出数据包", fn: () => { setPackageMode({ type: "exportBook", bookId: book.id, title: book.title }); setMenuFor(null); } },
+                          { label: exportProgress || "导出整本书", fn: () => { void exportBook(book); setMenuFor(null); } },
+                          { label: duplicateProgress || "复制一本", fn: () => { void duplicateBook(book.id); setMenuFor(null); } },
+                          ...(allBooks.length > 1
+                            ? [{ label: "完整性对照…", fn: () => { setCompareFor(book); setMenuFor(null); } }]
+                            : []),
+                          ...(book.sharedBodyImages > 0
+                            ? [{ label: `补齐照片本体（${book.sharedBodyImages}张）`, fn: () => { void completeBodies(book.id); setMenuFor(null); } }]
+                            : []),
                           { label: book.archived ? "取消归档" : "归档", fn: () => { archive.mutate(book); setMenuFor(null); } },
-                          { label: "删除", fn: () => { setDeleting(book); setMenuFor(null); } },
+                          { label: "删除这本书", fn: () => { setDeleting(book); setMenuFor(null); } },
                         ].map((item) => (
                           <button key={item.label} type="button" className="px-3 py-2.5 text-left text-sm hover:bg-[var(--surface-2)]" onClick={item.fn}>
                             {item.label}
@@ -458,9 +662,7 @@ export function Bookshelf({ onOpenBook }: { onOpenBook: (id: number, module?: Mo
         </>
       )}
 
-      {page === "shelf" ? <ImagePipelinePanel /> : null}
-
-      {packageMode ? <PackagePanel mode={packageMode} onClose={() => setPackageMode(null)} /> : null}
+      {page === "shelf" ? <ImageRetentionPanel books={allBooks} /> : null}
 
       {editing !== null ? (
         <BookEditor
@@ -468,6 +670,111 @@ export function Bookshelf({ onOpenBook }: { onOpenBook: (id: number, module?: Mo
           onClose={() => setEditing(null)}
           onCreated={(id) => onOpenBook(id)}
         />
+      ) : null}
+      {compareFor ? (
+        <Modal title={`《${compareFor.title}》与哪本书对照？`} onClose={() => setCompareFor(null)}>
+          <p className="text-sm text-[var(--dim)]">选一本书逐项对照：条目/章节字数摘要/地图/沙盒/图片分类与本体/共用编号与共享本体，只列不一致项。</p>
+          <div className="mt-3 flex flex-col gap-2">
+            {allBooks.filter((b) => b.id !== compareFor.id).map((b) => (
+              <button key={b.id} type="button" className={btnCls}
+                onClick={() => void runCompare(compareFor, b)}>
+                与《{b.title}》对照
+              </button>
+            ))}
+          </div>
+        </Modal>
+      ) : null}
+      {compareResult ? (
+        <Modal title="完整性对照报告" onClose={() => setCompareResult(null)}>
+          <p className={`text-base font-semibold ${compareResult.ok ? "text-[var(--green)]" : "text-[#ffd28a]"}`}>
+            {compareResult.ok
+              ? `完全一致：《${compareResult.sourceTitle}》与《${compareResult.copyTitle}》逐项对上`
+              : `有 ${compareResult.mismatches.length} 项不一致`}
+          </p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead><tr className="text-left text-[var(--dim)]">
+                <th className="py-1 pr-3 font-medium">项目</th>
+                <th className="py-1 pr-3 font-medium">{compareResult.sourceTitle}</th>
+                <th className="py-1 font-medium">{compareResult.copyTitle}</th>
+              </tr></thead>
+              <tbody>
+                {([
+                  ["章节 / 正文字数", "chapters", "words"],
+                  ["条目总数", "entities", null],
+                  ["Markdown 文档", "markdownDocs", null],
+                  ["地图 / 地点", "maps", "mapFeatures"],
+                  ["位置点 / 连线", "chapterPoints", "chapterLinks"],
+                  ["沙盒散布 / 锚点", "compositionScatter", "compositionAnchors"],
+                  ["图片登记 / 本体存在", "imagesRegistered", "imagesPresent"],
+                ] as const).map(([label, k1, k2]) => (
+                  <tr key={label} className="border-t border-[var(--border)]">
+                    <td className="py-1.5 pr-3">{label}</td>
+                    <td className="py-1.5 pr-3">{String(compareResult.source[k1] ?? "-")}{k2 ? ` / ${String(compareResult.source[k2] ?? "-")}` : ""}</td>
+                    <td className="py-1.5">{String(compareResult.copy[k1] ?? "-")}{k2 ? ` / ${String(compareResult.copy[k2] ?? "-")}` : ""}</td>
+                  </tr>
+                ))}
+                <tr className="border-t border-[var(--border)]">
+                  <td className="py-1.5 pr-3">共用图片编号 / 共享本体</td>
+                  <td className="py-1.5 pr-3" colSpan={2}>{compareResult.sharedImageIds} / {compareResult.sharedBlobKeys}（应为 0 / 0）</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          {compareResult.mismatches.length ? (
+            <ul className="mt-3 list-disc pl-5 text-sm leading-relaxed text-[#ffd28a]">
+              {compareResult.mismatches.map((m) => <li key={m}>{m}</li>)}
+            </ul>
+          ) : null}
+        </Modal>
+      ) : null}
+      {importChoice ? (
+        <Modal title="书架里已有这本书，内容不同" onClose={() => setImportChoice(null)}>
+          <p className="text-sm leading-relaxed text-[var(--dim)]">
+            《{importChoice.check.incomingTitle}》与书架里的《{importChoice.check.existingTitle}》是同一本书（bookUuid 相同）但内容有差异，不会静默覆盖。选一种处理：
+          </p>
+          <div className="mt-3 overflow-x-auto">
+            <table className="w-full text-sm">
+              <thead>
+                <tr className="text-left text-[var(--dim)]">
+                  <th className="py-1 pr-3 font-medium">项目</th>
+                  <th className="py-1 pr-3 font-medium">书架现有</th>
+                  <th className="py-1 font-medium">书包里</th>
+                </tr>
+              </thead>
+              <tbody>
+                {([
+                  ["章节", importChoice.check.existing?.chapters, importChoice.check.incoming.chapters],
+                  ["正文字数", importChoice.check.existing?.words, importChoice.check.incoming.words],
+                  ["条目", importChoice.check.existing?.entities, importChoice.check.incoming.entities],
+                  ["图片", importChoice.check.existing?.images, importChoice.check.incoming.images],
+                  ["地图 / 地点", `${importChoice.check.existing?.maps ?? "-"} / ${importChoice.check.existing?.mapFeatures ?? "-"}`,
+                    `${importChoice.check.incoming.maps} / ${importChoice.check.incoming.mapFeatures}`],
+                  ["沙盒", importChoice.check.existing?.sandboxes, importChoice.check.incoming.sandboxes],
+                ] as const).map(([label, oldV, newV]) => (
+                  <tr key={label} className="border-t border-[var(--border)]">
+                    <td className="py-1.5 pr-3">{label}</td>
+                    <td className="py-1.5 pr-3">{oldV ?? "-"}</td>
+                    <td className="py-1.5">{newV}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <div className="mt-4 flex flex-col gap-2">
+            <button type="button" className={primaryBtnCls}
+              onClick={() => void runImport(importChoice.file, "overwrite")}>
+              覆盖更新（保留书架位置，覆盖前自动留可恢复备份）
+            </button>
+            <button type="button" className={btnCls}
+              onClick={() => void runImport(importChoice.file, "copy")}>
+              另存为新的一本（书名后加递增数字，图片本体独立）
+            </button>
+            <button type="button" className={btnCls} onClick={() => setImportChoice(null)}>
+              取消，不导入
+            </button>
+          </div>
+        </Modal>
       ) : null}
       {deleting ? (
         <ConfirmModal

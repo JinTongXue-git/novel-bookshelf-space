@@ -1,3 +1,5 @@
+// 章节阅读/编辑：像读小说一样读，点正文直接改、自动保存留版本；
+// 新建/删除章节、批注、版本历史、阅读进度续读。
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { api, type ApiResponse } from "./api";
@@ -9,6 +11,7 @@ entityPayload, fmtDate, fmtWords, readingProgress, sortedChapters, splitParagrap
 type Book, type Entity,
 } from "./lib";
 import { Avatar, ConfirmModal, Empty, btnCls, chipCls, inputCls, primaryBtnCls, useMut, useToast } from "./ui";
+import { MarkdownView, composeDocMarkdown, docSubcategory, isDocOf } from "./MarkdownDocs";
 import { actionFields } from "@hatch/space-sdk/fields" with { type: "macro" };
 import type { Actions } from "../../server/src/actions";
 
@@ -845,28 +848,50 @@ export function ReaderModule({
   /* ---------- 本章参考 ---------- */
 
   const no = current ? chapterNo(current) : 0;
-  const outlines = entities.filter((e) => e.kind === "outline");
+  const outlines = entities.filter((e) => isDocOf(e, "outline"));
   const chapterOutlines = outlines.filter(
-    (e) => e.category === "章纲" && (dnum(e, "no", -1) === no || dnum(e, "chapter", -1) === no || e.title.includes(`第${no}章`)),
+    (e) => docSubcategory(e) === "章纲" && (dnum(e, "no", -1) === no || dnum(e, "chapter", -1) === no || e.title.includes(`第${no}章`)),
   );
-  const volumeOutlines = outlines.filter((e) => e.category === "卷纲" || e.category === "篇纲" || e.category === "总纲");
+  const volumeOutlines = outlines.filter((e) => ["卷纲", "篇纲", "总纲"].includes(docSubcategory(e)));
   const haystack = current ? `${current.title}\n${dstr(current, "summary")}\n${currentDraft ? currentDraft.content : chapterContent(current)}` : "";
   const matchedCharacters = entities.filter(
     (e) => e.kind === "character" && e.title.trim().length >= 2 && haystack.includes(e.title.trim()),
   );
-  const relatedForeshadows = entities
-    .filter((e) => e.kind === "foreshadow")
-    .map((e) => {
-      const planted = dnum(e, "plantedChapter", 0);
-      const recover = dnum(e, "recoverChapter", 0);
+  // 伏笔在《伏笔台账》文档里：每条一个 ## 小节，> 状态/埋设/计划回收 行标章节。
+  const relatedForeshadows: { key: string; title: string; body: string; label: string }[] = [];
+  for (const e of entities.filter((x) => isDocOf(x, "foreshadow"))) {
+    const entries: { title: string; status: string; planted: number; recover: number; body: string }[] = [];
+    if (e.kind === "markdown_doc") {
+      for (const sec of e.body.split(/^##\s+/m).slice(1)) {
+        const lines = sec.split("\n");
+        const meta = lines.find((l) => l.trim().startsWith(">")) ?? "";
+        entries.push({
+          title: (lines[0] ?? "").trim(),
+          status: /状态：([^·\n]+)/.exec(meta)?.[1]?.trim() ?? "",
+          planted: Number(/埋设：第(\d+)章/.exec(meta)?.[1] ?? 0),
+          recover: Number(/计划回收：第(\d+)章/.exec(meta)?.[1] ?? 0),
+          body: lines.slice(1).filter((l) => !l.trim().startsWith(">")).join("\n").trim(),
+        });
+      }
+      if (!entries.length && e.status) {
+        entries.push({ title: e.title, status: e.status, planted: dnum(e, "plantedChapter", 0), recover: dnum(e, "recoverChapter", 0), body: "" });
+      }
+    } else {
+      entries.push({
+        title: e.title, status: e.status,
+        planted: dnum(e, "plantedChapter", 0), recover: dnum(e, "recoverChapter", 0),
+        body: e.body,
+      });
+    }
+    for (const f of entries) {
       const label =
-        planted === no ? "本章埋设"
-        : recover === no && e.status === "未回收" ? "本章该回收"
-        : recover > 0 && recover < no && e.status === "未回收" ? "已超期未回收"
+        f.planted === no && no > 0 ? "本章埋设"
+        : f.recover === no && f.status === "未回收" ? "本章该回收"
+        : f.recover > 0 && f.recover < no && f.status === "未回收" ? "已超期未回收"
         : null;
-      return label ? { e, label } : null;
-    })
-    .filter((x): x is { e: Entity; label: string } => x != null);
+      if (label) relatedForeshadows.push({ key: `${e.id}-${f.title}`, title: f.title, body: f.body, label });
+    }
+  }
 
   if (chapters.length === 0) {
     return (
@@ -1058,9 +1083,7 @@ export function ReaderModule({
                 ) : chapterOutlines.map((o) => (
                   <div key={o.id} className="mb-2 rounded-lg bg-[var(--bg-2)] p-3">
                     <p className="font-medium">{o.title}</p>
-                    {o.body ? <p className="mt-1 whitespace-pre-wrap leading-relaxed text-[var(--dim)]">{o.body}</p> : null}
-                    {dstr(o, "hook") ? <p className="mt-1"><b className="text-[var(--gold)]">爽点：</b>{dstr(o, "hook")}</p> : null}
-                    {dstr(o, "cliff") ? <p className="mt-0.5"><b className="text-[var(--accent)]">章末悬念：</b>{dstr(o, "cliff")}</p> : null}
+                    <div className="mt-1 text-[var(--dim)]"><MarkdownView source={composeDocMarkdown(o, "outline").replace(/^#\s+.*\n?/, "")} /></div>
                   </div>
                 ))}
                 {volumeOutlines.length ? (
@@ -1069,8 +1092,8 @@ export function ReaderModule({
                     <div className="mt-2 flex flex-col gap-2">
                       {volumeOutlines.map((o) => (
                         <div key={o.id} className="rounded-lg bg-[var(--bg-2)] p-3">
-                          <p className="font-medium">[{o.category}] {o.title}</p>
-                          {o.body ? <p className="mt-1 whitespace-pre-wrap leading-relaxed text-[var(--dim)]">{o.body}</p> : null}
+                          <p className="font-medium">[{docSubcategory(o)}] {o.title}</p>
+                          <div className="mt-1 text-[var(--dim)]"><MarkdownView source={composeDocMarkdown(o, "outline").replace(/^#\s+.*\n?/, "")} /></div>
                         </div>
                       ))}
                     </div>
@@ -1105,11 +1128,11 @@ export function ReaderModule({
                   <p className="text-[var(--dim)]">这一章没有要埋或要回收的伏笔。</p>
                 ) : (
                   <ul className="flex flex-col gap-2">
-                    {relatedForeshadows.map(({ e, label }) => (
-                      <li key={e.id} className="rounded-lg bg-[var(--bg-2)] p-3">
-                        <span className={`${chipCls} ${label === "已超期未回收" ? "border-[var(--accent)] text-[var(--accent)]" : "border-[var(--gold)] text-[var(--gold)]"}`}>{label}</span>
-                        <p className="mt-1.5 font-medium">{e.title}</p>
-                        {e.body ? <p className="mt-0.5 whitespace-pre-wrap text-[var(--dim)]">{e.body}</p> : null}
+                    {relatedForeshadows.map((f) => (
+                      <li key={f.key} className="rounded-lg bg-[var(--bg-2)] p-3">
+                        <span className={`${chipCls} ${f.label === "已超期未回收" ? "border-[var(--accent)] text-[var(--accent)]" : "border-[var(--gold)] text-[var(--gold)]"}`}>{f.label}</span>
+                        <p className="mt-1.5 font-medium">{f.title}</p>
+                        {f.body ? <p className="mt-0.5 whitespace-pre-wrap text-[var(--dim)]">{f.body}</p> : null}
                       </li>
                     ))}
                   </ul>

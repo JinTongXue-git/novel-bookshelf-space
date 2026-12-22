@@ -1,82 +1,221 @@
-# 书架空间 (shu-jia-kong-jian) 源码导出清单
-# 导出时间: 2026-12-21 23:25:27 CST
-# 源: ~/workspace/ts-spaces/shu-jia-kong-jian  目标: file/source/（保持相对路径，原样复制）
-# 校验: 逐文件 cmp 字节一致 + sha256 一致
-
-BYTES      PATH
-19190      bun.lock
-497        bunfig.toml
-361        client/build.mjs
-598        client/index.html
-9514       client/src/ApiCatalog.tsx
-3331       client/src/App.tsx
-33234      client/src/Atlas.tsx
-53039      client/src/BookView.tsx
-28484      client/src/Bookshelf.tsx
-28015      client/src/Characters.tsx
-13512      client/src/PackagePanel.tsx
-67764      client/src/Reader.tsx
-39089      client/src/RelationshipGraph.tsx
-26793      client/src/WorldMap.tsx
-7928       client/src/WritingGuide.tsx
-935        client/src/api.ts
-399        client/src/art.ts
-8232       client/src/editor.tsx
-223        client/src/globals.d.ts
-10213      client/src/images.ts
-9325       client/src/lib.ts
-1151       client/src/main.tsx
-3138       client/src/theme.css
-16346      client/src/ui.tsx
-430        client/tsconfig.json
-265        drizzle/0001_initial.sql
-4499       drizzle/0002_bookshelf_schema_with_uuid.sql
-352        drizzle/meta/_journal.json
-951        package.json
-74538      server/src/actions.ts
-56342      server/src/mapActions.ts
-35096      server/src/packageActions.ts
-10296      server/src/schema.ts
-343        server/tsconfig.json
-326        space.json
-635        tsconfig.base.json
-
-files=36 total_bytes=565384
-
-# sha256
-6421011d09d3177fc68ca99be04da89704abbcc39a606de5b38af5cb75ac85cd  bun.lock
-77c99038fe2cbbdb274e3b324fc20cd0a02a3d3c1db2674d8703e0d2c8b7145e  bunfig.toml
-e828666e5d505cbc481c7ddddd0d16000832fc26faf4177f3e312db2fdf1c4cc  client/build.mjs
-ba3203b6c065f5d808e2abad8a3a8da7043143f981f039ba210750f265362c68  client/index.html
-2c24c63fb87f1eee25ae81eede220f85dffca2b8f087d99294d0d6e04a53837e  client/src/ApiCatalog.tsx
-cdb7ced4b064e268ad9e4f7c8e5a3ab3f54bf8682f3678ba2e83276dd904c0d3  client/src/App.tsx
-f526f349f1d25575844fb01590b1b5cff2bab94271a93e2a327281ea3530b69f  client/src/Atlas.tsx
-5ce176f33688e36217150a6340a498c445870f644b5ac192da4ba5f7f3041274  client/src/BookView.tsx
-3028e36e68b86349d47e4d199d3b7dbbc46fd022d820574112d78ee47a5f1073  client/src/Bookshelf.tsx
-058ec5c1f5b063c993a4d5011aedd647f12327ae64115fe2b9ff64a8e51cbefc  client/src/Characters.tsx
-ad19b24892a4a4d513a3d44bf9c60f3afd8ce8dcfc8e4e9839977b2c919720c9  client/src/PackagePanel.tsx
-caf24d72b53d5ee5dae6ebf095cd6d0a56351c2e14b2e3fa7cb085661e75b9d3  client/src/Reader.tsx
-b6150663680c8c089166998db29ba3775f9ea8921885bcbe4e7cfd0df0f14234  client/src/RelationshipGraph.tsx
-7e45a1ea8841e90156a0eaee79a71d1fbf15fd9f61dbd7368333e0e683fa59d6  client/src/WorldMap.tsx
-56e2ae531f8e349b4173d429f6ffc97642c9dfbb6572a768bd37a94049987e14  client/src/WritingGuide.tsx
-b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69  client/src/api.ts
-95cf22d64db40aa617b7ce7c45f4bd3c858233d8a14b3c57ed72b0cdad78cee4  client/src/art.ts
-9057781bf9323b34a6718a8c97c2a0011f878722bc7ecafa15009e12916dd50b  client/src/editor.tsx
-89c2a510f559e7c7c2930d12ff437dc128727bee676917123be7db7e258dfb63  client/src/globals.d.ts
-af18ab811ab969d23181b5a9a72ef57769eae4af981f08113fe82fa5588d2569  client/src/images.ts
-d0c12746b13659dbe59d9f7c05e4b448f3d56745764401bfd5d85ae179d3f9ca  client/src/lib.ts
-300d8cb852036ce595743f0941fe91a34f16714730d40718ff6712e6d9253b2a  client/src/main.tsx
-889acc1173db37d898d13ef8683bc44e2c0d342eea54fd34aab2a3e86b3471c1  client/src/theme.css
-6b593fa2d06c9b5f659dd328ed8d1799ed3005617e431de8d0d56d2361dc113d  client/src/ui.tsx
-d9cc6609a832013b9cdb0d81c0c997a426e20b94c93fee3fa1472916bb42c971  client/tsconfig.json
-9d0ce3a4104592ad945fa542a9a987544fd27f214e2214f15af1b9d1c38ea8f4  drizzle/0001_initial.sql
-0a4b27f7b62a8aca9210d1266a370156e81fcb77e2bacb8a7f7c17527424d277  drizzle/0002_bookshelf_schema_with_uuid.sql
-7e150098e5e8af736e3befede5252adb4bed2dd111199a4914519792ac08e481  drizzle/meta/_journal.json
-bdfa02433d0768c6d693f1d8a5d2c65cada31d6bc8e71096cd5d9c6252b14dc9  package.json
-52b8929880d0f963cc39d1762ba165786d6f239b4cfbcc5df527ebb8499290b6  server/src/actions.ts
-503f9c7eed8b46e2869361db78e069264de228cae81f03442a8178abfe101a08  server/src/mapActions.ts
-30d5a71b6f0f94993f65b8ff217bc505d553f3a1ac03c6f16d6a872184869174  server/src/packageActions.ts
-856bdde8e38d7d8d1babc1f54e35be68b752ba50c611854316a8d5f391105b7c  server/src/schema.ts
-5698f6c130a85287640ab69e8ea859d49aba21266333a68494afc52e92c335a5  server/tsconfig.json
-fa056ef2b10dd454ad5abc683e3545696f2f1ff24b9ef05c728b944b419284b1  space.json
-1000b5fb48cee172a53a1ad37c821330b3f48b227f4fc580070b393e1d80ba1f  tsconfig.base.json
+080e04c79fc86603024e6e4c2e4a1619a620a1b7f2ebdce7765800279dedb87a  1444  source/AGENTS.md
+4852bbd4605fd26dafb3a0ebd18a6fd2d9c15919230f73a2ae1cdc650a2ceb19  12319  source/AI-GUIDE.md
+1473db95ce293ac12d8cc4537e44ccf2217376610bbf63ffeef1c10ac2e5b6fa  22791  source/DATA-PLAN.md
+4c60139d68af28a30d07bc73a8fb2b6c93a6078fd23058076b97e728ef2692e4  63821  source/bun.lock
+77c99038fe2cbbdb274e3b324fc20cd0a02a3d3c1db2674d8703e0d2c8b7145e  497  source/bunfig.toml
+e828666e5d505cbc481c7ddddd0d16000832fc26faf4177f3e312db2fdf1c4cc  361  source/client/build.mjs
+f779a2c17d2349c69fd0cb956ccde136d84fcde60de79ac3ebf7f3b9a8c1de1d  595  source/client/index.html
+06b4e2f0a3868d0f6c913877a29837c7d55a75b2f14290c1985271c885d0f4e2  9620  source/client/src/ApiCatalog.tsx
+0f41ae630a13bbdb5f4fac4e3b1325f23b222669456d717907b068915d7882fa  1539  source/client/src/App.tsx
+fc2e2ee439d7158c03990e2a2af99adf722d76321629a077eff0b77f224dd91e  34888  source/client/src/Atlas.tsx
+006835c675f01ddd4fcb882dfb578307775d0e560b546530f2803eb55e3ab89c  40438  source/client/src/BookView.tsx
+3c0486be884a15d1349d75ed26283b9a13533b7a66b63556a47d1be8e19d6c94  44017  source/client/src/Bookshelf.tsx
+7d978892a58500a4bf918b8a7ed36d75fb0576fb36e038b3b097871ed62e5d93  28456  source/client/src/Characters.tsx
+1a7fa98de9c67a2c2d9d6556ad9929feb3a45e3c24d041d97fc5af5a794dd5bd  50518  source/client/src/MarkdownDocs.tsx
+21297b57d7fc9064c28c50011a26286074ac08a8e1fe9a8193ae028cc9cc5f20  69021  source/client/src/Reader.tsx
+6b6d0c48797ca9f7c9dea3e925cd55390adfc0dc55a7c70e67da48f2e7e83be0  40767  source/client/src/RelationshipGraph.tsx
+2e13805d3e1f6563d71bccf218f8afde48bb06e0d48ed2d07daa7d1d3c9f9725  8559  source/client/src/WritingGuide.tsx
+b37eff4d0ae161ae983d7fe49eab48f352dd64b832deb93d6298d7e689885f69  935  source/client/src/api.ts
+1a85f3c4805ab4a3e9aca91c5809c6d9d3edfa3bd29a55c2fa8b3adc760e08c5  8045  source/client/src/art.ts
+f561e124d449bc8a23605d6ec5942d67c4e3eac4b5da4bd1055c0667e3ed455c  591468  source/client/src/assets/jindan-cover.webp.b64
+57f05e1a506ce48b190b152ea8e6adca486e257e8bdf2952b76a417b9c72480d  401  source/client/src/assets/media-generation-character-and-artifact-design-sheet-for-1797825050.json
+4651340d30583fbc9726fde53354704b6da46fa905f224a7d3b7349a633be96f  402  source/client/src/assets/media-generation-character-design-sheet-for-a-chinese-xua-1797825045.json
+80376c9976baa9ce8375345dee16bcffd5d6b361cb4965d94a136af7420f9b22  402  source/client/src/assets/media-generation-character-design-sheet-for-a-chinese-xua-1797825048.json
+e49a6b2c7aba2e300d89642eff43fc69c6153446e8fca5af3c64301911bbcf00  401  source/client/src/assets/media-generation-vertical-chinese-xuanhuan-web-novel-book-1797825044.json
+5c9f7d121632aea3b3c0f3a68d27c204356104be5c9c1b672b133912fb3a35ac  130578  source/client/src/assets/medium/cover.webp.b64
+2bd30fafd99b41730d924d9baa89eda993d61c9679639edfb32544fb866733cb  35863  source/client/src/assets/portraits/p01.jpg.b64
+87f9286f014bc6c12959c7ac3bb1ff702ab3e0fbbc403907dbeebcd6c9c135d6  40993  source/client/src/assets/portraits/p02.jpg.b64
+230e0476fcfceb0f1bffc40eaaf479e81476c9ecbee23e9a404d1d9b2fc3948a  34472  source/client/src/assets/portraits/p03.jpg.b64
+3a0b5d07173f0d56799d4d9184cfcb3c0ad0085f7cffa29927f8ea55cbfc587f  31987  source/client/src/assets/portraits/p04.jpg.b64
+33488f3aa4aff5bf774b9ad825412d73d3d65915e6f83cf388e2c8e3a33ce04b  42103  source/client/src/assets/portraits/p05.jpg.b64
+d56ecbceacb718220ef7587574827abdb47159e5b04b931891f1e8bd4f97de42  39299  source/client/src/assets/portraits/p06.jpg.b64
+24403de04ad250e6e4ed499a6c2d47dc26a69d67df09b021952b7b06e36c55b0  36857  source/client/src/assets/portraits/p07.jpg.b64
+eb59cb3739766db45ca492a8a146877c47835fea68bbc363243c298918f9f3c8  45065  source/client/src/assets/portraits/p08.jpg.b64
+e496d88b27de893adbfbfe9b6649ac0c3f59db3262d1cb478a5bc993994e986b  43052  source/client/src/assets/portraits/p09.jpg.b64
+47ce564e6ebfb3fe4f580b7ebcf8aafaa65b8a0d876e728ef4c80cb63dd3230a  47935  source/client/src/assets/portraits/p10.jpg.b64
+851bd355ca9332e86b5e5ce80a0b53ce310d740928fbcc5c145447b61b44cfd6  32717  source/client/src/assets/portraits/p11.jpg.b64
+e72dbe27e40d8c194f4dd9a0b40df424d41df2bf4539569d717a50cbd762e3bd  43317  source/client/src/assets/portraits/p12.jpg.b64
+f7450da328fc32124cdd29916770d3b4a09b0956d706b30416839e7fe472d88f  41124  source/client/src/assets/portraits/p13.jpg.b64
+c3b88a3a26de34d9afd6f86adb4f26d1d3a19aaed24b9076da717432e6677651  45466  source/client/src/assets/portraits/p14.jpg.b64
+47a4a95f23875a66e545661a2d2201eb4f341e2ad2594bbbc041ec3a6a36c49b  46305  source/client/src/assets/portraits/p15.jpg.b64
+901e66d19db0cdb3b59ce4ce7c366a55e561b0a50cb32f444d1e5babb1b4eddb  44195  source/client/src/assets/portraits/p16.jpg.b64
+87ac7988e17ab067e0f7fa367c36085e1d148d10f9588906af6ca2c2586187ba  40137  source/client/src/assets/portraits/p17.jpg.b64
+c56469ef18ec1f34227e559ef3fe0ca18dd065cb8b8e1ee873711a8ea011d0f8  37834  source/client/src/assets/portraits/p18.jpg.b64
+9433c045cc4844924b168c108138dc3ab765d5f3667c75d095ce9d0df700d25a  44918  source/client/src/assets/portraits/p19.jpg.b64
+5ced9e3e2ffd2b7fb7d1f24f630a8b11bccc279a0baac76d15750e17b79c6183  37387  source/client/src/assets/portraits/p20.jpg.b64
+b0322e218cbc68f6b22aef04c71d91715684a87f79f7fa7461b0044920a03c80  38867  source/client/src/assets/portraits/p21.jpg.b64
+3eeff82b8ebe6cdb84a759bf80cbdb4e4846697f3f0e832e6687979d0742f595  40650  source/client/src/assets/portraits/p22.jpg.b64
+b72e80eed319552e319010a3967295a3c0de978b7e671fc9bd4ef9dc5b56f7b3  39395  source/client/src/assets/portraits/p23.jpg.b64
+f3b48132af4ad6b799dfe2bf48dac7fab8b5c40891a2d8aeeaad21f326dde5b4  39178  source/client/src/assets/portraits/p24.jpg.b64
+3d13ea3b7ecb43255eedb75f55694d6e0dcfcc3c56fdfb1c10235897b274c744  51178  source/client/src/assets/portraits/p25.jpg.b64
+b763f9b8d24abec6e26856fabad834114ae4c2681b7c6fc67bdc702f40e25054  46962  source/client/src/assets/portraits/p26.jpg.b64
+ee6d3308880439b1b9e7d14ad6c6cc3d6354d3cee8e589b01b5a492ab7e0828b  35939  source/client/src/assets/portraits/p27.jpg.b64
+7af2bc3f4e4e28e08dd4a4f96cec8b4015257aa6bdb44a3ec588cdab4d8e525b  40350  source/client/src/assets/portraits/p28.jpg.b64
+48cf64e3545a6525b2a43b946ea72f2fd948b3c15459209b70e0ea8671b15eb5  51591  source/client/src/assets/portraits/p29.jpg.b64
+ce759f3f2cb631708e865b26d1d4745ccf7182d19a581a20c60b8d85220f9e36  46191  source/client/src/assets/portraits/p30.jpg.b64
+dd245bf61622352f684249fef08e5c445c593626c4bfbb8d229535a409420fe2  43830  source/client/src/assets/portraits/p31.jpg.b64
+51be7a22a6572cbd4ebc1ccd8d565a62a6bed228b95c010c0074abb588a20c6d  47615  source/client/src/assets/portraits/p32.jpg.b64
+ac6b8eeb04ff2bf9b018f4dde5157596aae063d0241459c8d8cc05b3496202e3  40224  source/client/src/assets/portraits/p33.jpg.b64
+06511a9a5545fd069d3409fd26cdf2d87c60dd5ce1a62f8d22271cb4a2b83581  52796  source/client/src/assets/portraits/p34.jpg.b64
+fe9f20ab28dd3c572779c3e1b1500bf7e5051adba76148e76e42992c3e433bad  47245  source/client/src/assets/portraits/p35.jpg.b64
+1d101f1c3b64103939e0539e219061fd45266200eff950d65afcb7cfc191b173  46096  source/client/src/assets/portraits/p36.jpg.b64
+11af60384c0a4cb72227f6d0568c40b9d623e72d145be3cb70368e30c326f79a  20304  source/client/src/assets/thumbs/cover.webp.b64
+b7aa0742df3298f45a81bd26633792f83f2f8eca962cc76de958db1b0a634aa9  10960  source/client/src/assets/thumbs/p01.webp.b64
+59ad44cc8073e981befb4462872918d7a0af9ddba96c765461e0ceeefac43e8c  13232  source/client/src/assets/thumbs/p02.webp.b64
+71d86596161eb40bc9bec2de2540629f679bc4af71611f70bb78003c551bb25c  9554  source/client/src/assets/thumbs/p03.webp.b64
+c9d2f7532b74d72a7a91538386c775d096637cc241450fae7c436203373d0de1  8792  source/client/src/assets/thumbs/p04.webp.b64
+99cc0615cc549394a437859da9d28b814e9669d3c73b0b84b52ce2389992f529  14062  source/client/src/assets/thumbs/p05.webp.b64
+7245a1af4ab48cc0d118e4feee78931a577af1108a52a486918d16f32416aca6  12762  source/client/src/assets/thumbs/p06.webp.b64
+78d39e96033a4f003fdfcdbc5c573f18ff6772665eccc32c25b074deef3e91e5  11194  source/client/src/assets/thumbs/p07.webp.b64
+5fc58078fa6b8e14eb05cca7cc90feae44c76af1162c8b6184410bbd6fbbfa89  15554  source/client/src/assets/thumbs/p08.webp.b64
+cb834a63783c7d1101ef1287fb10dd887d568bfefb93559da33d9dcdd05ccb26  14270  source/client/src/assets/thumbs/p09.webp.b64
+ddfd251d631601a1944fbd09a082031f0236cec48b5b0478974421c66513bd0e  17324  source/client/src/assets/thumbs/p10.webp.b64
+2d625a4189c6b16cc819f7cd8f50ce873eaae0e5fe9993ab70bcaa0df3e17869  9606  source/client/src/assets/thumbs/p11.webp.b64
+8c4cab349c9d51a5c37b980edd8fe52c3f95d51424ff544670c8d35ec09de987  15102  source/client/src/assets/thumbs/p12.webp.b64
+efab7d1c0560df3b52c703d9fb2cdff35a17f31aeb96ee89ef07278e38d15bf4  13304  source/client/src/assets/thumbs/p13.webp.b64
+8cbbb79bebcf4045c61dae34b27fa6e6cd1ddc6ef042f7221b6773c8d9925044  16340  source/client/src/assets/thumbs/p14.webp.b64
+91a322a0aa257ea1fba2f005e3df2b7a6426ff9efdc03649f11b1946bfb17101  16646  source/client/src/assets/thumbs/p15.webp.b64
+3d4bdb806967d46d47ef24147c2d63b78ecb7ac4854e2764165ecc78264b79bd  15272  source/client/src/assets/thumbs/p16.webp.b64
+16da013306b9546794a15bfcd6df3a865e906e70276373daf14a89af59308b32  12856  source/client/src/assets/thumbs/p17.webp.b64
+ccd9ecaa961b735eab50a34b2533679d869840d9582b25e23518044bdc8de665  11252  source/client/src/assets/thumbs/p18.webp.b64
+2196ef285251b18c199757dc639e6760bf1a4021429d9d39757a1affb01d176e  14854  source/client/src/assets/thumbs/p19.webp.b64
+e6e9560e80abb7c33fbb9509e00c93203480f2a0839c3a5622f045d6dc1da93a  12230  source/client/src/assets/thumbs/p20.webp.b64
+c6167f458c927976e40a99095f5838aad4d17b3ab5b52e99ae1973a6c4ab4c6e  11976  source/client/src/assets/thumbs/p21.webp.b64
+2f3072e7b5c3b61d6de9ad7d4d2f9a52e21bf16a7152988007ac9f6c4528f073  12458  source/client/src/assets/thumbs/p22.webp.b64
+da68e7284e48b98149106b63c3bf3c3de31a8958b5f1c1d4c24efe697b11549f  12142  source/client/src/assets/thumbs/p23.webp.b64
+8ff681242dfe3ebe8781abdf5593b3e06f4f3cc286f7452703a454348af46765  12064  source/client/src/assets/thumbs/p24.webp.b64
+3d480971a82de32a83307a1a7ffdf3b3073446eeee1de296fb08f633188a1b71  19406  source/client/src/assets/thumbs/p25.webp.b64
+17b01615aa4534d14635dea34abb08fa4491fd04aa87795057817e3bac78d0d4  16306  source/client/src/assets/thumbs/p26.webp.b64
+26ba688acb007e5a5a8f352c31043fcbcfc350f52979c9600630c70193a0e042  10806  source/client/src/assets/thumbs/p27.webp.b64
+ca97f5a7668749751a94420d84621fd435eaa42f1e851868c1f10a2771d51f9d  12556  source/client/src/assets/thumbs/p28.webp.b64
+501f5a4c8ee39b3b05abc72e74cd77523158d99c50803391cf1b7bcc07e6ec15  19244  source/client/src/assets/thumbs/p29.webp.b64
+4ca27be54220a29386f5befa519fbb1856d6575d988cd6ec6645dac18b188012  16028  source/client/src/assets/thumbs/p30.webp.b64
+5c48c073093ce325280a3457c936df7f1aa477e56fb7a9322226dfd388b34c58  14472  source/client/src/assets/thumbs/p31.webp.b64
+2bd581f1f9c871e93318c99a9f6b72768ae3bad33fd9a7aecf05464b18ab59ff  16506  source/client/src/assets/thumbs/p32.webp.b64
+db90dbdc66e5394d82ccb6ce6a9a0cdda0e15520bbf621532e31e9916dc99a74  12400  source/client/src/assets/thumbs/p33.webp.b64
+9dd624ff4ac45828de6673cd4b5c228b70ba963658a8f2db67587b7e47ef8214  19612  source/client/src/assets/thumbs/p34.webp.b64
+19459d9e8e1a0216f2f903a84ddfa05b7b61508f75ea250d8464d81be060a0dd  16018  source/client/src/assets/thumbs/p35.webp.b64
+ea71609d936d5dc94b5524d7879a4eb09ffb6ee0c78ce9552142438ef6653130  16388  source/client/src/assets/thumbs/p36.webp.b64
+4927e5dca5964cea6ae069f252b4c9a8c48a426a97ba0c1d90de8d062c9fdc12  42044  source/client/src/bookPackage.ts
+672f16d4f24707d5119f14f0052ac73c61869568aab5d801aa75b9295e8d22b2  8688  source/client/src/editor.tsx
+80890437b6dbce81f85aac2b257049a9dff377c4865c791eb9949675657c6b7e  235  source/client/src/globals.d.ts
+d0586b04cd89b9e8d724e535bfcc5db658c88b2e1d2a638024a9d41c464bb1ba  10371  source/client/src/images.ts
+16d6740f307ced2cf39a89aff2f36fd457f1b84cf6d64c3d9b723e851487eaec  9570  source/client/src/lib.ts
+9ede1da7dc6b386f90bb79cd8ed328f5b12dbe4e667e49e8e2948c12f8ec9d8b  1199  source/client/src/main.tsx
+c53e8469286008e6d15ce6aa7169cf19a7200288a6e875dee6054ad24bfec213  76619  source/client/src/map/LeafletPhotoMap.tsx
+e54b2c66847eaf4d7731f7ddd0f95e66aef24355ed9ed4605b96c00d1bff6c1e  35434  source/client/src/map/SandboxMap.tsx
+a9c54acebab46ada52332b72b2e73fe563a474addf503d8a6afaf12ec0a9e615  42514  source/client/src/map/WorldMapMerged.tsx
+b1f56cf0471f5635f0ef691a09f565efd8f6d31ef8774d97233139db4d52bcb7  64970  source/client/src/map/assets/chenzao.webp.b64
+17b296333f7be77df32e6ba8a1eaf1302c406026b8e0dfe46fb759301e2fd445  60612  source/client/src/map/assets/hero-shenlinyuan.webp.b64
+cc08fda6dc4008304c3d4dc92f60fb3e9621478dd6124e67aa8ac93a57af185b  61826  source/client/src/map/assets/jiaojiao.webp.b64
+65f81100be9df3206685e64cca067878ecc753cd9e9146c3034ad5f03c66b174  512162  source/client/src/map/assets/luoxia-plate-1600.webp.b64
+2911dcb69131e0c18a7a3a82ec21de846dc4bae915aa95abf56b7e0eb9823913  148600  source/client/src/map/assets/snapshot-cell-0.jpg.b64
+4b6014bba54e236fa68ebf9036a57cdf828e44816ddabda40ae5af4b83fd8fde  162071  source/client/src/map/assets/snapshot-cell-1.jpg.b64
+75d2caeee65dc88c00a5ae07b3819e8ac5f08f772cf86823fb6d45a6be87ce3a  171480  source/client/src/map/assets/snapshot-cell-2.jpg.b64
+3a37e0e97685bb99e70a8ec169956e03ffe95dbb42f0b27e21c288c985c3f6f7  155916  source/client/src/map/assets/snapshot-cell-3.jpg.b64
+e885a508f326eed42601b85582f7e8a8bd979ab088f66f4b0856307104c076ec  217120  source/client/src/map/assets/snapshot-cell-4.jpg.b64
+390372e656531f3a9d947dc3703886c2aa213809644a05c231b68f64623cc9c1  157171  source/client/src/map/assets/snapshot-cell-5.jpg.b64
+3045140fe04c9a0a29d50d54ba8d13cb13f44d7e0a733b52c4ca7e669c7241f6  177154  source/client/src/map/assets/snapshot-cell-6.jpg.b64
+4bed9ff7a590cd4542abdee7f149a0b45bad0d9cf7c26c5e86abc48f40492651  166158  source/client/src/map/assets/snapshot-cell-7.jpg.b64
+98521fe4df8fe918bccadb37be851f86ca22002283a25c63e22ca0573fca6206  139390  source/client/src/map/assets/snapshot-cell-8.jpg.b64
+2ae0b678ed0c059244a3eb4fb59c15b22d7f42b4bd7aaf3b375ea86dc672a9a0  6140  source/client/src/map/assets/sprites/array-128.webp.b64
+9c50f34cd44af848e651718bc1dcdee07bd312bcd5b1bb575da8c75f21305aa1  17052  source/client/src/map/assets/sprites/array-256.webp.b64
+32fc019443408542c475e75c26899d9cfdf29120a7aaf6fa28042d7650fdc120  5032  source/client/src/map/assets/sprites/camp-128.webp.b64
+71599f0d0dcb05b158fee3283ce32505f9bbc4c635b39d8c6b8d0bfe58847cfc  14254  source/client/src/map/assets/sprites/camp-256.webp.b64
+ca84489c0b42d781cd289c6bf87e3dd719d1b9d6ebc0302574e0eaa8f4d5a14a  6540  source/client/src/map/assets/sprites/cave-128.webp.b64
+8f68fcddc604e0bed11a4d6e0c0144f522f7dffc7e72d47bcf997dcc2ef2cb60  18794  source/client/src/map/assets/sprites/cave-256.webp.b64
+d7d44ffa138cf338f5bceacc400a1323562ee94db7babe20777add5d41f9b57e  6064  source/client/src/map/assets/sprites/city-128.webp.b64
+1155a67af3154c78af2dcdeda0fffb162ad1a3a3b60b12feec2b7f388310c3e8  16912  source/client/src/map/assets/sprites/city-256.webp.b64
+6a73c7215a5091ead6bf873cc9d70e45516702532836aa422cb36c7322ce1358  5518  source/client/src/map/assets/sprites/cliff-128.webp.b64
+35115c4804cc1d785f3f9f8e162ed8a3bffd0fe5af1e3508039c13509f12aa1e  14908  source/client/src/map/assets/sprites/cliff-256.webp.b64
+8c529917cffb90e2f18fbd4908f32914cfa4e7425ddc731888e16e3b9bf3e819  6050  source/client/src/map/assets/sprites/forbidden-128.webp.b64
+9e4cadd49dedf5455f00b585729a70032cb0fdb76ec9443703b3fbbc019ae564  16534  source/client/src/map/assets/sprites/forbidden-256.webp.b64
+e4fb281a31a5cb1ea4a465dbcdad6e81fa8616157f2b7238ed9aacaf02db0c0c  7552  source/client/src/map/assets/sprites/luoxia-beastforest-128.webp.b64
+074adca5e4f5f17ab41bdc394671a3b06208aa521ea9067465d3df9fde6b60d2  22288  source/client/src/map/assets/sprites/luoxia-beastforest-256.webp.b64
+d96817411ffd61f1e5cb8748089bf64b1ff04fc23036a2befe5e70f9a20a7bc4  9744  source/client/src/map/assets/sprites/luoxia-camp-128.webp.b64
+1d5805c52a1d6b8f4a241ee9a73954a6b6eeb45b705afe949a2d5197d63e4580  27096  source/client/src/map/assets/sprites/luoxia-camp-256.webp.b64
+08524a2fa63a555a284a800ae530364741dbbd4b8ba4f05d3a6f7de95a47aed9  7940  source/client/src/map/assets/sprites/luoxia-fruitcliff-128.webp.b64
+5abde5989915edf54618c9e860384943d7e5d20bfe95ca361ba1c5ebd72e3a07  22706  source/client/src/map/assets/sprites/luoxia-fruitcliff-256.webp.b64
+5b6155d9bd7b0a27ca0934b35fdd7b5ce9a247ead2ba66ce507ad09ed42f8efc  11888  source/client/src/map/assets/sprites/luoxia-gorge-128.webp.b64
+3a9712d7f3294c61caf924eef005f22a8042d9e72b7e63dfc940a3aa18b829fa  35382  source/client/src/map/assets/sprites/luoxia-gorge-256.webp.b64
+7ec807e12ad966ffb6bfe78079cc8bbe66fd7357f521e315901fc0288861cb1c  9310  source/client/src/map/assets/sprites/luoxia-herb-128.webp.b64
+6cee12a9ed54d11a5faa2937a346d7c037e6c09f3ff382d904c11586f39a8346  27062  source/client/src/map/assets/sprites/luoxia-herb-256.webp.b64
+b0cd9818fe3830e8879f12aa9bdfd38f58aa9bc8899ec10693c42a84956428d3  7382  source/client/src/map/assets/sprites/luoxia-river-128.webp.b64
+0a036d479451fa82448cd7491504e848c00cd74df009e998dce548eb902e3e77  21202  source/client/src/map/assets/sprites/luoxia-river-256.webp.b64
+e3e8435a3993d2c73311a39936df0f4f18968e48ab8dfa6035c6b52b887e218e  8312  source/client/src/map/assets/sprites/luoxia-swordwall-128.webp.b64
+76e07f99a64ae2a763ba3c52e771319f5b52e47cfce2dec2f21aa47ad19ab80e  22330  source/client/src/map/assets/sprites/luoxia-swordwall-256.webp.b64
+4eb53733d509b811ce4ecc10115f40a266cf544e5282199332373f48b4dcb70a  10300  source/client/src/map/assets/sprites/luoxia-tower-128.webp.b64
+81b4c84390c0b6123423152c74dfdd6ac84269ace37a69d7a8c509479e5dc906  30154  source/client/src/map/assets/sprites/luoxia-tower-256.webp.b64
+1e4f045d82710d967466f5352414deb3700df9d2120d7aea83a17d42def2520f  6978  source/client/src/map/assets/sprites/pass-128.webp.b64
+97143967ccfa1de7061d260430e90ed35f710db7fea56e2fb15476177787f26d  19450  source/client/src/map/assets/sprites/pass-256.webp.b64
+24a58bbc3b7268306f1b16b5de351164974a139abdfbbfb04d16a648ec6b6a78  6176  source/client/src/map/assets/sprites/port-128.webp.b64
+c370b5cf7a4835a17b9da9effd31723d9efbd48e8f65b5bbea997d7500bbe399  17066  source/client/src/map/assets/sprites/port-256.webp.b64
+0fe94e4e657580169591b9762ab8689969ac0fc13068d62ffd1f49af650d99e9  7294  source/client/src/map/assets/sprites/rift-128.webp.b64
+3b9859760b347c3baee3962d52d7155db1e562752d6d11df77e6dc4d50f943f2  19604  source/client/src/map/assets/sprites/rift-256.webp.b64
+ea22156ebdb7a3de2880531ebefde8e76f9df73bedaae7e2aa2c7de1108b95db  6992  source/client/src/map/assets/sprites/ruin-128.webp.b64
+aeb07f1ad099b5cf6f31e9efa4a9198c0efa11ae16acf7d942019695dc086219  18940  source/client/src/map/assets/sprites/ruin-256.webp.b64
+41a59d3e14c7b9d478a59716a6e056cfc4709ee2612d3325f2a9070fcfa15b8c  7154  source/client/src/map/assets/sprites/secret-128.webp.b64
+20c6c7e00eba28a2db608df44a07d2d0e566f7245843d18942c824853f09f475  19468  source/client/src/map/assets/sprites/secret-256.webp.b64
+46c2bb634fa48e700a585dbac8351f8a47a64556bfbe15a385624890f82e4198  7300  source/client/src/map/assets/sprites/sect-128.webp.b64
+6f7b44109815964ef0ff678a13a47546d083081784171c91f335a2ec84c06f45  21504  source/client/src/map/assets/sprites/sect-256.webp.b64
+80bea6ce56da61dc5dea793a440ffbc0b860a8257af19e6c0588acf66e126bcd  6476  source/client/src/map/assets/sprites/teleport-128.webp.b64
+02685d8ff5867533861c325cd4958b4baa43e568cfce3fc6c44dadc55b2b5196  17826  source/client/src/map/assets/sprites/teleport-256.webp.b64
+a3ca8f9746cedcbc25530b83e9d5045aaaad3ac71115ff899d3447c20084bd02  6138  source/client/src/map/assets/sprites/tower-128.webp.b64
+40027e730a4f8dd4888e2311271e06b0a9b8870da6fdb44216c2809a8501858f  16810  source/client/src/map/assets/sprites/tower-256.webp.b64
+a3d51ddf4ec525af2019a7e66591b35b17e13ddbf5582eb751598c8a61db926a  5650  source/client/src/map/assets/sprites/town-128.webp.b64
+e186fbee88a134738d10aea65d21a3535e2df5a5c9ae514d9e358335967b67dd  16024  source/client/src/map/assets/sprites/town-256.webp.b64
+5881754501da005a35a1fd419efa06c20f68ccebab104345ba2db41fced22fb5  6864  source/client/src/map/assets/sprites/vein-128.webp.b64
+b2d7d5f72b3c40f1f5f4e4cf669c775b21ec093da23efb552dad43b4b5527e31  17110  source/client/src/map/assets/sprites/vein-256.webp.b64
+a271c699ebf81055443676ce5f89a8ceea0ff068b3f986b4690ec7e77c2a0779  5824  source/client/src/map/assets/sprites/village-128.webp.b64
+bfe2120523ef726e40b38d466c8bc71b820b2a941863b1715b0c9512ceb79be7  16178  source/client/src/map/assets/sprites/village-256.webp.b64
+f2f50d09bf1301b7656e25c8373d192a88d7d8e51ce6b673dc97b96f864e6cc9  7612  source/client/src/map/assets/sprites/waterfall-128.webp.b64
+5fc6dc6836f67641270c40dd07e37dbf923397c1522ff0c9417f220944747422  20448  source/client/src/map/assets/sprites/waterfall-256.webp.b64
+60735600cfb05ea64d0f76ad605795a5c4f9f36fc8460936967a9a6eb48daff9  709632  source/client/src/map/assets/world-center-1600.webp.b64
+40a224a31da77ceb33902c72ff4284b961284bbb3ce62ede40d2fc077fdd0c97  462142  source/client/src/map/assets/world-east-1600.webp.b64
+bf17fb61b7fd6cb560e3c719fe4532f27fe9e269f2e9cf4d2c6160530bf49d57  85266  source/client/src/map/assets/world-ne-1408.webp.b64
+20045948f6e6f917c8d8475a6cad11eaf59c3d23f90b7ef3efa7fc4dc5dfe385  248890  source/client/src/map/assets/world-north-1408.webp.b64
+f75ea38e893e367ed96015f5f16c03bceed749acf7fd41129f017bdcaaf50849  139812  source/client/src/map/assets/world-nw-1408.webp.b64
+c0ba0a5fe6ba96b859c7b2c912de72d27656daedcc807e09010218838e94f304  373038  source/client/src/map/assets/world-se-1600.webp.b64
+b64f3f5de4f61c0120aa0cfcb59527be264243338ec0a4c3673d609c3046d846  340582  source/client/src/map/assets/world-south-1408.webp.b64
+ff520e5f26107e1de3df0122eb27cdd524dfc6cdf1327254cb0afe40e8eece27  298168  source/client/src/map/assets/world-sw-1408.webp.b64
+25ffd0036dc3de5e2a8fb583b9eb0769b9d779d3a659f1c8b30bb54dbfb1a7a7  269644  source/client/src/map/assets/world-west-1408.webp.b64
+3bfdb5f3d35a26ee6b83e0d017eb6ddf373c3c0b332fb4b97c85c0cf7939624e  8137  source/client/src/map/distance.ts
+e02692b89621511d6165c8ff498d84fa2368a510d9fae2a80bde67e6a71f71c5  9331  source/client/src/map/docs.ts
+cc79561d281e945a612b59a25b5f9366afc55a4f011eeb2145ed85c63497b6c1  7396  source/client/src/map/leafletKit.ts
+a258eace42a2be168ad9ad3e3ca8d5d583d850fa42346f4654d080372512cabc  19873  source/client/src/map/mapCanvas.css
+5ace1a61d385ae8e5d73b98a25c8588e1b3180901daeefca13f5c47d67b27d04  14835  source/client/src/map/mapRender.ts
+1551c9aa38b8545c89ba240c2984bcdeaacaba99ab1d0f5e0c66071f6e81a1eb  49013  source/client/src/map/materials.ts
+69cf35ae6f0958fb7897c629d6a3867e60860be7adee5cbe2e63caea796a06c6  11862  source/client/src/map/sprites.ts
+801fccfab3e60dca2914957548fb362307a4abcc05037f2489608c3120b449db  5481  source/client/src/theme.css
+04771a9f4a28e88c84336ac93844409ca06f7c3381351d91777219ca2658ed9f  17181  source/client/src/ui.tsx
+d9cc6609a832013b9cdb0d81c0c997a426e20b94c93fee3fa1472916bb42c971  430  source/client/tsconfig.json
+9d0ce3a4104592ad945fa542a9a987544fd27f214e2214f15af1b9d1c38ea8f4  265  source/drizzle/0001_initial.sql
+cd021b56f7fe9b7626a4e595298e96d3f9a3d1ff909c3b187ad5ee8e6abc6581  1217  source/drizzle/0002_novel_material_space_tables.sql
+04c7e259aee4dc1e02fc5ffde8c93df2b0466e9ed97a3ebb3b28ca523ceb8056  445  source/drizzle/0003_add_image_variants_mapping.sql
+fc6cac8877c980e84a225aeb3242e1c9c4e2a85cb394765b5bd5368eaf0936fa  2377  source/drizzle/0004_merge_world_map_tables.sql
+501b575ffb5107a8b701daee5c018fd2127dd687428b26930d925c13110bd5d4  255  source/drizzle/0005_add_map_material_usage.sql
+463dc4f700a4edb7773e6c777b38a9aec254a3e2351f6d452427d6431ff35889  1320  source/drizzle/0006_image_registry_and_book_package.sql
+1b3208afa6ff787df4bb2e31938f81f5ab06e3e6138ec53bc9155f4275d92b3a  444  source/drizzle/0007_body_upload_chunks.sql
+4bd01c425eed2c429bbe42fc9b081464bf7f3fc5baa9611937326662d7e0f89f  573  source/drizzle/0008_leaflet_merge_sandbox_and_link_color.sql
+53a3820d00d5f8984dcdbc9d9261c615fdb56d62ff9537ab656462492361c4ec  461  source/drizzle/0009_sandbox_snapshot_merge_and_material_kinds.sql
+3e411b2529bbc93bff2a0e88aaff601ce616e8cfcbadc83d22a8735166706940  145  source/drizzle/0010_book_uuid_and_content_fingerprint.sql
+faabaa8799ff1bb7173e06176e232877d993f32d7c486be2ba809e7945871617  1606  source/drizzle/meta/_journal.json
+ba4fe6d9372001174285aee78b8ad34c99edbea7f00eb23497b7257654361e91  30926  source/icon.webp.b64
+5bf9be03ed0cb4b7e847c469bfc10eb8025661e4d908ffafaa6cb8b92dc67464  16291  source/package.json
+a5954496aee2ec13a92c8566ccad9e182f44a034e529bcba4861dd7c3c445d07  214664  source/server/src/actions.ts
+9c7d1b2f11da27b6cbdc1acbb8da0094f654257b97f0cdee655356639916a7ef  42789  source/server/src/aiActions.ts
+95358fc83cf2615f4e9263fbeb98244679cc5099b4f95d9dfe82d9227e6d8540  6699  source/server/src/expandedChapterActions.ts
+6affc46f1ae4b16f01242dc2b5f691b25f7de7a8e515f0f977a866ca2698543b  94654  source/server/src/expandedChaptersVol1.ts
+1fa3e22365c286ac1ce83e50c96226e7060f9564c7341438c5418e26207665aa  123160  source/server/src/imageRegistry.ts
+d4694d0e1f50e3ce06da574870e9b9573b8deeee47f53a5332da5f2908fb111b  17910  source/server/src/imageRetention.ts
+ec91d583beb8a075f9c3525c3c8984b856742a6df928a7b040f3d248229aba9b  32964  source/server/src/luoxiaActions.ts
+ffa7ff77c87335c06ca1246e043db2343ba866ef8dd0dd722e06454cdb5c2d0e  112051  source/server/src/mapActions.ts
+d4aaf59d25dfea648a235deb21fc076331d184c2045d6632b22db4efc10aee6f  2425829  source/server/src/mapAssetBodies.ts
+28945ee7e9a4f4ab9068ff3d576aa48fd1ef3f2c8540c8f8f919b1eb6398807b  4275  source/server/src/materialOwnership.ts
+984bf379923b1ebdcfd1c854d926f1a018f7ece7a7a2a17f768b3cceea793a98  61129  source/server/src/mergeActions.ts
+918f97004a6149242e24ef09de88838059277de3c2d364f29b75911a73b92da1  59010  source/server/src/migratedBackups.ts
+241323233be10c96481838e1531867fa88a2c43203b08982370258beebe9aa76  14894  source/server/src/schema.ts
+7bd65115ec3a28f233b6b32748f60aae064e40ae6ac48ce3eaa33070bfd4e75d  12791  source/server/src/worldComposition.ts
+5698f6c130a85287640ab69e8ea859d49aba21266333a68494afc52e92c335a5  343  source/server/tsconfig.json
+056bd0b429d4c8440c5428d44a14bc68e80ad9881a7f8cc1f306494b17743286  407  source/space.json
+1000b5fb48cee172a53a1ad37c821330b3f48b227f4fc580070b393e1d80ba1f  635  source/tsconfig.base.json

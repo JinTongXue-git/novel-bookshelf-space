@@ -7,10 +7,16 @@
       "dependencies": {
         "@hatch/space-sdk": "file:/opt/hatch/skills/spaces/ts-runtime/dist/space-sdk.tgz",
         "@tanstack/react-query": "5.100.10",
+        "@tiptap/extension-table": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e1e80197ffa0e5cdfe41536d1f4af65fe53a59f94310407f3abd050ecfb8f095dae33c148b4c0bfb5d3ccba80f1ea618673e45c96a29d4a83c3666853a40bdaa.tgz",
+        "@tiptap/react": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/3d0f1b0a97c475dbd4f6b6c91b6e0df4faf48a3395f2fb21d909b6aaf3923bd3e99fc0f15ab98bcc2348e47a9856ffda9e33eb3906797026e7c07b3b5d3b1b74.tgz",
+        "@tiptap/starter-kit": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/d1c77bdbe39b1179891e99dbb84b92efa606cf6d3c8088d3f798cbfcb8e592157f607e2c9d660121b68cd515423633b3ee81c69d0f93e2f627b798991375e558.tgz",
+        "@types/leaflet": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/04aed74be372448dbdd47228d0709f135f0ba7ca00df41f58298b5b5fd261774e08821336a74233aa359e31d76e925f3ce2da83526616796b1269d64d2233a8e.tgz",
         "drizzle-orm": "0.45.2",
+        "leaflet": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/9f14b5ca7cc93a63a51e9fa22f71725aa2bcf46b4d2fc53caef94c3ac41d4d3b2cc59c025e1f0dd8d07718340e2fe611dd79d6c99031c108b15116fe140ef83c.tgz",
         "react": "19.2.5",
         "react-dom": "19.2.5",
         "recharts": "2.15.3",
+        "tiptap-markdown": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/74a2d0f628ae18d82b946563acd6ae17f501cd6bb82d83b1e69903d23364990b7f18ec1f089b01bb3653b1fd63676d3800d1ce9b9ef6999f4f62f1a1d52eeda5.tgz",
         "zod": "4.4.3",
       },
       "devDependencies": {
@@ -23,10 +29,79 @@
       },
     },
   },
+  "overrides": {
+    "@floating-ui/core": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/20210b1d744445a311cd6841f3fdcd6cec92fb60bf6c299bd716e56999d7a08f14bf92f5bd12edc3b64728a582dce5ecb6c59f0714104581569c96c4e2947594.tgz",
+    "@floating-ui/dom": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/28d9de80664224f7efb11448f047645f6895d952de520a518361fb90de1aed89582c73f56d3dcab4df4f0cc55d1d16ca552362653b72a3e7cbb9558527e46fc5.tgz",
+    "@floating-ui/utils": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e5d4a82774d0b062ed51bbc8356b3f72942ff15233305eecddac4962c61d844ec3f02155c13eb473745312e5d95429b0948a77e9da9a7814399afcb87340368e.tgz",
+    "@tiptap/core": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/d7dc8f50e64e3fd970dc9ca893deea4c714ce261606a7ed1a0d993f075e8e1a3e21faea8a4ecd348f0ccc0a8429140670ee4b9fc6107f648c3f04f0015385745.tgz",
+    "@tiptap/extension-blockquote": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/aa47698454a0604360881175a3c610e75e1bef4bfb0e3e430bb7995c89e793139197bea22817343b3dbf1ea8f725f2ec00947576ac15440c28fece63e8fdba2c.tgz",
+    "@tiptap/extension-bold": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e3ad8bb73db1ed46ab103e59afe98a738a1ae0993a52b3ec3dd8efbf446b9e11b0bc873be9c2d42cca236457ee6a03d77881a30065796e845699e49536bd6080.tgz",
+    "@tiptap/extension-bubble-menu": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/53b3d223017b83f4bf2236b17df3e2c455dc8796a6cb4bebbac33c13c31be218c978b6d3fce36fd11dd0fab8fedd6a2a97bc1c0fa0c4de400033f818d63c0cdc.tgz",
+    "@tiptap/extension-bullet-list": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/04014955a8074ff48e2e2ffba96402a52eaeace0f7f99bdc70a54e67b604043f5b99813c32ab510c2bb6ef827f59e7d3c47b623353739872029c0fce17215ebe.tgz",
+    "@tiptap/extension-code": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/107a3bc09d099737ffe2998146dcc1db617670fb21bb38a765d2303da7b352af9e9bb2562c38c77b0607dad2a0fa7ca987942fac12c1af3d4e8d8b784953158d.tgz",
+    "@tiptap/extension-code-block": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/8d1bf9df3e4a8d1f4ebd048b3210561a661c49ab005360c81821f707498097f611edd7efa28a36763adb6ec695e70d97dae40681eeb5b17318b1582c78180ff3.tgz",
+    "@tiptap/extension-document": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/bdf5a76910cb7cc5b27382f815ea8df73b1b5c85e45159e5a4ccc9e1b5aec12fdac18bde6083b55c8331c2971134749d0b27dce43c4d708375952e429f2f9587.tgz",
+    "@tiptap/extension-dropcursor": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/1fc2c948b73fcad187e740efd3d85820b7ba0db8e4c3696ab6003cf523e8752f0c15c6617c449617bbd2ff29b1614f1b625e77a37fe3ac22da3be842f61cfe7d.tgz",
+    "@tiptap/extension-floating-menu": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/2eef18f750cf43c570ba81a6c81dde34e15141528404da0837ea048cbb42829fc5c186eb79d4e95b1611154613a563f981dc9dd9d48f04ef6fe6c944db92f2d3.tgz",
+    "@tiptap/extension-gapcursor": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/209160182f0ff9561af5eda06b04c99a82b8efb18640f902792420ecb1a26a62b8347b26465bbf4faa8a79e171a66eabdf09917991806f5f660e19f4b79f21e9.tgz",
+    "@tiptap/extension-hard-break": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/3ffbf57b7d39a8bae90e33254fea774a26a949f0b829ff5c76fcad81af9dbb9204e9034dbb506fa580a3a0fce7dbe6bf9db388b0630658b440f5c713c3514a2d.tgz",
+    "@tiptap/extension-heading": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/5319e7b76934c8353e9fbb7b22bf69877aaa16610802c9094f035ce1ee22077463c5132ebfe25c737d38608656f0b5d74faf2fefc540f6eabde2a28ad50a4403.tgz",
+    "@tiptap/extension-horizontal-rule": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/5156ddb96bc0dedaa1bbf7d0a87adf106f15ac2f58c612978f9b598c733f87184bda408d11a8cfde5db9296e412fcd136f724ae707fef3726dbfdcd61a8d818c.tgz",
+    "@tiptap/extension-italic": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/db6750fe62bac1af3594808f7c99ddf174578d9522c7eb990eb3a8ec1e9e8371bd7a7b8f6f01215d5bcaafdeef70ddb916a6b55e2b55e8be0a82932712c2a45d.tgz",
+    "@tiptap/extension-link": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/61bf65d84a87d0cbb8ef99bf6ef9d4541597a3f650ae68b7640728d2300e9557e5c19d37fd71c842cde2e67e37514b9fb98480ca288a7580d8cb4dad890d09a1.tgz",
+    "@tiptap/extension-list": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/f916cd6fbad437a94f0504ae7459539428ebfae634696177ee69c244143a84a9875bf939cd46735e63813aefe73e74944a927231547a687064042d2d53a13a3c.tgz",
+    "@tiptap/extension-list-item": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/da83e90a39a38c4c1904fe93402424c2cec12041482e81f5e84d5cf2af678134c0ab7e15a39a755128bf30c3382a9e2d23a2bef7b1835e040e11bf3dc7b60ef4.tgz",
+    "@tiptap/extension-list-keymap": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/f70a1a95924e1d2c83f99a5ef540fb563c5382615dc8c86c0ba4e76872e436a2672ff326a7bc2dd56923244f361d743312505240abb3729df0b555cc502ffd25.tgz",
+    "@tiptap/extension-ordered-list": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/18f5361c2609807f87c1c3305f60153252b06508bdb664fc1c6234928840705deb1035f498a392417d0c586963243c9857d605a70fe1603efb663a1feb60ea0e.tgz",
+    "@tiptap/extension-paragraph": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/9355ad7120c236a9d223671eb8869776742a8ab43f332e1b6a309fca754a2f52698ebe139b45a4fc2f7eba5ef241ea2572bd676094405e9dc3ca1f6adc75fc13.tgz",
+    "@tiptap/extension-strike": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/c3eb0017ed032934d8a6281c4b2b2309e67afdac3a44b7b12326e9f4d50983f84aba0394e576f4e59a5e5321425a5d4e919202b2a9133cf9cbfe44e636d2a19c.tgz",
+    "@tiptap/extension-text": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/5a917cc98b5ad6f2354bb128a0511b7e1d40f8e326c5f9cb0688153a0d28329bdd17b8e8c629146f445d310ec0db4b62153111bf37613f1f62acf5cc485bebea.tgz",
+    "@tiptap/extension-underline": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/d653f94d98a5d4a6dfe0f9876052a029d0add0782e1d4c5a0ed3a8b7b205269e526358aec95a30b9a9afc7613001d494f9062ddc0cd6eb12bc2666831583c232.tgz",
+    "@tiptap/extensions": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/044d569ecb060409a9466263b2281ab80226576f5342ef059bda2f66b42ff4c14b0a0f3de1379f73b90f6a7842bc77ca9bf8003f5ba51e1edeaf29f29c2620b3.tgz",
+    "@tiptap/pm": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e3328497a7232f2c010b1d1c828108b3091ad83cd21492dd6084d675cb861491a8fa4808b7e16a55a36037f2147ac5bd41b7e5ebaf493447442cab1bcc5c1a1e.tgz",
+    "@types/geojson": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e82f27a96babde3f7c53afa55c37d351621f82f654f84ba6be91ca7188ee8ca1fbc286322e3dac5267dfd2d461aea33b068854c3b3f3dd90758e3da05bd16f9a.tgz",
+    "@types/linkify-it": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/ca0e84faed3ff998ef6be6ee7371086fedbd5c4838c25b6aedc4a677851cd8413fd675159b1cb3a57ea05170f457c8c8ac6d2bed878e19521b6119317a8a02b7.tgz",
+    "@types/markdown-it": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/d573f0474f8c8172d67d39fd802b19e7900738a5b558df8ff6faf43da421e5a7ab47d2cb41751b8df1001618e6126ca8605580cae37632a927e34319e2e92307.tgz",
+    "@types/mdurl": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e8be95ca6293cd84ab11fe0d7afe176b52c21caae54e560204c4e540a16e75da350af41c139d88d26c1f3896b2b9e502ecc26e5ce7874dc214ebcde5cddd1c50.tgz",
+    "@types/use-sync-external-store": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/cc50c00feb65a5fdabe1ab2e1c48f45c7ea963a8b483935e0073e7fb5e70937055e8903af5e1111570b58321938439156b5cc2c8aaf98e8c75fb62db57f00c2e.tgz",
+    "argparse": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/f3ef56a9e6db173a57f4e47e59ae8edbd6ac22881e44ccdc1ad00835da4c1c7c80835d1fd3969215505b704a867ff3d7c35123019faadbf6c4060dc3beeacadd.tgz",
+    "entities": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/5748631f87463e1f40a39a74328458e8156ab700a3873eaf2392d3f00279e47fb883dff8bdb1f1d48e787d2d17b9c94b8431c0acf40288c8c3c6368bf1f3f187.tgz",
+    "linkify-it": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/2d06bbe6f325e35aa6fb1e887cd277e8a47d790c1df9a28f2577bb083d68d8e589bdc59d4a037cda0eae20ef49038674cfa8e7e4e2deef4b5c5943ffe4e68b96.tgz",
+    "linkifyjs": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/2274dec6fb5b6a2fb673e74454671ce8ee8fd83315222c03f5afe2e3316ba1acce2182ce4ba152566009ee415eba69c2331ebf810a8d0246d4be032e6d5e3e30.tgz",
+    "markdown-it": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/bd41054bc6dffdd348266eb7c21aaad1f31bc8e06d364cf26a987b006b374c3e4cbfb347c56370e859c6ee5a47a335945651b88072a765223d95d50f0da0cf1f.tgz",
+    "markdown-it-task-lists": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/4f114073be899e16f6394bbe9f7cb3f5132ee02c067da4fbf3c6ebe878440e5bd67dd78970b52cc64d47830db2262a34397b31bfba7220f9af10263b6cc6e5b8.tgz",
+    "mdurl": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/d7e1c168ec74ce2fdd41686df2b36ff4c61ff6aaa9a8bfe4c48d215c8994e98e78ef333a4a78bc05089bb7b89f80c718b50838d5aa3722f77a72748cf3a8a7a6.tgz",
+    "orderedmap": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/4ef016c62d270ded63febb4c7167088fde3e15f7ba9fbce1a30df7878d122b19ac9a8cece9dcff7be11a8f299fa0570777bb31367f321ccf3cdfdba2c4c395ea.tgz",
+    "prosemirror-changeset": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/09d615ae866ae8c2a4abb95ebca9061487ce914f199e9397c97d685239132616e658cd758a492116a74a970675ac96bc7b71524c7acff7015418b4de09d8cc7b.tgz",
+    "prosemirror-commands": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/d2a6ac2492f96fca9ad76a1f8a1f0536c1071c6343f370b12874d8aa7932041d23657c9ea190a7927256fd38d2b3d4efde5e5a1d64e709a3de608f0176908825.tgz",
+    "prosemirror-dropcursor": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/5662b185c03a6be879a0f49899f17564d790a8f6f261a231a99b0aa9e602c9394fb6b8d480d6872f73fcbd568ed7da2a015d33b9a33f6b1928c191eb0753f74e.tgz",
+    "prosemirror-gapcursor": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/a4c7586849e334c4b0975d728c41ad81398b911d3c9bf565f898f8e37d7aee9f5e0771d540a85809ce20987543b0b3ce0df65f8ebfcc9a2aec7726738976d02b.tgz",
+    "prosemirror-history": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/795c72c9d3310cb0ee77591fb8b8efe9380d7aed20b23a124990bcf2046565ecd46e599f84e8cf3c12365dedbaeb5f44c253bfd2f75e7b28a8ec34135e3f06ac.tgz",
+    "prosemirror-inputrules": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/f28b1b8a3a930fd06d1566ed59bac9e3bcefc30882e3ff98f7ddd5cc22916233f0de32be0a2c6f46516eed4813ea6131a8f9eed7658e87e205f65ebddb5bea84.tgz",
+    "prosemirror-keymap": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e07b9c465a622ddd483d041736a7a8f35046b6463c022e6c98784a5bd8e33ca45cdb0408c64b20ec7975b5323621f4f607f2e05fa6df62f5f1129265eda2982b.tgz",
+    "prosemirror-markdown": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/cd050b50eb031ae4a54fc5a7f5706471b928ef4aece42d144b27fd566d884ca6f17afc16b84b21e7e9a9f0f65ea684087ba05ba79a3c69d0c7634943e5174ac2.tgz",
+    "prosemirror-model": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/9c26ea6598fceb64b39f2e97a710c744e6c1c4436d1805f9f7cb746ce79c4890341f39e8790ddf0d1240599d8763377275ec679d8809055064f61f6a2cf0b3d5.tgz",
+    "prosemirror-schema-list": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/4222ff4238025abfb7321ba49b8f04e5ddd7082f2554421a9e2c469176d6294cb10941b2e27b557df15aa66330438bf1859c3ef22ef5d7b5b637a152caac967c.tgz",
+    "prosemirror-state": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/ea38981c7d822066c27e7c5d1db5d9d7683248563f7f3fee959137df71ba6cfa8867817e4d7a3d89f891f3a9c01e95a77e836339bde8e444a2ec9f14cf58d71f.tgz",
+    "prosemirror-tables": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/57fd1c0c2b072877bfb5f5a47829ad84d51c129d4854ede9eafc0df17b7013d3d940b01926281bc37428ada01d7c93e2af834a26d36f381f2860629197eb740f.tgz",
+    "prosemirror-transform": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e75668e9eed9759c3a5508754d2dc73078046d45a61039bc6d7b32b65f191081b2db27df8471ddeb3b41e913f8dca5cc0be8d6097b9916a389babb72d80f1e17.tgz",
+    "prosemirror-view": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/42333dc48225b3b93fefa84a4ec5e8c1d530f988892d685291c8eb0c8270e8442b7bff33a45d4d8b7891051a8fe7a9c8d107a664d940102b9c76ab667a0950d4.tgz",
+    "punycode.js": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/bb11481d4d189476210d0b55e11f49e9ae7648bc76f010a34fee227a1ec819b83054958efa49b8df5738c9195111402c026b7fb8c8d05324073443dfd0cdfd08.tgz",
+    "rope-sequence": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/513e440ded9cbb613fe8ee22814af93d216cdb79efbee9227161f1e869ce3e51c08a261bccdb824500ae89474725072a29a94b2a5ad82678d8d32486b173505d.tgz",
+    "uc.micro": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/0110c99a986676f524e86970ef2f434366c590a047c101cb8b696c687e8f3e6cff29af6c14e06c065ba8ce10e5b569a7bfdbbf705e91b7cef39d14cf57eca9fc.tgz",
+    "use-sync-external-store": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e8bf847a280731085d6883cd20550ac1f5894b058543c8096c9d832ceb39b0321e813c11f5f471be7337b9c8872a3219845cfe280bf67a6856311bc398c718f0.tgz",
+    "w3c-keyname": "file:/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/769a2306136c08d37b4fcd939bb936e80e86f4c2f7364843b27c3d9ff7a8c52465541078084b4843f29308b2361707f76ad6925d1858164422dd29671703ef3d.tgz",
+  },
   "packages": {
     "@babel/runtime": ["@babel/runtime@7.29.10", "", {}, "sha512-NpugTzbKgGrNe45Ui32cN8vCFFMxVtP/9rtfwv0nP5FRDAjvYBxJcLVpYA9mr1jxP6cnIT7x9LUzuDTbWYYNRA=="],
 
-    "@hatch/space-sdk": ["@hatch/space-sdk@/opt/hatch/skills/spaces/ts-runtime/dist/space-sdk.tgz", { "dependencies": { "bun-plugin-tailwind": "0.0.15", "zod": "4.4.3" }, "peerDependencies": { "@libsql/client": "^0.14", "@tanstack/react-query": "^5", "drizzle-orm": "^0.45", "react": "^18 || ^19", "typescript": "^5" } }, "sha512-15VLDISsouPX8LWkTn3oK26fs7PqEmSbdTiRyUHFIhpsZ4TzaOKFxNF+EyInxs430NZjUaSDIRjDHweq12QalA=="],
+    "@floating-ui/core": ["@floating-ui/core@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/20210b1d744445a311cd6841f3fdcd6cec92fb60bf6c299bd716e56999d7a08f14bf92f5bd12edc3b64728a582dce5ecb6c59f0714104581569c96c4e2947594.tgz", { "dependencies": { "@floating-ui/utils": "^0.2.13" } }, "sha512-ICELHXRERaMRzWhB8/3NbOyS+2C/bCmb1xblaZnXoI8Uv5L1vRLtw7ZHKKWC3OXstsWfBxQQRYFWnJbE4pR1lA=="],
+
+    "@floating-ui/dom": ["@floating-ui/dom@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/28d9de80664224f7efb11448f047645f6895d952de520a518361fb90de1aed89582c73f56d3dcab4df4f0cc55d1d16ca552362653b72a3e7cbb9558527e46fc5.tgz", { "dependencies": { "@floating-ui/core": "^1.8.1", "@floating-ui/utils": "^0.2.13" } }, "sha512-KNnegGZCJPfvsRRI8EdkX2iV2VLeUgpRg2H7kN4a7YlYLHP1bT3KtN9PDMVdHRbKVSNiZTtyo+fLuVWFJ+RvxQ=="],
+
+    "@floating-ui/utils": ["@floating-ui/utils@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e5d4a82774d0b062ed51bbc8356b3f72942ff15233305eecddac4962c61d844ec3f02155c13eb473745312e5d95429b0948a77e9da9a7814399afcb87340368e.tgz", {}, "sha512-5dSoJ3TQsGLtUbvINWs/cpQv8VIzMF7s3axJYsYdhE7D8CFVwT60c3RTEuXZVCmwlIp36dqaeBQ5mvy4c0A2jg=="],
+
+    "@hatch/space-sdk": ["@hatch/space-sdk@/opt/hatch/skills/spaces/ts-runtime/dist/space-sdk.tgz", { "dependencies": { "bun-plugin-tailwind": "0.0.15", "zod": "4.4.3" }, "peerDependencies": { "@libsql/client": "^0.14", "@tanstack/react-query": "^5", "drizzle-orm": "^0.45", "react": "^18 || ^19", "typescript": "^5" } }, "sha512-07dnHfSOPiSEjsZmTLmyuvI56jbsqm7aQxRW+FEPyOAs8gyxlYoYVX8/aolNCSTN03R8+d9WNRhTHuFjN7HKOw=="],
 
     "@libsql/client": ["@libsql/client@0.14.0", "", { "dependencies": { "@libsql/core": "^0.14.0", "@libsql/hrana-client": "^0.7.0", "js-base64": "^3.7.5", "libsql": "^0.4.4", "promise-limit": "^2.7.0" } }, "sha512-/9HEKfn6fwXB5aTEEoMeFh4CtG0ZzbncBb1e++OCdVpgKZ/xyMsIVYXm0w7Pv4RUel803vE6LwniB3PqD72R0Q=="],
 
@@ -58,6 +133,64 @@
 
     "@tanstack/react-query": ["@tanstack/react-query@5.100.10", "", { "dependencies": { "@tanstack/query-core": "5.100.10" }, "peerDependencies": { "react": "^18 || ^19" } }, "sha512-FLaZf2RCrA/Zgp4aiu5tG3TyasTRO7aZ99skxQpr3Hg/zXOhu6yq5FZCYQ/tRaJtM9ylnoK8tFK7PolXQadv6Q=="],
 
+    "@tiptap/core": ["@tiptap/core@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/d7dc8f50e64e3fd970dc9ca893deea4c714ce261606a7ed1a0d993f075e8e1a3e21faea8a4ecd348f0ccc0a8429140670ee4b9fc6107f648c3f04f0015385745.tgz", { "peerDependencies": { "@tiptap/pm": "3.35.3" } }, "sha512-19yPUOZOP9lw3Jyok97qTHFM4mFgan7RoNmT8HXo4aPiH66opOzTSPDMwKhCkUBnDuS5/GEH9kjD8E8AFThXRQ=="],
+
+    "@tiptap/extension-blockquote": ["@tiptap/extension-blockquote@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/aa47698454a0604360881175a3c610e75e1bef4bfb0e3e430bb7995c89e793139197bea22817343b3dbf1ea8f725f2ec00947576ac15440c28fece63e8fdba2c.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-qkdphFSgYENgiBF1o8YQ514b70v7Dj5DC7eZXInnkxORl76iKBc0Oz2/Hqj3JfLsAJR1dqwVRAwo/s5j6P26LA=="],
+
+    "@tiptap/extension-bold": ["@tiptap/extension-bold@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e3ad8bb73db1ed46ab103e59afe98a738a1ae0993a52b3ec3dd8efbf446b9e11b0bc873be9c2d42cca236457ee6a03d77881a30065796e845699e49536bd6080.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-462Ltz2x7UarED5Zr+mKc4oa4Jk6UrPsPdjvv0RrnhGwvIc76cLULMojZFfuagPXeIGjAGV5boRWmeSVNr1ggA=="],
+
+    "@tiptap/extension-bubble-menu": ["@tiptap/extension-bubble-menu@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/53b3d223017b83f4bf2236b17df3e2c455dc8796a6cb4bebbac33c13c31be218c978b6d3fce36fd11dd0fab8fedd6a2a97bc1c0fa0c4de400033f818d63c0cdc.tgz", { "dependencies": { "@floating-ui/dom": "^1.0.0" }, "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-U7PSIwF7g/S/IjaxffPixFXch5amy0vrusM8E8Mb4hjJeLbT/ONv0R3Q+rj+3Woql7wcD6DE3kAAM/gY1jwM3A=="],
+
+    "@tiptap/extension-bullet-list": ["@tiptap/extension-bullet-list@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/04014955a8074ff48e2e2ffba96402a52eaeace0f7f99bdc70a54e67b604043f5b99813c32ab510c2bb6ef827f59e7d3c47b623353739872029c0fce17215ebe.tgz", { "peerDependencies": { "@tiptap/extension-list": "3.35.3" } }, "sha512-BAFJVagHT/SOLi/7qWQCpS6urOD3+ZvccKVOZ7YEBD9bmYE8MqtRDCu274J/WefTxHtiM1NzmHICnA/OFyFevg=="],
+
+    "@tiptap/extension-code": ["@tiptap/extension-code@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/107a3bc09d099737ffe2998146dcc1db617670fb21bb38a765d2303da7b352af9e9bb2562c38c77b0607dad2a0fa7ca987942fac12c1af3d4e8d8b784953158d.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-EHo7wJ0Jlzf/4pmBRtzB22F2cPshuzinZdIwPaezUq+em7JWLDjHewYH2tKg+nyph5QvrBLBrz1OjYt4SVMVjQ=="],
+
+    "@tiptap/extension-code-block": ["@tiptap/extension-code-block@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/8d1bf9df3e4a8d1f4ebd048b3210561a661c49ab005360c81821f707498097f611edd7efa28a36763adb6ec695e70d97dae40681eeb5b17318b1582c78180ff3.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-jRv53z5KjR9OvQSLMhBWGmYcSasAU2DIGCH3B0mAl/YR7dfvooo2djrbbsaV5w2X2uQGge61sXMYsVgseBgP8w=="],
+
+    "@tiptap/extension-document": ["@tiptap/extension-document@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/bdf5a76910cb7cc5b27382f815ea8df73b1b5c85e45159e5a4ccc9e1b5aec12fdac18bde6083b55c8331c2971134749d0b27dce43c4d708375952e429f2f9587.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-vfWnaRDLfMWyc4L4FeqN9zsbXIXkUVnlpMzJ4bWuwS/awYveYIO1XIMxwpcRNHSdCyfc5DxNcIN1lS5Cny+Vhw=="],
+
+    "@tiptap/extension-dropcursor": ["@tiptap/extension-dropcursor@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/1fc2c948b73fcad187e740efd3d85820b7ba0db8e4c3696ab6003cf523e8752f0c15c6617c449617bbd2ff29b1614f1b625e77a37fe3ac22da3be842f61cfe7d.tgz", { "peerDependencies": { "@tiptap/extensions": "3.35.3" } }, "sha512-H8LJSLc/ytGH50Dv09hYILe6Dbjkw2lqtgA89SPodS8MFcZhfESWF7vS/ymxYU8bYl53o3/jrCLaO+hC9hz+fQ=="],
+
+    "@tiptap/extension-floating-menu": ["@tiptap/extension-floating-menu@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/2eef18f750cf43c570ba81a6c81dde34e15141528404da0837ea048cbb42829fc5c186eb79d4e95b1611154613a563f981dc9dd9d48f04ef6fe6c944db92f2d3.tgz", { "peerDependencies": { "@floating-ui/dom": "^1.0.0", "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-Lu8Y91DPQ8VwuoGmyB3eNOFRQVKEBNoIN+oEjLtCgp/FwYbredTpWxYRFUYTpWP5gdyd2dSPBO9v5slE25Ly0w=="],
+
+    "@tiptap/extension-gapcursor": ["@tiptap/extension-gapcursor@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/209160182f0ff9561af5eda06b04c99a82b8efb18640f902792420ecb1a26a62b8347b26465bbf4faa8a79e171a66eabdf09917991806f5f660e19f4b79f21e9.tgz", { "peerDependencies": { "@tiptap/extensions": "3.35.3" } }, "sha512-IJFgGC8P+VYa9e2gawTJmoK477GGQPkCeSQg7LGiamK4NHsmRlu/T6qKeeFxpm6r3wmReZGAb19mDhn0t58h6Q=="],
+
+    "@tiptap/extension-hard-break": ["@tiptap/extension-hard-break@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/3ffbf57b7d39a8bae90e33254fea774a26a949f0b829ff5c76fcad81af9dbb9204e9034dbb506fa580a3a0fce7dbe6bf9db388b0630658b440f5c713c3514a2d.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-P/v1e305qLrpDjMlT+p3SiapSfC4Kf9cdvytga+du5IE6QNNu1BvpYCjoPzn2+a/nbOIsGMGWLRA9ccTw1FKLQ=="],
+
+    "@tiptap/extension-heading": ["@tiptap/extension-heading@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/5319e7b76934c8353e9fbb7b22bf69877aaa16610802c9094f035ce1ee22077463c5132ebfe25c737d38608656f0b5d74faf2fefc540f6eabde2a28ad50a4403.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-Uxnnt2k0yDU+n7t7Ir9ph3qqFmEIAskJTwNc4e4iB3RjxRMuv+Jcc304YIZW8LXXT68v78VA9uq94qKK1QpEAw=="],
+
+    "@tiptap/extension-horizontal-rule": ["@tiptap/extension-horizontal-rule@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/5156ddb96bc0dedaa1bbf7d0a87adf106f15ac2f58c612978f9b598c733f87184bda408d11a8cfde5db9296e412fcd136f724ae707fef3726dbfdcd61a8d818c.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-UVbduWvA3tqhu/fQqHrfEG8VrC9YxhKXj5tZjHM/hxhL2kCNEajP3l25KW5BL80Tb3JK5wf+83Jtv9zWGo2BjA=="],
+
+    "@tiptap/extension-italic": ["@tiptap/extension-italic@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/db6750fe62bac1af3594808f7c99ddf174578d9522c7eb990eb3a8ec1e9e8371bd7a7b8f6f01215d5bcaafdeef70ddb916a6b55e2b55e8be0a82932712c2a45d.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-22dQ/mK6wa81lICPfJnd8XRXjZUix+uZDrOo7B6eg3G9enuPbwEhXVvKr97vcN25Fqa1XitV6L4KgpMnEsKkXQ=="],
+
+    "@tiptap/extension-link": ["@tiptap/extension-link@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/61bf65d84a87d0cbb8ef99bf6ef9d4541597a3f650ae68b7640728d2300e9557e5c19d37fd71c842cde2e67e37514b9fb98480ca288a7580d8cb4dad890d09a1.tgz", { "dependencies": { "linkifyjs": "^4.3.3" }, "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-Yb9l2EqH0Mu475m/bvnUVBWXo/ZQrmi3ZAco0jAOlVflwZ03/XHIQs3i5n43UUufuYSAyiiKdYDYy02tiQ0JoQ=="],
+
+    "@tiptap/extension-list": ["@tiptap/extension-list@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/f916cd6fbad437a94f0504ae7459539428ebfae634696177ee69c244143a84a9875bf939cd46735e63813aefe73e74944a927231547a687064042d2d53a13a3c.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-+RbNb7rUN6lPBQSudFlTlCjr+uY0aWF37mnCRBQ6hKmHW/k5zUZzXmOBOu/nPnSUSpJyMVR6aHBkBC0tU6E6PA=="],
+
+    "@tiptap/extension-list-item": ["@tiptap/extension-list-item@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/da83e90a39a38c4c1904fe93402424c2cec12041482e81f5e84d5cf2af678134c0ab7e15a39a755128bf30c3382a9e2d23a2bef7b1835e040e11bf3dc7b60ef4.tgz", { "peerDependencies": { "@tiptap/extension-list": "3.35.3" } }, "sha512-2oPpCjmjjEwZBP6TQCQkws7BIEFILoH16E1c8q9ngTTAq34Vo5p1USi/MMM4Kp4tI6K+97GDXgQOEb89x7YO9A=="],
+
+    "@tiptap/extension-list-keymap": ["@tiptap/extension-list-keymap@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/f70a1a95924e1d2c83f99a5ef540fb563c5382615dc8c86c0ba4e76872e436a2672ff326a7bc2dd56923244f361d743312505240abb3729df0b555cc502ffd25.tgz", { "peerDependencies": { "@tiptap/extension-list": "3.35.3" } }, "sha512-9woalZJOHSyD+Zpe9UD7VjxTgmFdyMhsC6TnaHLkNqJnL/Mmp7wt1WkjJE82HXQzElBSQKuzcp3wtVXMUC/9JQ=="],
+
+    "@tiptap/extension-ordered-list": ["@tiptap/extension-ordered-list@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/18f5361c2609807f87c1c3305f60153252b06508bdb664fc1c6234928840705deb1035f498a392417d0c586963243c9857d605a70fe1603efb663a1feb60ea0e.tgz", { "peerDependencies": { "@tiptap/extension-list": "3.35.3" } }, "sha512-GPU2HCYJgH+HwcMwX2AVMlKwZQi9tmT8HGI0kohAcF3rEDX0mKOSQX0MWGljJDyYV9YFpw/hYD77Zjof62DqDg=="],
+
+    "@tiptap/extension-paragraph": ["@tiptap/extension-paragraph@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/9355ad7120c236a9d223671eb8869776742a8ab43f332e1b6a309fca754a2f52698ebe139b45a4fc2f7eba5ef241ea2572bd676094405e9dc3ca1f6adc75fc13.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-k1WtcSDCNqnSI2ceuIaXdnQqirQ/My4bajCfynVKL1Jpjr4Tm0Wk/C9+ul7yQeolcr1nYJRAXp3Dyh9q3HX8Ew=="],
+
+    "@tiptap/extension-strike": ["@tiptap/extension-strike@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/c3eb0017ed032934d8a6281c4b2b2309e67afdac3a44b7b12326e9f4d50983f84aba0394e576f4e59a5e5321425a5d4e919202b2a9133cf9cbfe44e636d2a19c.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-w+sAF+0DKTTYpigcSysjCeZ6/aw6RLexIybp9NUJg/hKugOU5Xb05ZpeUyFCWl1OkZICsqkTPPnL/kTmNtKhnA=="],
+
+    "@tiptap/extension-table": ["@tiptap/extension-table@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e1e80197ffa0e5cdfe41536d1f4af65fe53a59f94310407f3abd050ecfb8f095dae33c148b4c0bfb5d3ccba80f1ea618673e45c96a29d4a83c3666853a40bdaa.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-4egBl/+g5c3+QVNtH0r2X+U6WflDEEB/Or0FDs+48JXa4zwUi0wL+108y6gPHqYYZz5FyWop1Kg8NmaFOkC9qg=="],
+
+    "@tiptap/extension-text": ["@tiptap/extension-text@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/5a917cc98b5ad6f2354bb128a0511b7e1d40f8e326c5f9cb0688153a0d28329bdd17b8e8c629146f445d310ec0db4b62153111bf37613f1f62acf5cc485bebea.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-WpF8yYta1vI1S7EooFEbfh1A+OMmxfnLBogVOg0oMpvdF7joxikUb0RdMQ7A20tiFTERvzdhPx9irPXMSFvr6g=="],
+
+    "@tiptap/extension-underline": ["@tiptap/extension-underline@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/d653f94d98a5d4a6dfe0f9876052a029d0add0782e1d4c5a0ed3a8b7b205269e526358aec95a30b9a9afc7613001d494f9062ddc0cd6eb12bc2666831583c232.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3" } }, "sha512-1lP5TZil1Kbf4PmHYFKgKdCt0HguHUxaDtOot7IFJp5SY1iuyVowuamvx2EwAdSU+QYt3AzW6xK8JmaDFYPCMg=="],
+
+    "@tiptap/extensions": ["@tiptap/extensions@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/044d569ecb060409a9466263b2281ab80226576f5342ef059bda2f66b42ff4c14b0a0f3de1379f73b90f6a7842bc77ca9bf8003f5ba51e1edeaf29f29c2620b3.tgz", { "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-BE1WnssGBAmpRmJjsigauAImV29TQu8Fm9ovZrQv9MFLCg894Tefc7kPanhCvHfKm/gAP1ulHh7erynynCYgsw=="],
+
+    "@tiptap/pm": ["@tiptap/pm@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e3328497a7232f2c010b1d1c828108b3091ad83cd21492dd6084d675cb861491a8fa4808b7e16a55a36037f2147ac5bd41b7e5ebaf493447442cab1bcc5c1a1e.tgz", { "dependencies": { "prosemirror-changeset": "^2.4.4", "prosemirror-commands": "^1.7.2", "prosemirror-dropcursor": "^1.8.4", "prosemirror-gapcursor": "^1.4.1", "prosemirror-history": "^1.5.1", "prosemirror-inputrules": "^1.5.1", "prosemirror-keymap": "^1.2.3", "prosemirror-model": "^1.25.12", "prosemirror-schema-list": "^1.5.1", "prosemirror-state": "^1.4.4", "prosemirror-tables": "^1.8.5", "prosemirror-transform": "^1.12.2", "prosemirror-view": "^1.42.6" } }, "sha512-4zKEl6cjLywBCx0cgoEIswka2DzSFJLdYITWdcuGFJGo+kgIt+FqVaNgN/IUesW9Qbfl669JNEdELKsbzFwaHg=="],
+
+    "@tiptap/react": ["@tiptap/react@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/3d0f1b0a97c475dbd4f6b6c91b6e0df4faf48a3395f2fb21d909b6aaf3923bd3e99fc0f15ab98bcc2348e47a9856ffda9e33eb3906797026e7c07b3b5d3b1b74.tgz", { "dependencies": { "@types/use-sync-external-store": "^0.0.6", "fast-equals": "^5.3.3", "use-sync-external-store": "^1.4.0" }, "optionalDependencies": { "@tiptap/extension-bubble-menu": "3.35.3", "@tiptap/extension-floating-menu": "3.35.3" }, "peerDependencies": { "@tiptap/core": "3.35.3", "@tiptap/pm": "3.35.3", "@types/react": "^17.0.0 || ^18.0.0 || ^19.0.0", "@types/react-dom": "^17.0.0 || ^18.0.0 || ^19.0.0", "react": "^17.0.0 || ^18.0.0 || ^19.0.0", "react-dom": "^17.0.0 || ^18.0.0 || ^19.0.0" } }, "sha512-PQ8bCpfEddvU9rbJG24N9Pr0ijOV8vsh2Qm2qvOSO9Ppn8DxWrmLzCNI5HqYVv/anjPrOQZ5cCbnwHs7XTsbdA=="],
+
+    "@tiptap/starter-kit": ["@tiptap/starter-kit@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/d1c77bdbe39b1179891e99dbb84b92efa606cf6d3c8088d3f798cbfcb8e592157f607e2c9d660121b68cd515423633b3ee81c69d0f93e2f627b798991375e558.tgz", { "dependencies": { "@tiptap/core": "3.35.3", "@tiptap/extension-blockquote": "3.35.3", "@tiptap/extension-bold": "3.35.3", "@tiptap/extension-bullet-list": "3.35.3", "@tiptap/extension-code": "3.35.3", "@tiptap/extension-code-block": "3.35.3", "@tiptap/extension-document": "3.35.3", "@tiptap/extension-dropcursor": "3.35.3", "@tiptap/extension-gapcursor": "3.35.3", "@tiptap/extension-hard-break": "3.35.3", "@tiptap/extension-heading": "3.35.3", "@tiptap/extension-horizontal-rule": "3.35.3", "@tiptap/extension-italic": "3.35.3", "@tiptap/extension-link": "3.35.3", "@tiptap/extension-list": "3.35.3", "@tiptap/extension-list-item": "3.35.3", "@tiptap/extension-list-keymap": "3.35.3", "@tiptap/extension-ordered-list": "3.35.3", "@tiptap/extension-paragraph": "3.35.3", "@tiptap/extension-strike": "3.35.3", "@tiptap/extension-text": "3.35.3", "@tiptap/extension-underline": "3.35.3", "@tiptap/extensions": "3.35.3", "@tiptap/pm": "3.35.3" } }, "sha512-0cd72+ObEXmJHpnbuEuS76YGz208gIjT95jL/LjlkhV/YH4snWYBIbaM1RVCNjOz7oHGnQ+T4vYnt5iZE3XlWA=="],
+
     "@types/bun": ["@types/bun@1.4.2", "", { "dependencies": { "bun-types": "1.4.2" } }, "sha512-GimotNn7+ZV0uVArItBbriZsR1oNf0+WTzPkdcFrzShI7k2norL0uzEaJT8T33dWr7O/c9ZDuAFQrctKCi72oQ=="],
 
     "@types/d3-array": ["@types/d3-array@3.2.2", "", {}, "sha512-hOLWVbm7uRza0BYXpIIW5pxfrKe0W+D5lrFiAEYR+pb6w3N2SwSMaJbXdUfSEv+dT4MfHBLtn5js0LAWaO6otw=="],
@@ -78,13 +211,27 @@
 
     "@types/d3-timer": ["@types/d3-timer@3.0.2", "", {}, "sha512-Ps3T8E8dZDam6fUyNiMkekK3XUsaUEik+idO9/YjPtfj2qruF8tFBXS7XhtE4iIXBLxhmLjP3SXpLhVf21I9Lw=="],
 
+    "@types/geojson": ["@types/geojson@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e82f27a96babde3f7c53afa55c37d351621f82f654f84ba6be91ca7188ee8ca1fbc286322e3dac5267dfd2d461aea33b068854c3b3f3dd90758e3da05bd16f9a.tgz", {}, "sha512-6C8nqWur3j98U6+lXDfTUWIfgvZU+EumvpHKcYjujKH7woYyLj2sUmff0tRhrqM7BohUw7Pz3ZB1jj2gW9Fvmg=="],
+
+    "@types/leaflet": ["@types/leaflet@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/04aed74be372448dbdd47228d0709f135f0ba7ca00df41f58298b5b5fd261774e08821336a74233aa359e31d76e925f3ce2da83526616796b1269d64d2233a8e.tgz", { "dependencies": { "@types/geojson": "*" } }, "sha512-BK7XS+NyRI291HIo0HCfE18Lp8oA30H1gpi1tf0mF3TgiCEzanQjOqNZ4x126SXzzi2oNSZhZ5axJp1k0iM6jg=="],
+
+    "@types/linkify-it": ["@types/linkify-it@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/ca0e84faed3ff998ef6be6ee7371086fedbd5c4838c25b6aedc4a677851cd8413fd675159b1cb3a57ea05170f457c8c8ac6d2bed878e19521b6119317a8a02b7.tgz", {}, "sha512-yg6E+u0/+Zjva+buc3EIb+29XEg4wltq7cSmd4Uc2EE/1nUVmxyzpX6gUXD0V8jIrG0r7YeOGVIbYRkxeooCtw=="],
+
+    "@types/markdown-it": ["@types/markdown-it@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/d573f0474f8c8172d67d39fd802b19e7900738a5b558df8ff6faf43da421e5a7ab47d2cb41751b8df1001618e6126ca8605580cae37632a927e34319e2e92307.tgz", { "dependencies": { "@types/linkify-it": "^3", "@types/mdurl": "^1" } }, "sha512-1XPwR0+MgXLWfTn9gCsZ55AHOKW1WN+P9vr0PaQh5aerR9LLQXUbjfEAFhjmEmyoYFWAyuN2Mqkn40MZ4ukjBw=="],
+
+    "@types/mdurl": ["@types/mdurl@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e8be95ca6293cd84ab11fe0d7afe176b52c21caae54e560204c4e540a16e75da350af41c139d88d26c1f3896b2b9e502ecc26e5ce7874dc214ebcde5cddd1c50.tgz", {}, "sha512-6L6VymKTzYSrEf4Nev4Xa1LCHKrlTlYCBMTlQKFuddo1CvQcE52I0mwfOJayueUC7MJuXOeHTcIU683lzd0cUA=="],
+
     "@types/node": ["@types/node@26.6.5", "", { "dependencies": { "undici-types": "~8.9.0" } }, "sha512-uMzsv9stDdofIZBx4UGh4Z9ZgXnGC9seRDscilBcTHAeOFk67MZg/k9bWVfO+bk4qZmG+l52hRnLwUiH2LnJTg=="],
 
     "@types/react": ["@types/react@19.2.14", "", { "dependencies": { "csstype": "^3.2.2" } }, "sha512-ilcTH/UniCkMdtexkoCN0bI7pMcJDvmQFPvuPvmEaYA/NSfFTAgdUSLAoVjaRJm7+6PvcM+q1zYOwS4wTYMF9w=="],
 
     "@types/react-dom": ["@types/react-dom@19.2.3", "", { "peerDependencies": { "@types/react": "^19.2.0" } }, "sha512-jp2L/eY6fn+KgVVQAOqYItbF0VY/YApe5Mz2F0aykSO8gx31bYCZyvSeYxCHKvzHG5eZjc+zyaS5BrBWya2+kQ=="],
 
+    "@types/use-sync-external-store": ["@types/use-sync-external-store@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/cc50c00feb65a5fdabe1ab2e1c48f45c7ea963a8b483935e0073e7fb5e70937055e8903af5e1111570b58321938439156b5cc2c8aaf98e8c75fb62db57f00c2e.tgz", {}, "sha512-zFDAD+tlpf2r4asuHEj0XH6pY6i0g5NeAHPn+15wk3BV6JA69eERFXC1gyGThDkVa1zCyKr5jox1+2LbV/AMLg=="],
+
     "@types/ws": ["@types/ws@8.18.2", "", { "dependencies": { "@types/node": "*" } }, "sha512-67MQl+fpWKVTT1NYdnmo3U4sc/xPo/zQBncVnI74qmQa0z/b+1g6iYqNmGCPbxO+zz2aklb08a0oHfegiVd0/w=="],
+
+    "argparse": ["argparse@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/f3ef56a9e6db173a57f4e47e59ae8edbd6ac22881e44ccdc1ad00835da4c1c7c80835d1fd3969215505b704a867ff3d7c35123019faadbf6c4060dc3beeacadd.tgz", {}, "sha512-8+9WqebbFzpX9OR+Wa6O29asIogeRMzcGtAINdpMHHyAg10f05aSFVBbcEqGf/PXw1EjAZ+q2/bEBg3DvurK3Q=="],
 
     "bun-plugin-tailwind": ["bun-plugin-tailwind@0.0.15", "", { "peerDependencies": { "typescript": "^5.0.0" } }, "sha512-qtAXMNGG4R0UGGI8zWrqm2B7BdXqx48vunJXBPzfDOHPA5WkRUZdTSbE7TFwO4jLhYqSE23YMWsM9NhE6ovobw=="],
 
@@ -126,6 +273,8 @@
 
     "drizzle-orm": ["drizzle-orm@0.45.2", "", { "peerDependencies": { "@aws-sdk/client-rds-data": ">=3", "@cloudflare/workers-types": ">=4", "@electric-sql/pglite": ">=0.2.0", "@libsql/client": ">=0.10.0", "@libsql/client-wasm": ">=0.10.0", "@neondatabase/serverless": ">=0.10.0", "@op-engineering/op-sqlite": ">=2", "@opentelemetry/api": "^1.4.1", "@planetscale/database": ">=1.13", "@prisma/client": "*", "@tidbcloud/serverless": "*", "@types/better-sqlite3": "*", "@types/pg": "*", "@types/sql.js": "*", "@upstash/redis": ">=1.34.7", "@vercel/postgres": ">=0.8.0", "@xata.io/client": "*", "better-sqlite3": ">=7", "bun-types": "*", "expo-sqlite": ">=14.0.0", "gel": ">=2", "knex": "*", "kysely": "*", "mysql2": ">=2", "pg": ">=8", "postgres": ">=3", "prisma": "*", "sql.js": ">=1", "sqlite3": ">=5" }, "optionalPeers": ["@aws-sdk/client-rds-data", "@cloudflare/workers-types", "@electric-sql/pglite", "@libsql/client", "@libsql/client-wasm", "@neondatabase/serverless", "@op-engineering/op-sqlite", "@opentelemetry/api", "@planetscale/database", "@prisma/client", "@tidbcloud/serverless", "@types/better-sqlite3", "@types/pg", "@types/sql.js", "@upstash/redis", "@vercel/postgres", "@xata.io/client", "better-sqlite3", "bun-types", "expo-sqlite", "gel", "knex", "kysely", "mysql2", "pg", "postgres", "prisma", "sql.js", "sqlite3"] }, "sha512-kY0BSaTNYWnoDMVoyY8uxmyHjpJW1geOmBMdSSicKo9CIIWkSxMIj2rkeSR51b8KAPB7m+qysjuHme5nKP+E5Q=="],
 
+    "entities": ["entities@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/5748631f87463e1f40a39a74328458e8156ab700a3873eaf2392d3f00279e47fb883dff8bdb1f1d48e787d2d17b9c94b8431c0acf40288c8c3c6368bf1f3f187.tgz", {}, "sha512-V0hjH4dGPh9Ao5p0MoRY6BVqtwCjhz6vI5LT8AJ55H+4g9/4vbHx1I54fS0XuclLhDHArPQCiMjDxjaL8fPxhw=="],
+
     "eventemitter3": ["eventemitter3@4.0.7", "", {}, "sha512-8guHBZCwKnFhYdHr2ysuRWErTwhoN2X8XELRlrRwpmfeY2jjuUN4taQMsULKUVo1K4DvZl+0pgfyoysHxvmvEw=="],
 
     "fast-equals": ["fast-equals@5.4.5", "", {}, "sha512-yKEpcFuRPu/pTQL2VB8YKE2yFldrLlIsoWtJeBnAdqEhvu21OgkFT0C8njf/xYc2LSZGEr3K9JGjthHJxnVLvQ=="],
@@ -140,11 +289,23 @@
 
     "js-tokens": ["js-tokens@4.0.0", "", {}, "sha512-RdJUflcE3cUzKiMqQgsCu06FPu9UdIJO0beYbPhHN4k6apgJtifcoCtT9bcxOpYBtpD2kCM6Sbzg4CausW/PKQ=="],
 
+    "leaflet": ["leaflet@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/9f14b5ca7cc93a63a51e9fa22f71725aa2bcf46b4d2fc53caef94c3ac41d4d3b2cc59c025e1f0dd8d07718340e2fe611dd79d6c99031c108b15116fe140ef83c.tgz", {}, "sha512-nxS1ynzJOmOlHp+iL3FyWqK89GtNL8U8rvlMOsQdTTssxZwCXh8N2NB3GDQOL+YR3XnWyZAxwQixURb+FA74PA=="],
+
     "libsql": ["libsql@0.4.7", "", { "dependencies": { "@neon-rs/load": "^0.0.4", "detect-libc": "2.0.2" }, "optionalDependencies": { "@libsql/darwin-arm64": "0.4.7", "@libsql/darwin-x64": "0.4.7", "@libsql/linux-arm64-gnu": "0.4.7", "@libsql/linux-arm64-musl": "0.4.7", "@libsql/linux-x64-gnu": "0.4.7", "@libsql/linux-x64-musl": "0.4.7", "@libsql/win32-x64-msvc": "0.4.7" }, "os": [ "linux", "win32", "darwin", ], "cpu": [ "x64", "arm64", ] }, "sha512-T9eIRCs6b0J1SHKYIvD8+KCJMcWZ900iZyxdnSCdqxN12Z1ijzT+jY5nrk72Jw4B0HGzms2NgpryArlJqvc3Lw=="],
+
+    "linkify-it": ["linkify-it@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/2d06bbe6f325e35aa6fb1e887cd277e8a47d790c1df9a28f2577bb083d68d8e589bdc59d4a037cda0eae20ef49038674cfa8e7e4e2deef4b5c5943ffe4e68b96.tgz", { "dependencies": { "uc.micro": "^2.0.0" } }, "sha512-LQa75vMl41qm+x6IfNJ36KR9eQwd+aKPJXe7CD1o2OWJvcWdSgN82g6uIO9JA4Z0z6jn5OLe70tcWUP/5OaLlg=="],
+
+    "linkifyjs": ["linkifyjs@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/2274dec6fb5b6a2fb673e74454671ce8ee8fd83315222c03f5afe2e3316ba1acce2182ce4ba152566009ee415eba69c2331ebf810a8d0246d4be032e6d5e3e30.tgz", {}, "sha512-InTexvtbai+2c+dEVGcc6O6P2DMVIiwD9a/i4zFroazOIYLOS6FSVmAJ7kFeumnCMx6/gQqNAkbUvgMubV4+MA=="],
 
     "lodash": ["lodash@4.18.1", "", {}, "sha512-dMInicTPVE8d1e5otfwmmjlxkZoUpiVLwyeTdUsi/Caj/gfzzblBcCE5sRHV/AsjuCmxWrte2TNGSYuCeCq+0Q=="],
 
     "loose-envify": ["loose-envify@1.4.0", "", { "dependencies": { "js-tokens": "^3.0.0 || ^4.0.0" }, "bin": { "loose-envify": "cli.js" } }, "sha512-lyuxPGr/Wfhrlem2CL/UcnUc1zcqKAImBDzukY7Y5F/yQiNdko6+fRLevlw1HgMySw7f611UIY408EtxRSoK3Q=="],
+
+    "markdown-it": ["markdown-it@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/bd41054bc6dffdd348266eb7c21aaad1f31bc8e06d364cf26a987b006b374c3e4cbfb347c56370e859c6ee5a47a335945651b88072a765223d95d50f0da0cf1f.tgz", { "dependencies": { "argparse": "^2.0.1", "entities": "^4.5.0", "linkify-it": "^5.0.4", "mdurl": "^2.0.0", "punycode.js": "^2.3.1", "uc.micro": "^2.1.0" }, "bin": { "markdown-it": "bin/markdown-it.mjs" } }, "sha512-vUEFS8bf/dNIJm63whqq0fMbyOBtNkzyaph7AGs3TD5Mv7NHxWNw6FnG7lpHozWUVlG4gHKnZSI9ldUPDaDPHw=="],
+
+    "markdown-it-task-lists": ["markdown-it-task-lists@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/4f114073be899e16f6394bbe9f7cb3f5132ee02c067da4fbf3c6ebe878440e5bd67dd78970b52cc64d47830db2262a34397b31bfba7220f9af10263b6cc6e5b8.tgz", {}, "sha512-TxFAc76Jnhb2OUu+n3yz9RMu4CwGfaT788br6HhEDlvWfdeJcLUsxk1Hgw2yJio0OXsxv7pyIPmvECY7bMbluA=="],
+
+    "mdurl": ["mdurl@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/d7e1c168ec74ce2fdd41686df2b36ff4c61ff6aaa9a8bfe4c48d215c8994e98e78ef333a4a78bc05089bb7b89f80c718b50838d5aa3722f77a72748cf3a8a7a6.tgz", {}, "sha512-1+HBaOx0zi/dQWht8rNv9MYf9qqpqL/kxI0hXImU6Y547zM6Sni8BQibt7ifgMcYtQg41ao3Ivd6cnSM86inpg=="],
 
     "node-domexception": ["node-domexception@1.0.0", "", {}, "sha512-/jKZoMpw0F8GRwl4/eLROPA3cfcXtLApP0QzLmUT/HuPCZWyB7IY9ZrMeKw2O/nFIqPQB3PVM9aYm0F312AXDQ=="],
 
@@ -152,9 +313,41 @@
 
     "object-assign": ["object-assign@4.1.1", "", {}, "sha512-rJgTQnkUnH1sFw8yT6VSU3zD3sWmu6sZhIseY8VX+GRu3P6F7Fu+JNDoXfklElbLJSnc3FUQHVe4cU5hj+BcUg=="],
 
+    "orderedmap": ["orderedmap@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/4ef016c62d270ded63febb4c7167088fde3e15f7ba9fbce1a30df7878d122b19ac9a8cece9dcff7be11a8f299fa0570777bb31367f321ccf3cdfdba2c4c395ea.tgz", {}, "sha512-TvAWxi0nDe1j/rtMcWcIj94+Ffe6n7zhow33h40SKxmsmozs6dz/e+EajymfoFcHd7sxNn8yHM8839uixMOV6g=="],
+
     "promise-limit": ["promise-limit@2.7.0", "", {}, "sha512-7nJ6v5lnJsXwGprnGXga4wx6d1POjvi5Qmf1ivTRxTjH4Z/9Czja/UCMLVmB9N93GeWOU93XaFaEt6jbuoagNw=="],
 
     "prop-types": ["prop-types@15.8.1", "", { "dependencies": { "loose-envify": "^1.4.0", "object-assign": "^4.1.1", "react-is": "^16.13.1" } }, "sha512-oj87CgZICdulUohogVAR7AjlC0327U4el4L6eAvOqCeudMDVU0NThNaV+b9Df4dXgSP1gXMTnPdhfe/2qDH5cg=="],
+
+    "prosemirror-changeset": ["prosemirror-changeset@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/09d615ae866ae8c2a4abb95ebca9061487ce914f199e9397c97d685239132616e658cd758a492116a74a970675ac96bc7b71524c7acff7015418b4de09d8cc7b.tgz", { "dependencies": { "prosemirror-transform": "^1.0.0" } }, "sha512-CdYVroZq6MKkq7levKkGFIfOkU8ZnpOXyX1oUjkTJhbmWM11ikkhFqdKlwZ1rJa8e3FSTHrP9wFUGLTeCdjMew=="],
+
+    "prosemirror-commands": ["prosemirror-commands@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/d2a6ac2492f96fca9ad76a1f8a1f0536c1071c6343f370b12874d8aa7932041d23657c9ea190a7927256fd38d2b3d4efde5e5a1d64e709a3de608f0176908825.tgz", { "dependencies": { "prosemirror-model": "^1.0.0", "prosemirror-state": "^1.0.0", "prosemirror-transform": "^1.10.2" } }, "sha512-0qasJJL5b8qa12ofih8FNsEHHGND83CxKHTYqnkyBB0jZXyeoZCnknJW/TjSs9Tv3l5aHWTnCaPeYI8BdpCIJQ=="],
+
+    "prosemirror-dropcursor": ["prosemirror-dropcursor@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/5662b185c03a6be879a0f49899f17564d790a8f6f261a231a99b0aa9e602c9394fb6b8d480d6872f73fcbd568ed7da2a015d33b9a33f6b1928c191eb0753f74e.tgz", { "dependencies": { "prosemirror-state": "^1.0.0", "prosemirror-transform": "^1.1.0", "prosemirror-view": "^1.1.0" } }, "sha512-VmKxhcA6a+h5oPSYmfF1ZNeQqPbyYaIxqZsKqeYCyTlPtrjUgNaHL3P8vVaO19oqAV0zuaM/axkowZHrB1P3Tg=="],
+
+    "prosemirror-gapcursor": ["prosemirror-gapcursor@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/a4c7586849e334c4b0975d728c41ad81398b911d3c9bf565f898f8e37d7aee9f5e0771d540a85809ce20987543b0b3ce0df65f8ebfcc9a2aec7726738976d02b.tgz", { "dependencies": { "prosemirror-keymap": "^1.0.0", "prosemirror-model": "^1.0.0", "prosemirror-state": "^1.0.0", "prosemirror-view": "^1.0.0" } }, "sha512-pMdYaEnjNMSwl11yjEGtgTmLkR08m/Vl+Jj443167p9eB3HVQKhYCc4gmHVDsLPODfZfjr/MmirsdyZziXbQKw=="],
+
+    "prosemirror-history": ["prosemirror-history@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/795c72c9d3310cb0ee77591fb8b8efe9380d7aed20b23a124990bcf2046565ecd46e599f84e8cf3c12365dedbaeb5f44c253bfd2f75e7b28a8ec34135e3f06ac.tgz", { "dependencies": { "prosemirror-state": "^1.2.2", "prosemirror-transform": "^1.0.0", "prosemirror-view": "^1.31.0", "rope-sequence": "^1.3.0" } }, "sha512-eVxyydMxDLDud1kfuLjv6TgNeu0gsjoSSZC88gRlZezUblmfhOjPPBI2Xe26619EwlO/0vdeeyio7DQTXj8GrA=="],
+
+    "prosemirror-inputrules": ["prosemirror-inputrules@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/f28b1b8a3a930fd06d1566ed59bac9e3bcefc30882e3ff98f7ddd5cc22916233f0de32be0a2c6f46516eed4813ea6131a8f9eed7658e87e205f65ebddb5bea84.tgz", { "dependencies": { "prosemirror-state": "^1.0.0", "prosemirror-transform": "^1.0.0" } }, "sha512-8osbijqTD9BtFWbtWbrJ47zvwwiC4/+Y993VzCKRYjPw3jK+CixvRlFu7UgT6mExqPnu12WOh+IF9l6921vqhA=="],
+
+    "prosemirror-keymap": ["prosemirror-keymap@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e07b9c465a622ddd483d041736a7a8f35046b6463c022e6c98784a5bd8e33ca45cdb0408c64b20ec7975b5323621f4f607f2e05fa6df62f5f1129265eda2982b.tgz", { "dependencies": { "prosemirror-state": "^1.0.0", "w3c-keyname": "^2.2.0" } }, "sha512-4HucRlpiLd1IPQQXNqeo81BGtkY8Ai5smHhKW9jjPKRc2wQIxksg7Hl1tTI2IfT2B/LgX6bfYvXxEpJl7aKYKw=="],
+
+    "prosemirror-markdown": ["prosemirror-markdown@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/cd050b50eb031ae4a54fc5a7f5706471b928ef4aece42d144b27fd566d884ca6f17afc16b84b21e7e9a9f0f65ea684087ba05ba79a3c69d0c7634943e5174ac2.tgz", { "dependencies": { "markdown-it": ">=14 <=15", "prosemirror-model": "^1.25.0" } }, "sha512-zQULUOsDGuSlT8Wn9XBkcbko70rs5C0USyf9Vm2ITKbxevwWuEsh5+mp8PZepoQIe6Bbp5o8adDHY0lD5RdKwg=="],
+
+    "prosemirror-model": ["prosemirror-model@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/9c26ea6598fceb64b39f2e97a710c744e6c1c4436d1805f9f7cb746ce79c4890341f39e8790ddf0d1240599d8763377275ec679d8809055064f61f6a2cf0b3d5.tgz", { "dependencies": { "orderedmap": "^2.0.0" } }, "sha512-nCbqZZj862Szny6XpxDHRObBxENtGAX598t0bOecSJA0HznoeQ3fDRJAWZ2HYzdydexnnYgJBVBk9h9qLPCz1Q=="],
+
+    "prosemirror-schema-list": ["prosemirror-schema-list@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/4222ff4238025abfb7321ba49b8f04e5ddd7082f2554421a9e2c469176d6294cb10941b2e27b557df15aa66330438bf1859c3ef22ef5d7b5b637a152caac967c.tgz", { "dependencies": { "prosemirror-model": "^1.0.0", "prosemirror-state": "^1.0.0", "prosemirror-transform": "^1.7.3" } }, "sha512-QiL/QjgCWr+3Mhukm48E5d3XCC8lVEIanixGkXbWKUyxCUGy4ntVffFapmMwQ4vxhZw+8i7117W2N6FSyqyWfA=="],
+
+    "prosemirror-state": ["prosemirror-state@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/ea38981c7d822066c27e7c5d1db5d9d7683248563f7f3fee959137df71ba6cfa8867817e4d7a3d89f891f3a9c01e95a77e836339bde8e444a2ec9f14cf58d71f.tgz", { "dependencies": { "prosemirror-model": "^1.0.0", "prosemirror-transform": "^1.0.0", "prosemirror-view": "^1.27.0" } }, "sha512-6jiYHH2CIGbCfnxdHbXZ12gySFY/fz/ulZE333G6bPqIZ4F+TXo9ifiR86nAHpWnfoNjOb3o5ESi7J8Uz1jXHw=="],
+
+    "prosemirror-tables": ["prosemirror-tables@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/57fd1c0c2b072877bfb5f5a47829ad84d51c129d4854ede9eafc0df17b7013d3d940b01926281bc37428ada01d7c93e2af834a26d36f381f2860629197eb740f.tgz", { "dependencies": { "prosemirror-keymap": "^1.2.3", "prosemirror-model": "^1.25.4", "prosemirror-state": "^1.4.4", "prosemirror-transform": "^1.10.5", "prosemirror-view": "^1.41.4" } }, "sha512-V/0cDCsHKHe/tfWkeCmthNUcEp1IVO3p6vwN8XtwE9PZQLAZJigbw3QoraAdfJPir4NKJtNvOB8oYGKRl+t0Dw=="],
+
+    "prosemirror-transform": ["prosemirror-transform@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e75668e9eed9759c3a5508754d2dc73078046d45a61039bc6d7b32b65f191081b2db27df8471ddeb3b41e913f8dca5cc0be8d6097b9916a389babb72d80f1e17.tgz", { "dependencies": { "prosemirror-model": "^1.26.0" } }, "sha512-51Zo6e7ZdZw6VQh1TS3HMHgEbUWmEDm8bXsytl8ZEIGy2yffhHHd6ztB6RP43KXMC+jWCXuZFqOJurty2A8eFw=="],
+
+    "prosemirror-view": ["prosemirror-view@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/42333dc48225b3b93fefa84a4ec5e8c1d530f988892d685291c8eb0c8270e8442b7bff33a45d4d8b7891051a8fe7a9c8d107a664d940102b9c76ab667a0950d4.tgz", { "dependencies": { "prosemirror-model": "^1.25.12", "prosemirror-state": "^1.0.0", "prosemirror-transform": "^1.13.0" } }, "sha512-QjM9xIIls7k/76hKTsXowdUw+YiJLWhSkcjrDIJw6EQre/8zpF1Ni3iRBRqP56nI0QemZNlAECucdqtmeglQ1A=="],
+
+    "punycode.js": ["punycode.js@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/bb11481d4d189476210d0b55e11f49e9ae7648bc76f010a34fee227a1ec819b83054958efa49b8df5738c9195111402c026b7fb8c8d05324073443dfd0cdfd08.tgz", {}, "sha512-uxFIHU0YlHYhDQtV4R9J6a52SLx28BCjT+4ieh7IGbgwVJWO+km431c4yRlREUAsAmt/uMjQUyQHNEPf0M39CA=="],
 
     "react": ["react@19.2.5", "", {}, "sha512-llUJLzz1zTUBrskt2pwZgLq59AemifIftw4aB7JxOqf1HY2FDaGDxgwpAPVzHU1kdWabH7FauP4i1oEeer2WCA=="],
 
@@ -170,6 +363,8 @@
 
     "recharts-scale": ["recharts-scale@0.4.5", "", { "dependencies": { "decimal.js-light": "^2.4.1" } }, "sha512-kivNFO+0OcUNu7jQquLXAxz1FIwZj8nrj+YkOKc5694NbjCvcT6aSZiIzNzd2Kul4o4rTto8QVR9lMNtxD4G1w=="],
 
+    "rope-sequence": ["rope-sequence@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/513e440ded9cbb613fe8ee22814af93d216cdb79efbee9227161f1e869ce3e51c08a261bccdb824500ae89474725072a29a94b2a5ad82678d8d32486b173505d.tgz", {}, "sha512-UT5EDe2cu2E/6O4igUr5PSFs23nvvukicWHx6GnOPlHAiiYbzNuCRQCuiUdHJQcqKalLKlrYJnjY0ySGsXNQXQ=="],
+
     "scheduler": ["scheduler@0.27.0", "", {}, "sha512-eNv+WrVbKu1f3vbYJT/xtiF5syA5HPIMtf9IgY/nKg0sWqzAUEvqY/xm7OcZc/qafLx/iO9FgOmeSAp4v5ti/Q=="],
 
     "tailwindcss": ["tailwindcss@4.1.13", "", {}, "sha512-i+zidfmTqtwquj4hMEwdjshYYgMbOrPzb9a0M3ZgNa0JMoZeFC6bxZvO8yr8ozS6ix2SDz0+mvryPeBs2TFE+w=="],
@@ -178,11 +373,19 @@
 
     "tiny-invariant": ["tiny-invariant@1.3.3", "", {}, "sha512-+FbBPE1o9QAYvviau/qC5SE3caw21q3xkvWKBtja5vgqOWIHHJ3ioaq1VPfn/Szqctz2bU/oYeKd9/z5BL+PVg=="],
 
+    "tiptap-markdown": ["tiptap-markdown@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/74a2d0f628ae18d82b946563acd6ae17f501cd6bb82d83b1e69903d23364990b7f18ec1f089b01bb3653b1fd63676d3800d1ce9b9ef6999f4f62f1a1d52eeda5.tgz", { "dependencies": { "@types/markdown-it": "^13.0.7", "markdown-it": "^14.1.0", "markdown-it-task-lists": "^2.1.1", "prosemirror-markdown": "^1.11.1" }, "peerDependencies": { "@tiptap/core": "^3.0.1" } }, "sha512-dKLQ9iiuGNgrlGVjrNauF/UBzWu4LYOx5pkD0jNkmQt/GOwfCJsBuzZTsf1jZ204ANHOm572mZ9PYvGh1S7tpQ=="],
+
     "typescript": ["typescript@5.6.3", "", { "bin": { "tsc": "bin/tsc", "tsserver": "bin/tsserver" } }, "sha512-hjcS1mhfuyi4WW8IWtjP7brDrG2cuDZukyrYrSauoXGNgx0S7zceP07adYkJycEr56BOUTNPzbInooiN3fn1qw=="],
+
+    "uc.micro": ["uc.micro@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/0110c99a986676f524e86970ef2f434366c590a047c101cb8b696c687e8f3e6cff29af6c14e06c065ba8ce10e5b569a7bfdbbf705e91b7cef39d14cf57eca9fc.tgz", {}, "sha512-ARDJmphmdvUk6Glw7y9DQ2bFkKBHwQHLi2lsaH6PPmz/Ka9sFOBsBluozhDltWmnv9u/cF6Rt87znRTPV+yp/A=="],
 
     "undici-types": ["undici-types@8.9.0", "", {}, "sha512-KTDyRTYX8sWmKXAikPHHSyc63CRPETMctyjKFupcC6OBLXT3xsN0e9aF7m+mIXutFWpUXuedtowG7iLOzp0kQg=="],
 
+    "use-sync-external-store": ["use-sync-external-store@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/e8bf847a280731085d6883cd20550ac1f5894b058543c8096c9d832ceb39b0321e813c11f5f471be7337b9c8872a3219845cfe280bf67a6856311bc398c718f0.tgz", { "peerDependencies": { "react": "^16.8.0 || ^17.0.0 || ^18.0.0 || ^19.0.0" } }, "sha512-6L+EeigHMQhdaIPNIFUKwfWJSwWFQ8gJbJ2DLOs5sDIegTwR9fRxvnM3uciHKjIZhFz+KAv2emhWMRvDmMcY8A=="],
+
     "victory-vendor": ["victory-vendor@36.9.2", "", { "dependencies": { "@types/d3-array": "^3.0.3", "@types/d3-ease": "^3.0.0", "@types/d3-interpolate": "^3.0.1", "@types/d3-scale": "^4.0.2", "@types/d3-shape": "^3.1.0", "@types/d3-time": "^3.0.0", "@types/d3-timer": "^3.0.0", "d3-array": "^3.1.6", "d3-ease": "^3.0.1", "d3-interpolate": "^3.0.1", "d3-scale": "^4.0.2", "d3-shape": "^3.1.0", "d3-time": "^3.0.0", "d3-timer": "^3.0.1" } }, "sha512-PnpQQMuxlwYdocC8fIJqVXvkeViHYzotI+NJrCuav0ZYFoq912ZHBk3mCeuj+5/VpodOjPe1z0Fk2ihgzlXqjQ=="],
+
+    "w3c-keyname": ["w3c-keyname@/home/hatch/workspace/space-deps/xiao-shuo-su-cai-kong-jian/769a2306136c08d37b4fcd939bb936e80e86f4c2f7364843b27c3d9ff7a8c52465541078084b4843f29308b2361707f76ad6925d1858164422dd29671703ef3d.tgz", {}, "sha512-dpojBhNsCNN7T82Tm7k26A6G9ML3NkhDsnw9n/eoxSRlVBB4CEtIQ/KTCLI2Fwf3ataSXRhYFkQi3SlnFwPvPQ=="],
 
     "web-streams-polyfill": ["web-streams-polyfill@3.3.3", "", {}, "sha512-d2JWLCivmZYTSIoge9MsgFCZrt571BikcWGYkjC1khllbTeDlGqZ2D8vD8E/lJa8WGWbb7Plm8/XJYV7IJHZZw=="],
 
