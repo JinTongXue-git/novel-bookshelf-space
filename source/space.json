@@ -1,8 +1,8 @@
 {
-  "description": "一个干净的小说书架软件：书架本身不承载书的数据，每本书是可导出、导入的数据包，用于验证软件与书数据分离。",
+  "description": "一个小说创作素材管理空间：书架管理多本书，每本书内管理设定、人物（含人物图、人物关系图、世界地图）、大纲、章节、伏笔、时间线、素材、审稿与发布运营。",
   "entry": "client/dist/index.html",
-  "name": "书架空间",
+  "name": "小说素材空间",
   "platformVersion": 33,
   "runtime": "typescript",
-  "slug": "shu-jia-kong-jian"
+  "slug": "xiao-shuo-su-cai-kong-jian"
 }
